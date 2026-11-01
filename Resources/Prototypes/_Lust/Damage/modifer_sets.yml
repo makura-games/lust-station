@@ -1,0 +1,6 @@
+- type: damageModifierSet
+  id: goblin
+  coefficients:
+    Blunt: 0.8
+    Piercing: 0.8
+    Slash: 0.8

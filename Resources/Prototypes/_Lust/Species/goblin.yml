@@ -1,0 +1,79 @@
+- type: species
+  id: Goblin
+  name: species-name-goblin
+  roundStart: true
+  prototype: MobGoblin
+  bodyTypes:
+  - HumanNormal
+  dollPrototype: MobGoblinDummy
+  skinColoration: HumanToned
+  defaultSoundsBySex:
+  - MaleFelinid
+  - FemaleFelinid
+  - MaleFelinid
+  - FemaleFelinid
+  voices:
+  - MaleFelinid
+  - FemaleFelinid
+  youngAge: 18
+  oldAge: 38
+  maxAge: 60
+  defaultHeight: 0.80
+  defaultWidth: 0.80
+  maxHeight: 1
+  maxWidth: 1
+  minHeight: 0.8
+  minWidth: 0.8
+  minHeightCm: 130
+  maxHeightCm: 190
+  buttScan:
+    sprite: /Textures/_Sunrise/CopyMachine/butts_scans.rsi
+    state: human
+  sexes: [Male, Female, Futanari]
+
+- type: markingsGroup
+  parent: Human
+  id: Goblin
+  limits:
+    enum.HumanoidVisualLayers.Special:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Hair:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.FacialHair:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.Tail:
+      limit: 1
+      required: true
+    enum.HumanoidVisualLayers.HeadTop:
+      limit: 1
+      required: true
+    enum.HumanoidVisualLayers.Chest:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.LArm:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RArm:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.LHand:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RHand:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.LLeg:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RLeg:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.LFoot:
+      limit: 1
+      required: false
+    enum.HumanoidVisualLayers.RFoot:
+      limit: 1
+      required: false
