@@ -1,0 +1,12 @@
+- type: entity
+  parent: BaseItem
+  id: LuckyCoin
+  name: Монетка удачи
+  description: Подбрось и что-то хорошее (или не очень) случится!
+  components:
+  - type: Sprite
+    sprite: Objects/Consumable/Food/candy.rsi
+    state: coin
+  - type: Item
+    size: Tiny
+  - type: LuckyCoin

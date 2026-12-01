@@ -10,6 +10,24 @@
     noRot: false
 
 - type: entity
+  id: PuddleFireEffect
+  name: пламя
+  description: Горящее топливо!
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    drawdepth: Effects
+    layers:
+    - sprite: Effects/fire.rsi
+      state: "2"
+      shader: unshaded
+  - type: PointLight
+    radius: 3.5
+    energy: 2.0
+    color: "#ff6600"
+- type: entity
   id: PuddleSmear
   parent: PuddleTemporary
   suffix: Smear
