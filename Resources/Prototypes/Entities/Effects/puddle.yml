@@ -216,6 +216,15 @@
   - type: IgnoresFingerprints
   # Sunrise Edit.
   - type: PuddleFootprint
+  #LustStation edit
+  - type: Flammable
+    fireSpread: true
+    canResistFire: false
+    alwaysCombustible: false
+    damage:
+      types:
+        Heat: 0
+  # LustStation Edit End!
   # Sunrise Edit End!
   - type: Tag
     tags:
