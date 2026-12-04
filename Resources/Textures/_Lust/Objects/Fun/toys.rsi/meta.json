@@ -1,11 +1,11 @@
 {
-  "version": 1,
-  "license": null,
-  "copyright": null,
-  "size": {
-    "x": 32,
-    "y": 32
-  },
+    "version": 1,
+    "license": null,
+    "copyright": null,
+    "size": {
+        "x": 32,
+        "y": 32
+    },
     "states": [
         {
             "name": "alisa_simonova_de_mori"
@@ -89,18 +89,21 @@
             "directions": 4
         },
         {
-          "name": "plushiediegovulpa"
-    },
-    {
-        "name": "diego-vulpa-inhand-left",
-        "directions": 4
-    },
-    {
-        "name": "diego-vulpa-inhand-right",
-        "directions": 4
-    },
+            "name": "plushiediegovulpa"
+        },
+        {
+            "name": "diego-vulpa-inhand-left",
+            "directions": 4
+        },
+        {
+            "name": "diego-vulpa-inhand-right",
+            "directions": 4
+        },
         {
             "name": "pavelitel"
+        },
+        {
+            "name": "asya_fartuna"
         }
     ]
 }
