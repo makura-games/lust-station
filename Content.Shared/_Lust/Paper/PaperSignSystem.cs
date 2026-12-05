@@ -24,10 +24,12 @@ public sealed class PaperSignSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<PaperSignComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
     }
-
     private void OnGetVerbs(Entity<PaperSignComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
-        if (!CanSign(ent, args.User, args.CanAccess, args.CanInteract))
+        if (!args.CanAccess || !args.CanInteract)
+            return;
+
+        if (!CanSignPaper(ent, args.User))
             return;
 
         var user = args.User;
@@ -36,20 +38,30 @@ public sealed class PaperSignSystem : EntitySystem
         {
             Text = Loc.GetString("sign-text"),
             Icon = new SpriteSpecifier.Texture(new("/Textures/_Lust/Objects/Misc/Paper/pencil.png")),
-            Act = () => TrySign(ent, user)
+            Act = () => TrySignPaper(ent, user)
         };
 
         args.Verbs.Add(verb);
     }
+    public bool TrySignPaper(Entity<PaperSignComponent> ent, EntityUid user)
+    {
+        if (!CanSignPaper(ent, user))
+            return false;
 
-    public bool TrySign(Entity<PaperSignComponent> ent, EntityUid user)
+        return SignPaper(ent, user);
+    }
+    public bool CanSignPaper(Entity<PaperSignComponent> ent, EntityUid user)
     {
         if (_timing.CurTime < ent.Comp.NextSignTime)
             return false;
 
-        if (!HasPenInHands(user))
+        if (!HasComp<PaperComponent>(ent))
             return false;
 
+        return HasPenInHands(user);
+    }
+    private bool SignPaper(Entity<PaperSignComponent> ent, EntityUid user)
+    {
         if (!TryComp<PaperComponent>(ent, out var paper))
             return false;
 
@@ -72,17 +84,6 @@ public sealed class PaperSignSystem : EntitySystem
         ent.Comp.NextSignTime = _timing.CurTime + ent.Comp.Cooldown;
         Dirty(ent);
         return true;
-    }
-
-    private bool CanSign(Entity<PaperSignComponent> ent, EntityUid user, bool canAccess, bool canInteract)
-    {
-        if (!canAccess || !canInteract)
-            return false;
-
-        if (_timing.CurTime < ent.Comp.NextSignTime)
-            return false;
-
-        return HasPenInHands(user);
     }
 
     private bool HasPenInHands(EntityUid user)
