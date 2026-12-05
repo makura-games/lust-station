@@ -76,6 +76,8 @@ public sealed class PaperSignSystem : EntitySystem
         if (!_paper.TryStamp((ent, paper), stampInfo, "paper_stamp-generic"))
             return false;
 
+        _paper.UpdatePaperInterface((ent, paper));
+
         if (ent.Comp.SignSound != null)
         {
             _audio.PlayPredicted(ent.Comp.SignSound, ent, user);
