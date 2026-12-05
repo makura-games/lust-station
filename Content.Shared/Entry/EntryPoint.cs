@@ -32,6 +32,7 @@ namespace Content.Shared.Entry
         {
             // Sunrise-Edit - применяем изолированные изменения прототипов Sunrise
             _prototypeManager.PartialDirectory(new ResPath("/Prototypes/_Sunrise/Partial"), 0);
+            _prototypeManager.PartialDirectory(new ResPath("/Prototypes/_Lust/Partial"), 1);
             IgnorePrototypes();
         }
 

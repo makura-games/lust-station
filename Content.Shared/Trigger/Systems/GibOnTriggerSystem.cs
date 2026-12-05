@@ -19,6 +19,8 @@ public sealed partial class GibOnTriggerSystem : XOnTriggerSystem<GibOnTriggerCo
                 PredictedQueueDel(item);
             }
         }
+
+        _gibbing.Gib(target, user: args.User);
         args.Handled = true;
     }
 }
