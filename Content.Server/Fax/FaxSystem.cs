@@ -515,6 +515,12 @@ public sealed partial class FaxSystem : EntitySystem
                 ("recipient_addr", component.DestinationFaxAddress),
                 ("time", timeString));
         }
+        // Lust edit - считываем подписи с отправляемого документа
+        List<string>? signedBy = null;
+        if (TryComp<Content.Shared._Lust.Paper.PaperSignComponent>(sendEntity, out var signComp) && signComp.SignedBy.Count > 0)
+        {
+            signedBy = new List<string>(signComp.SignedBy);
+        }
 
         var payload = new FaxPrintPayload
         {
@@ -528,7 +534,8 @@ public sealed partial class FaxSystem : EntitySystem
                 paper.EditingDisabled,
                 component.FaxName,
                 paper.ImageContent,
-                paper.ImageScale), // Sunrise-Edit - сохраняем отправителя и изображение бумаги.
+                paper.ImageScale,
+                signedBy), // Sunrise-Edit + Lust edit - сохраняем отправителя и изображение бумаги.
         };
 
         _deviceNetworkSystem.SendPacket(uid, component.DestinationFaxAddress, ref payload);
@@ -593,6 +600,13 @@ public sealed partial class FaxSystem : EntitySystem
                 {
                     _paperSystem.TryStamp((printed, paper), stamp, printout.StampState);
                 }
+            }
+            // Lust edit - восстанавливаем подписи на распечатанном по факсу листе
+            if (printout.SignedBy.Count > 0)
+            {
+                var printedSignComp = EnsureComp<Content.Shared._Lust.Paper.PaperSignComponent>(printed);
+                printedSignComp.SignedBy = new HashSet<string>(printout.SignedBy);
+                Dirty(printed, printedSignComp);
             }
 
             paper.EditingDisabled = printout.Locked;
