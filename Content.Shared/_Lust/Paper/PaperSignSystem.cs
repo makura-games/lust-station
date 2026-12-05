@@ -1,30 +1,34 @@
+using Content.Shared.Administration.Logs;
+using Content.Shared.Database;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Paper;
+using Content.Shared.Popups;
 using Content.Shared.Tag;
 using Content.Shared.Verbs;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
-using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 
 namespace Content.Shared._Lust.Paper;
 
 public sealed class PaperSignSystem : EntitySystem
 {
-    [Dependency] private readonly PaperSystem _paper = default!;
-    [Dependency] private readonly IGameTiming _timing = default!;
     [Dependency] private readonly SharedAudioSystem _audio = default!;
     [Dependency] private readonly TagSystem _tag = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
+    [Dependency] private readonly SharedPopupSystem _popup = default!;
+    [Dependency] private readonly ISharedAdminLogManager _adminLogger = default!;
 
     private static readonly ProtoId<TagPrototype> WriteTag = "Write";
 
     public override void Initialize()
     {
         base.Initialize();
-        SubscribeLocalEvent<PaperSignComponent, GetVerbsEvent<AlternativeVerb>>(OnGetVerbs);
+        SubscribeLocalEvent<PaperSignComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
     }
-    private void OnGetVerbs(Entity<PaperSignComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
+
+    // 1. OnEvent: добавляем кнопку только в меню ПКМ (без случайного срабатывания на Alt+клик)
+    private void OnGetVerbs(Entity<PaperSignComponent> ent, ref GetVerbsEvent<Verb> args)
     {
         if (!args.CanAccess || !args.CanInteract)
             return;
@@ -34,15 +38,17 @@ public sealed class PaperSignSystem : EntitySystem
 
         var user = args.User;
 
-        AlternativeVerb verb = new()
+        Verb verb = new()
         {
-            Text = Loc.GetString("sign-text"),
+            Text = Loc.GetString("paper-sign-verb"),
             Icon = new SpriteSpecifier.Texture(new("/Textures/_Lust/Objects/Misc/Paper/pencil.png")),
             Act = () => TrySignPaper(ent, user)
         };
 
         args.Verbs.Add(verb);
     }
+
+    // 2. TryDo: публичный API
     public bool TrySignPaper(Entity<PaperSignComponent> ent, EntityUid user)
     {
         if (!CanSignPaper(ent, user))
@@ -50,41 +56,45 @@ public sealed class PaperSignSystem : EntitySystem
 
         return SignPaper(ent, user);
     }
+
+    // 3. CanDo: чистая проверка условий (не меняет состояние сущностей)
     public bool CanSignPaper(Entity<PaperSignComponent> ent, EntityUid user)
     {
-        if (_timing.CurTime < ent.Comp.NextSignTime)
+        if (!HasComp<PaperComponent>(ent))
             return false;
 
-        if (!HasComp<PaperComponent>(ent))
+        if (HasComp<BlockWritingComponent>(user))
+            return false;
+
+        if (ent.Comp.SignedBy.Contains(Name(user)))
             return false;
 
         return HasPenInHands(user);
     }
+
+    // 4. Do: выполнение подписи
     private bool SignPaper(Entity<PaperSignComponent> ent, EntityUid user)
     {
         if (!TryComp<PaperComponent>(ent, out var paper))
             return false;
 
-        var signature = MetaData(user).EntityName;
-
-        var stampInfo = new StampDisplayInfo
-        {
-            StampedName = Loc.GetString("paper-signed-by", ("user", signature)),
-            StampedColor = Color.FromHex("#1A237E")
-        };
-
-        if (!_paper.TryStamp((ent, paper), stampInfo, "paper_stamp-generic"))
-            return false;
-
-        _paper.UpdatePaperInterface((ent, paper));
-
-        if (ent.Comp.SignSound != null)
-        {
-            _audio.PlayPredicted(ent.Comp.SignSound, ent, user);
-        }
-
-        ent.Comp.NextSignTime = _timing.CurTime + ent.Comp.Cooldown;
+        var rawName = Name(user);
+        ent.Comp.SignedBy.Add(rawName);
         Dirty(ent);
+
+        _audio.PlayPredicted(paper.Sound, ent, user);
+
+        _popup.PopupPredicted(
+            Loc.GetString("paper-sign-popup-self", ("paper", ent.Owner)),
+            Loc.GetString("paper-sign-popup-others", ("user", user), ("paper", ent.Owner)),
+            ent,
+            user);
+
+        _adminLogger.Add(
+            LogType.Chat,
+            LogImpact.Low,
+            $"{ToPrettyString(user):player} has signed {ToPrettyString(ent):entity} with: {FormattedMessage.EscapeText(rawName)}");
+
         return true;
     }
 
