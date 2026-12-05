@@ -42,7 +42,7 @@ public sealed partial class PaperSystem
         }
 
         // Lust edit - запрещаем редактировать подписанный лист обычной ручкой
-        if (TryComp<Content.Shared._Lust.Paper.PaperSignComponent>(paper, out var signComp)
+        if (TryComp<Content.Shared._Sunrise.Paper.PaperSignComponent>(paper, out var signComp)
             && signComp.SignedBy.Count > 0
             && !_tagSystem.HasTag(used, WriteIgnoreStampsTag))
         {

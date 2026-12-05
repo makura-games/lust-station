@@ -22,6 +22,7 @@ namespace Content.Client.Paper.UI
         [Dependency] private IResourceCache _resCache = default!;
         [Dependency] private IEntitySystemManager _entitySystemManager = default!;
         public EntityUid PaperEntity;
+        private PaperComponent.PaperBoundUserInterfaceState? _lastState;
 
         private static Color DefaultTextColor = new(25, 25, 25);
 
@@ -251,6 +252,7 @@ namespace Content.Client.Paper.UI
         /// </summary>
         public void Populate(PaperComponent.PaperBoundUserInterfaceState state)
         {
+            _lastState = state;
             bool isEditing = state.Mode == PaperComponent.PaperAction.Write;
             bool wasEditing = InputContainer.Visible;
             InputContainer.Visible = isEditing;
@@ -269,7 +271,7 @@ namespace Content.Client.Paper.UI
 
             // Lust edit - учитываем количество подписей для отступа текста снизу
             var signCount = 0;
-            if (IoCManager.Resolve<IEntityManager>().TryGetComponent<Content.Shared._Lust.Paper.PaperSignComponent>(PaperEntity, out var signComp))
+            if (IoCManager.Resolve<IEntityManager>().TryGetComponent<Content.Shared._Sunrise.Paper.PaperSignComponent>(PaperEntity, out var signComp))
                 signCount = signComp.SignedBy.Count;
 
             for (var i = 0; i <= (state.StampedBy.Count + signCount) * 3 + 1; i++)
@@ -283,6 +285,7 @@ namespace Content.Client.Paper.UI
             BlankPaperIndicator.Visible = !isEditing && state.Text.Length == 0;
 
             UpdateImageContent(state);
+            RefreshSignaturesOnly();
 
             StampDisplay.RemoveAllChildren();
             StampDisplay.RemoveStamps();

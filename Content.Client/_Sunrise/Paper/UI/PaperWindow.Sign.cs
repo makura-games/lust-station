@@ -1,4 +1,4 @@
-using Content.Shared._Lust.Paper;
+using Content.Shared._Sunrise.Paper;
 using Robust.Shared.GameObjects;
 using Robust.Shared.IoC;
 using Robust.Shared.Localization;
@@ -8,6 +8,22 @@ namespace Content.Client.Paper.UI;
 
 public sealed partial class PaperWindow
 {
+    public void RefreshSignaturesOnly()
+    {
+        if (_lastState == null)
+            return;
+
+        StampDisplay.RemoveAllChildren();
+        StampDisplay.RemoveStamps();
+
+        foreach (var stamper in _lastState.StampedBy)
+        {
+            StampDisplay.AddStamp(new StampWidget { StampInfo = stamper });
+        }
+
+        PopulateSignatures(PaperEntity);
+    }
+
     private void PopulateSignatures(EntityUid paperUid)
     {
         var entMan = IoCManager.Resolve<IEntityManager>();

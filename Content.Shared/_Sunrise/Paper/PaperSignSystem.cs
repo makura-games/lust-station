@@ -9,7 +9,7 @@ using Robust.Shared.Audio.Systems;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
 
-namespace Content.Shared._Lust.Paper;
+namespace Content.Shared._Sunrise.Paper;
 
 public sealed class PaperSignSystem : EntitySystem
 {

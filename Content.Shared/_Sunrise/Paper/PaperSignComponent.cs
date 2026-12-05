@@ -2,7 +2,7 @@ using Robust.Shared.GameStates;
 using Robust.Shared.Maths;
 using Robust.Shared.Utility;
 
-namespace Content.Shared._Lust.Paper;
+namespace Content.Shared._Sunrise.Paper;
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState(true)]
 public sealed partial class PaperSignComponent : Component
@@ -17,7 +17,7 @@ public sealed partial class PaperSignComponent : Component
     /// Иконка пункта «Подписать» в контекстном меню.
     /// </summary>
     [DataField]
-    public SpriteSpecifier SignIcon = new SpriteSpecifier.Texture(new("/Textures/_Lust/Objects/Misc/Paper/pencil.png"));
+    public SpriteSpecifier SignIcon = new SpriteSpecifier.Texture(new("/Textures/_Sunrise/Objects/Misc/Paper/pencil.png"));
 
     /// <summary>
     /// Цвет текста и рамки подписи в UI-окне документа.

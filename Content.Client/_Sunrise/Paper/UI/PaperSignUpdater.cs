@@ -1,10 +1,10 @@
 using Content.Client.Paper.UI;
-using Content.Shared._Lust.Paper;
+using Content.Shared._Sunrise.Paper;
 using Robust.Client.UserInterface;
 using Robust.Shared.GameStates;
 using static Content.Shared.Paper.PaperComponent;
 
-namespace Content.Client._Lust.Paper;
+namespace Content.Client._Sunrise.Paper;
 
 public sealed class ClientPaperSignSystem : EntitySystem
 {

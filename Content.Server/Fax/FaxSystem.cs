@@ -444,6 +444,7 @@ public sealed partial class FaxSystem : EntitySystem
 
         // TODO: See comment in 'Send()' about not being able to copy whole entities
         var printout = CreateSunriseCopyPrintout( // Sunrise-Edit — копируем изображение бумаги.
+            sendEntity.Value,
             paper,
             metadata,
             nameMod,
@@ -515,9 +516,9 @@ public sealed partial class FaxSystem : EntitySystem
                 ("recipient_addr", component.DestinationFaxAddress),
                 ("time", timeString));
         }
-        // Lust edit - считываем подписи с отправляемого документа
+        // Sunrise edit - считываем подписи с отправляемого документа
         List<string>? signedBy = null;
-        if (TryComp<Content.Shared._Lust.Paper.PaperSignComponent>(sendEntity, out var signComp) && signComp.SignedBy.Count > 0)
+        if (TryComp<Content.Shared._Sunrise.Paper.PaperSignComponent>(sendEntity, out var signComp) && signComp.SignedBy.Count > 0)
         {
             signedBy = new List<string>(signComp.SignedBy);
         }
@@ -604,7 +605,7 @@ public sealed partial class FaxSystem : EntitySystem
             // Lust edit - восстанавливаем подписи на распечатанном по факсу листе
             if (printout.SignedBy.Count > 0)
             {
-                var printedSignComp = EnsureComp<Content.Shared._Lust.Paper.PaperSignComponent>(printed);
+                var printedSignComp = EnsureComp<Content.Shared._Sunrise.Paper.PaperSignComponent>(printed);
                 printedSignComp.SignedBy = new HashSet<string>(printout.SignedBy);
                 Dirty(printed, printedSignComp);
             }
