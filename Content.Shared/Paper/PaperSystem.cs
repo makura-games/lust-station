@@ -150,6 +150,11 @@ public sealed partial class PaperSystem : EntitySystem
                 _uiSystem.OpenUi(entity.Owner, PaperUiKey.Key, args.User);
                 UpdateUserInterface(entity);
             }
+            else if (hasSignatures)
+            {
+                // Lust edit - сообщение о блокировки редактирования
+                _popupSystem.PopupEntity(Loc.GetString("paper-signed-write-blocked"), entity, args.User);
+            }
             args.Handled = true;
             return;
         }

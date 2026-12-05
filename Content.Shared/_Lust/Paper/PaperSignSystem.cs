@@ -27,7 +27,6 @@ public sealed class PaperSignSystem : EntitySystem
         SubscribeLocalEvent<PaperSignComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
     }
 
-    // 1. OnEvent: добавляем кнопку только в меню ПКМ (без случайного срабатывания на Alt+клик)
     private void OnGetVerbs(Entity<PaperSignComponent> ent, ref GetVerbsEvent<Verb> args)
     {
         if (!args.CanAccess || !args.CanInteract)
@@ -48,7 +47,6 @@ public sealed class PaperSignSystem : EntitySystem
         args.Verbs.Add(verb);
     }
 
-    // 2. TryDo: публичный API
     public bool TrySignPaper(Entity<PaperSignComponent> ent, EntityUid user)
     {
         if (!CanSignPaper(ent, user))
@@ -57,7 +55,6 @@ public sealed class PaperSignSystem : EntitySystem
         return SignPaper(ent, user);
     }
 
-    // 3. CanDo: чистая проверка условий (не меняет состояние сущностей)
     public bool CanSignPaper(Entity<PaperSignComponent> ent, EntityUid user)
     {
         if (!HasComp<PaperComponent>(ent))
@@ -72,7 +69,6 @@ public sealed class PaperSignSystem : EntitySystem
         return HasPenInHands(user);
     }
 
-    // 4. Do: выполнение подписи
     private bool SignPaper(Entity<PaperSignComponent> ent, EntityUid user)
     {
         if (!TryComp<PaperComponent>(ent, out var paper))
