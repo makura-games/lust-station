@@ -114,8 +114,9 @@ public sealed partial class PaperSystem : EntitySystem
         // only allow editing if there are no stamps or when using a cyberpen
         var hasSignatures = TryComp<Content.Shared._Lust.Paper.PaperSignComponent>(entity, out var signComp)
                             && signComp.SignedBy.Count > 0;
-        var editable = entity.Comp.StampedBy.Count == 0 || _tagSystem.HasTag(args.Used, WriteIgnoreStampsTag);
-        if (_tagSystem.HasTag(args.Used, WriteTag))
+        var editable = (entity.Comp.StampedBy.Count == 0 && !hasSignatures)
+                       || _tagSystem.HasTag(args.Used, WriteIgnoreStampsTag);
+        if(_tagSystem.HasTag(args.Used, WriteTag))
         {
             if (editable)
             {
