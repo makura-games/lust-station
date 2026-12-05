@@ -41,7 +41,7 @@ public sealed class PaperSignSystem : EntitySystem
         Verb verb = new()
         {
             Text = Loc.GetString("paper-sign-verb"),
-            Icon = new SpriteSpecifier.Texture(new("/Textures/_Lust/Objects/Misc/Paper/pencil.png")),
+            Icon = ent.Comp.SignIcon,
             Act = () => TrySignPaper(ent, user)
         };
 
