@@ -91,8 +91,21 @@ public sealed partial class ChatSystem
             admins,
             collectiveMind.Color);
 
-        // Raise event for TTS
+        // Вызываем событие для TTS и побочных эффектов коллективного разума.
         RaiseLocalEvent(new CollectiveMindSpokeEvent(source, message, receivers, collectiveMind.ID));
+    }
+
+    /// <summary>
+    /// Отправляет локальный шёпот сущности без маршрутизации через радио, коллективный разум или похитителей.
+    /// </summary>
+    public void SendCollectiveMindWhisper(
+        EntityUid source,
+        string message,
+        ChatTransmitRange range = ChatTransmitRange.Normal,
+        bool hideLog = true,
+        bool ignoreActionBlocker = false)
+    {
+        SendEntityWhisper(source, message, range, null, null, hideLog, ignoreActionBlocker);
     }
 
     /// <summary>

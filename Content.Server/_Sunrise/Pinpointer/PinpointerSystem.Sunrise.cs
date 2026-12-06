@@ -1,6 +1,8 @@
 using Content.Server.Popups;
+using Content.Shared._Sunrise.ClockworkCult.Components;
 using Content.Shared.Pinpointer;
 using Content.Shared.Verbs;
+using Robust.Shared.Map;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
 
@@ -18,9 +20,36 @@ public sealed partial class PinpointerSystem
         SubscribeLocalEvent<PinpointerComponent, GetVerbsEvent<AlternativeVerb>>(AddSwitchVerb);
     }
 
+    private bool TryUpdateClockworkRitualTarget(Entity<PinpointerComponent> ent)
+    {
+        if (!TryComp<ClockworkPinpointerComponent>(ent, out var clockwork) ||
+            clockwork.RitualTarget is not { } target)
+            return false;
+
+        var distance = Distance.Unknown;
+        if (target.IsValid(EntityManager))
+        {
+            var destination = _transform.ToMapCoordinates(target);
+            var source = _transform.GetMapCoordinates(ent.Owner);
+            if (source.MapId != MapId.Nullspace && source.MapId == destination.MapId)
+            {
+                var direction = destination.Position - source.Position;
+                TrySetArrowAngle(ent.AsNullable(), direction.ToWorldAngle());
+                distance = CalculateDistance(direction, ent.Comp);
+            }
+        }
+        SetDistance(ent.AsNullable(), distance);
+        UpdateAppearance(ent.AsNullable());
+        return true;
+    }
+
     private void AddSwitchVerb(Entity<PinpointerComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
         if (!args.CanInteract || !args.CanAccess)
+            return;
+
+        // Заводной компас переключает цели собственной логикой в HeartOfRatvarSystem.
+        if (HasComp<ClockworkPinpointerComponent>(ent))
             return;
 
         var user = args.User;
