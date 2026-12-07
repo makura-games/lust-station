@@ -1,0 +1,14 @@
+﻿- type: !PartialOnly entity
+  id: MobReptilian
+  components:
+  - type: Scent
+    personalScentProfile: LustReptilian
+
+# OBSOLETE
+#  - type: Vocal
+#    emoteSounds: MaleReptilian
+#    sounds:
+#      Male: MaleReptilian
+#      Female: FemaleReptilian
+#      Futanari: FemaleReptilian # Lust edit - используем женский набор звуков
+#      Unsexed: MaleReptilian

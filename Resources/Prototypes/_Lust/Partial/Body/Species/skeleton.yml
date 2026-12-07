@@ -1,0 +1,5 @@
+﻿- type: !PartialOnly entity
+  id: MobSkeletonPerson
+  components:
+  - type: Scent
+    personalScentProfile: LustSkeleton

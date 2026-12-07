@@ -182,13 +182,6 @@
   - type: MothAccent
   - type: Vocal
     emoteSounds: UnisexMoth
-  # lust-archived-start
-#    sounds:
-#      Male: UnisexMoth
-#      Female: UnisexMoth
-#      Futanari: UnisexMoth # Lust edit - сохраняем общий набор звуков
-#      Unsexed: UnisexMoth
-  # lust-archived-end
   - type: BodyEmotes
     soundsId: MothBodyEmotes
   - type: MovementSpeedModifier
@@ -217,10 +210,6 @@
   - type: FootprintEmitter
   - type: Interactions
   # Sunrise-end
-  # Lust start
-  - type: Scent
-    personalScentProfile: LustMoth
-  # Lust end
 
 - type: entity
   parent: OrganBaseOrganic
