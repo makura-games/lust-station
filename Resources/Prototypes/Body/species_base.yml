@@ -136,13 +136,6 @@
   - type: DamageForceSay
   - type: Vocal
     emoteSounds: MaleHuman
-    # lust archived start
-#    sounds:
-#      Male: MaleHuman
-#      Female: FemaleHuman
-#      Futanari: FemaleHuman # Lust edit - используем женский набор звуков
-#      Unsexed: MaleHuman
-  # lust archived end
   - type: Emoting
   - type: BodyEmotes
     soundsId: GeneralBodyEmotes
@@ -207,7 +200,6 @@
         prototype: NormalSatiationHunger
       Thirst:
         prototype: NormalSatiationThirst
-  - type: EquipmentContainer # Lust edit - контейнер запираемой экипировки
   - type: Barotrauma
     damage:
       types:
