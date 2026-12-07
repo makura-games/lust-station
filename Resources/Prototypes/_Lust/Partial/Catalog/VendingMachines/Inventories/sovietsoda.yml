@@ -1,0 +1,5 @@
+﻿- type: !PartialOnly vendingMachineInventory
+  id: BodaInventory
+  contrabandInventory:
+    ClothingUniformJumpsuitAdidasWhite: 1
+    ClothingUniformJumpsuitAdidasBlack: 1
