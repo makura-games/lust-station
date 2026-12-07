@@ -170,8 +170,7 @@
     - state: ai
   - type: ConditionalSpawner
     prototypes:
-    # - MobMcGriff # Lust-Edit
-    - LustMobShoebill # Lust-Edit
+    - MobMcGriff
 
 - type: entity
   parent: MarkerBase

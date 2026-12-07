@@ -1,0 +1,9 @@
+﻿- type: !PartialOnly entity
+  id: UnsensoredClothingUniformSkirtBase
+  components:
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom

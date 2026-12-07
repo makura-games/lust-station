@@ -1,0 +1,9 @@
+﻿- type: !PartialOnly entity
+  id: ClothingUniformJumpskirtColorRainbow
+  components:
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom

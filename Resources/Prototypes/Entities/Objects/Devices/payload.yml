@@ -35,12 +35,6 @@
     intensitySlope: 3
     totalIntensity: 120 # about a ~4 tile radius
   - type: ExplodeOnTrigger
-  # Lust edit start
-  - type: ScentEmitter
-    spot: AnySlot
-    scent: LustGunpowder
-    duration: 900
-  # Lust edit end
 
 - type: entity
   name: chemical payload
