@@ -24,17 +24,35 @@ public sealed partial class BorgSystem
                       && _appearance.TryGetData<bool>(ent.Owner, BorgRestVisuals.Resting, out var restingVisual, ent.Comp2)
                       && restingVisual;
 
-        if (TrySetDerivedLayerState(ent, LustBorgVisualLayers.Resting, bodyState, "rest"))
-            _sprite.LayerSetVisible((ent.Owner, ent.Comp3), LustBorgVisualLayers.Resting, resting);
+        // Lust edit start - перед скрытием корпуса проверяем, что нужная замена существует
+        var replacementLayer = resting ? LustBorgVisualLayers.Resting : LustBorgVisualLayers.Wrecked;
+        var replacementSuffix = resting ? "rest" : "wreck";
+        var showReplacement = !alive || resting;
+
+        if (showReplacement && !TrySetDerivedLayerState(ent, replacementLayer, bodyState, replacementSuffix))
+        {
+            HideLayer(ent, LustBorgVisualLayers.Resting);
+            HideLayer(ent, LustBorgVisualLayers.Wrecked);
+            _sprite.LayerSetVisible((ent.Owner, ent.Comp3), BorgVisualLayers.Body, true);
+            return;
+        }
+
+        if (resting)
+            _sprite.LayerSetVisible((ent.Owner, ent.Comp3), LustBorgVisualLayers.Resting, true);
+        else if (TrySetDerivedLayerState(ent, LustBorgVisualLayers.Resting, bodyState, "rest"))
+            _sprite.LayerSetVisible((ent.Owner, ent.Comp3), LustBorgVisualLayers.Resting, false);
         else
             HideLayer(ent, LustBorgVisualLayers.Resting);
 
-        if (TrySetDerivedLayerState(ent, LustBorgVisualLayers.Wrecked, bodyState, "wreck"))
-            _sprite.LayerSetVisible((ent.Owner, ent.Comp3), LustBorgVisualLayers.Wrecked, !alive);
+        if (!alive)
+            _sprite.LayerSetVisible((ent.Owner, ent.Comp3), LustBorgVisualLayers.Wrecked, true);
+        else if (TrySetDerivedLayerState(ent, LustBorgVisualLayers.Wrecked, bodyState, "wreck"))
+            _sprite.LayerSetVisible((ent.Owner, ent.Comp3), LustBorgVisualLayers.Wrecked, false);
         else
             HideLayer(ent, LustBorgVisualLayers.Wrecked);
 
-        _sprite.LayerSetVisible((ent.Owner, ent.Comp3), BorgVisualLayers.Body, alive && !resting);
+        if (showReplacement)
+            _sprite.LayerSetVisible((ent.Owner, ent.Comp3), BorgVisualLayers.Body, false);
 
         if (_sprite.LayerExists((ent.Owner, ent.Comp3), BorgVisualLayers.LightStatus))
         {
@@ -43,7 +61,7 @@ public sealed partial class BorgSystem
             _sprite.LayerSetVisible((ent.Owner, ent.Comp3), BorgVisualLayers.LightStatus, lightEnabled);
         }
 
-        if (alive && !resting)
+        if (!showReplacement)
         {
             return;
         }

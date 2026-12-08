@@ -1,5 +1,6 @@
 using Content.Shared._Lust.Borgs.Components;
 using Content.Shared.Actions;
+using Content.Shared.Mobs;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Movement.Systems;
 using Content.Shared.Power;
@@ -35,6 +36,7 @@ public sealed partial class SharedBorgRestActionSystem : EntitySystem
         SubscribeLocalEvent<BorgRestingComponent, RefreshMovementSpeedModifiersEvent>(OnRestingSpeed);
         SubscribeLocalEvent<BorgRestingComponent, RefreshWeightlessModifiersEvent>(OnRestingWeightless);
         SubscribeLocalEvent<BorgRestingComponent, RefreshChargeRateEvent>(OnRestingChargeRate);
+        SubscribeLocalEvent<BorgRestActionComponent, MobStateChangedEvent>(OnMobStateChanged);
     }
 
     private void OnStartup(Entity<BorgRestActionComponent> ent, ref ComponentStartup args)
@@ -103,6 +105,12 @@ public sealed partial class SharedBorgRestActionSystem : EntitySystem
         args.NewChargeRate += args.MaxCharge / 1200f;
     }
 
+    private void OnMobStateChanged(Entity<BorgRestActionComponent> ent, ref MobStateChangedEvent args)
+    {
+        if (args.NewMobState != MobState.Alive)
+            RemComp<BorgRestingComponent>(ent);
+    }
+
     private void RefreshBatteryChargeRate(EntityUid uid)
     {
         if (_powerCell.TryGetBatteryFromSlot(uid, out var battery))
@@ -141,7 +149,7 @@ public sealed partial class SharedBorgRestActionSystem : EntitySystem
     /// <summary>
     /// Проверяет, может ли борг переключить состояние отдыха.
     /// </summary>
-    public bool CanToggleRest(Entity<BorgRestActionComponent?> ent, bool quiet = false)
+    public bool CanToggleRest(Entity<BorgRestActionComponent?> ent)
     {
         if (!Resolve(ent, ref ent.Comp))
             return false;
