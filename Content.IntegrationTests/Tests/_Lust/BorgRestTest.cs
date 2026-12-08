@@ -213,6 +213,11 @@ public sealed class BorgRestTest : GameTest
             var clientBorg = CEntMan.GetEntity(borgNet);
             var sprite = CEntMan.GetComponent<SpriteComponent>(clientBorg);
             Assert.That(sprite.Rotation.Degrees, Is.EqualTo(0).Within(0.01));
+            var sprites = Client.System<SpriteSystem>();
+            Assert.That(sprites.TryGetLayer((clientBorg, null), BorgVisualLayers.Body, out var body, false), Is.True);
+            Assert.That(body!.Visible, Is.True);
+            Assert.That(sprites.TryGetLayer((clientBorg, null), LustBorgVisualLayers.Resting, out var restingLayer, false), Is.True);
+            Assert.That(restingLayer!.Visible, Is.False);
         });
     }
 

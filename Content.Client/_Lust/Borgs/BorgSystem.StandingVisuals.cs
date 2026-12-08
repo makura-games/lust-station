@@ -51,8 +51,7 @@ public sealed partial class BorgSystem
         else
             HideLayer(ent, LustBorgVisualLayers.Wrecked);
 
-        if (showReplacement)
-            _sprite.LayerSetVisible((ent.Owner, ent.Comp3), BorgVisualLayers.Body, false);
+        _sprite.LayerSetVisible((ent.Owner, ent.Comp3), BorgVisualLayers.Body, !showReplacement);
 
         if (_sprite.LayerExists((ent.Owner, ent.Comp3), BorgVisualLayers.LightStatus))
         {
