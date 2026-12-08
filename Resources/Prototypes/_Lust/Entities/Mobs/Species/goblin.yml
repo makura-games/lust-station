@@ -18,6 +18,12 @@
       FootRight: RightFootGoblin
       Brain: OrganHumanBrain
       Eyes: OrganGoblinEyes
+      Tongue: OrganHumanTongue
+      Heart: OrganHumanHeart
+      Lungs: OrganHumanLungs
+      Stomach: OrganHumanStomach
+      Liver: OrganHumanLiver
+      Kidneys: OrganHumanKidneys
 
 - type: entity
   save: false
@@ -26,12 +32,107 @@
   id: MobGoblinBase
   abstract: true
   components:
+  - type: Goblin
+  - type: GoblinMetabolism
+  - type: PassiveDamage
+    intervalHaltOnDamageTaken: 5s
+    allowedStates:
+    - Alive
+    damage:
+      types:
+        Heat: -0.07
+        Blunt: -0.05
+        Piercing: -0.05
+        Slash: -0.05
+        Poison: -0.01
+        Mangleness: -0.02
+  - type: Bloodstream
+    bloodReferenceSolution:
+      reagents:
+      - ReagentId: GreenBlood
+        Quantity: 600
+  - type: DamageVisuals
+    thresholds: [ 10, 20, 30, 50, 70, 100 ]
+    targetLayers:
+    - "enum.HumanoidVisualLayers.Chest"
+    - "enum.HumanoidVisualLayers.Head"
+    - "enum.HumanoidVisualLayers.LArm"
+    - "enum.HumanoidVisualLayers.LLeg"
+    - "enum.HumanoidVisualLayers.RArm"
+    - "enum.HumanoidVisualLayers.RLeg"
+    damageOverlayGroups:
+      Brute:
+        sprite: Mobs/Effects/brute_damage.rsi
+        color: "#01862e"
+  - type: FabricateMushroom
+    mushroomList:
+    - FoodSpaceshroomPoisoned
+  - type: Inventory
+    speciesId: reptilian
+    femaleDisplacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
+            state: jumpsuit-female
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
+            state: socks
+    displacements:
+      shoes:
+        sizeMaps:
+          32:
+            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
+            state: shoes
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
+            state: socks
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
+            state: outer
+      hardsuit:
+        sizeMaps:
+          32:
+            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
+            state: hardsuit
+    maleDisplacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
+            state: jumpsuit-female
+      shoes:
+        sizeMaps:
+          32:
+            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
+            state: shoes
+      socks:
+        sizeMaps:
+          32:
+            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
+            state: socks
+      outerClothing:
+        sizeMaps:
+          32:
+            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
+            state: outer
+      hardsuit-body-normal:
+        sizeMaps:
+          32:
+            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
+            state: hardsuit
   - type: Interactions
   - type: MultiHandedItem
   - type: Speech
     speechVerb: Default
   - type: Icon
-    sprite: Mobs/Species/Human/parts.rsi
+    sprite: _Lust/Mobs/Species/Goblin/parts.rsi
     state: full
   - type: Satiation
     satiations:
@@ -74,7 +175,10 @@
         layer:
         - MobLayer
   - type: Damageable
-    damageModifierSet: пoblin
+    damageModifierSet: goblin
+    damage:
+      types:
+        Poison: 20
   - type: Injurable
     damageContainer: Biological
   - type: Destructible

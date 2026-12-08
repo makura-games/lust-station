@@ -1,0 +1,10 @@
+- type: reagent
+  parent: Blood
+  id: GreenBlood
+  name: reagent-name-blood
+  group: Biological
+  desc: reagent-desc-blood
+  flavor: bitter
+  color: "#01862e"
+  recognizable: true
+  physicalDesc: reagent-physical-desc-strong-smelling

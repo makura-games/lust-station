@@ -1,0 +1,35 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-4.0",
+    "copyright": "drow by owi",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        { "name": "ears_1", "directions": 4 },
+        { "name": "ears_2", "directions": 4 },
+        { "name": "ears_3", "directions": 4 },
+        { "name": "ears_4", "directions": 4 },
+        { "name": "ears_5", "directions": 4 },
+        { "name": "ears_6", "directions": 4 },
+        { "name": "ears_7", "directions": 4 },
+        { "name": "eyes_1", "directions": 4 },
+        { "name": "eyes_2", "directions": 4 },
+        { "name": "eyes_3", "directions": 4 },
+        { "name": "eyes_4", "directions": 4 },
+        { "name": "eyes_5", "directions": 4 },
+        { "name": "eyes_6", "directions": 4 },
+        { "name": "eyes_7", "directions": 4 },
+        { "name": "eyes_8", "directions": 4 },
+        { "name": "eyes_9", "directions": 4 },
+        { "name": "eyes_10", "directions": 4 },
+        { "name": "eyes_11", "directions": 4 },
+        { "name": "eyes_12", "directions": 4 },
+        { "name": "eyes_13", "directions": 4 },
+        { "name": "tail_1", "directions": 4 },
+        { "name": "tail_2", "directions": 4 },
+        { "name": "grib", "directions": 4 },
+        { "name": "act" }
+    ]
+}

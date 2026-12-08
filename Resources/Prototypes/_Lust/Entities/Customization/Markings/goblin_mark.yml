@@ -1,0 +1,200 @@
+# УШИ (Ears)
+- type: marking
+  id: g_ears_1
+  bodyPart: HeadTop
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: ears_1
+
+- type: marking
+  id: g_ears_2
+  bodyPart: HeadTop
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: ears_2
+
+- type: marking
+  id: g_ears_3
+  bodyPart: HeadTop
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: ears_3
+
+- type: marking
+  id: g_ears_4
+  bodyPart: HeadTop
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: ears_4
+
+- type: marking
+  id: g_ears_5
+  bodyPart: HeadTop
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: ears_5
+
+- type: marking
+  id: g_ears_6
+  bodyPart: HeadTop
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: ears_6
+
+- type: marking
+  id: g_ears_7
+  bodyPart: HeadTop
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: ears_7
+
+# ГЛАЗА (Eyes)
+- type: marking
+  id: g_eyes_1
+  bodyPart: Eyes
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: eyes_1
+
+- type: marking
+  id: g_eyes_2
+  bodyPart: Eyes
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: eyes_2
+
+- type: marking
+  id: g_eyes_3
+  bodyPart: Eyes
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: eyes_3
+
+- type: marking
+  id: g_eyes_4
+  bodyPart: Eyes
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: eyes_4
+
+- type: marking
+  id: g_eyes_5
+  bodyPart: Eyes
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: eyes_5
+
+- type: marking
+  id: g_eyes_6
+  bodyPart: Eyes
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: eyes_6
+
+- type: marking
+  id: g_eyes_7
+  bodyPart: Eyes
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: eyes_7
+
+- type: marking
+  id: g_eyes_8
+  bodyPart: Eyes
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: eyes_8
+
+- type: marking
+  id: g_eyes_9
+  bodyPart: Eyes
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: eyes_9
+
+- type: marking
+  id: g_eyes_10
+  bodyPart: Eyes
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: eyes_10
+
+- type: marking
+  id: g_eyes_11
+  bodyPart: Eyes
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: eyes_11
+
+- type: marking
+  id: g_eyes_12
+  bodyPart: Eyes
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: eyes_12
+
+- type: marking
+  id: g_eyes_13
+  bodyPart: Eyes
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: eyes_13
+
+# ХВОСТ (Tail)
+- type: marking
+  id: g_tail_1
+  bodyPart: Tail
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: tail_1
+
+- type: marking
+  id: g_tail_2
+  bodyPart: Tail
+  groupWhitelist: [Goblin]
+  sponsorOnly: false
+  sprites:
+  - sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    state: tail_2

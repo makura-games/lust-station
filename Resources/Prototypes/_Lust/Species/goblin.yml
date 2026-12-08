@@ -4,9 +4,10 @@
   roundStart: true
   prototype: MobGoblin
   bodyTypes:
-  - HumanNormal
+  - GoblinNormal
+  - GoblinSlim
   dollPrototype: MobGoblinDummy
-  skinColoration: HumanToned
+  skinColoration: Hues
   defaultSoundsBySex:
   - MaleFelinid
   - FemaleFelinid
@@ -30,6 +31,113 @@
     sprite: /Textures/_Sunrise/CopyMachine/butts_scans.rsi
     state: human
   sexes: [Male, Female, Futanari]
+
+- type: bodyType
+  id: GoblinNormal
+  name: body-normal
+  visualKey: body-normal
+  layers:
+    Head:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: head_m
+    Chest:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: torso_m
+    Eyes:
+      sprite: Mobs/Customization/eyes.rsi
+      state: eyes
+    LArm:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: l_arm
+    RArm:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: r_arm
+    LHand:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: l_hand
+    RHand:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: r_hand
+    LLeg:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: l_leg
+    RLeg:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: r_leg
+    LFoot:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: l_foot
+    RFoot:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: r_foot
+  sexLayers:
+    Male:
+      Head:
+        sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+        state: head_m
+      Chest:
+        sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+        state: torso_m
+    Female:
+      Head:
+        sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+        state: head_f
+      Chest:
+        sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+        state: torso_f
+    Futanari:
+      Chest:
+        sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+        state: torso_f
+- type: bodyType
+  id: GoblinSlim
+  name: body-slim
+  visualKey: body-slim
+  sexRestrictions:
+  - Male
+  - Futanari
+  layers:
+    Head:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: head_slim
+    Chest:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: torso_slim
+    Eyes:
+      sprite: Mobs/Customization/eyes.rsi
+      state: eyes
+    LArm:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: l_arm_slim
+    RArm:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: r_arm_slim
+    LHand:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: l_hand_slim
+    RHand:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: r_hand_slim
+    LLeg:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: l_leg_slim
+    RLeg:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: r_leg_slim
+    LFoot:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: l_foot_slim
+    RFoot:
+      sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+      state: r_foot_slim
+  sexLayers:
+    Female:
+      Head:
+        sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+        state: head_slim_f
+      Chest:
+        sprite: _Lust/Mobs/Species/Goblin/parts.rsi
+        state: torso_slim_f
 
 - type: markingsGroup
   parent: Human

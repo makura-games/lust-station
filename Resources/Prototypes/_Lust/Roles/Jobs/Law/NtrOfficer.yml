@@ -20,6 +20,7 @@
   - Predator
   - Resomi
   - Milira
+  - Goblin
   requirements:
   - !type:AgeRequirement
     requiredAge: 29
