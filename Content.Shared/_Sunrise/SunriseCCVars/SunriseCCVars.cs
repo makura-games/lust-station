@@ -298,7 +298,7 @@ public sealed partial class SunriseCCVars : CVars
     public static readonly CVarDef<bool> ExcludeMaps = CVarDef.Create("vote.exclude_maps", true, CVar.SERVERONLY);
 
     public static readonly CVarDef<bool> ExcludePresets =
-        CVarDef.Create("vote.exclude_presets", true, CVar.SERVERONLY);
+        CVarDef.Create("vote.exclude_presets", false, CVar.SERVERONLY);
 
     /*
      * Preset
@@ -308,7 +308,7 @@ public sealed partial class SunriseCCVars : CVars
         CVarDef.Create("game.reset_preset_after_restart", false);
 
     public static readonly CVarDef<string> GamePresetPool =
-        CVarDef.Create("game.preset_pool", "DefaultHighPopPresetPool", CVar.SERVERONLY);
+        CVarDef.Create("game.preset_pool", "StorytellerPresetPool", CVar.SERVERONLY);
 
     /*
      * Ban links.
@@ -395,14 +395,14 @@ public sealed partial class SunriseCCVars : CVars
      * Damage Overlay
      */
 
-    public static readonly CVarDef<bool> DamageOverlayEnable =
-        CVarDef.Create("damage_overlay.enable", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+    public static readonly CVarDef<bool> DamagePopupsEnable =
+        CVarDef.Create("damage_popups.enable", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
-    public static readonly CVarDef<bool> DamageOverlaySelf =
-        CVarDef.Create("damage_overlay.self", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+    public static readonly CVarDef<bool> DamagePopupsSelf =
+        CVarDef.Create("damage_popups.self", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
-    public static readonly CVarDef<bool> DamageOverlayStructures =
-        CVarDef.Create("damage_overlay.structures", true, CVar.CLIENTONLY | CVar.ARCHIVE);
+    public static readonly CVarDef<bool> DamagePopupsStructures =
+        CVarDef.Create("damage_popups.structures", true, CVar.CLIENTONLY | CVar.ARCHIVE);
 
     /*
      * Отключение звука новой ghost role

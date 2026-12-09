@@ -4,6 +4,10 @@
   name: ratvarian spear
   description: An ornate brass-tipped spear, forged to pierce through heretical armor.
   components:
+  - type: GuideHelp
+    guides:
+    - SunriseClockworkEquipment
+    - SunriseClockworkCult
   - type: Sprite
     sprite: _Sunrise/ClockworkCult/Weapons/ratvarian_spear.rsi
     layers:
@@ -23,6 +27,7 @@
     quickEquip: false
     slots:
     - back
+    - suitStorage
   - type: ClockworkThrownWeapon
   - type: AllyThrownCatch
     whitelist:
@@ -36,6 +41,10 @@
     stopBeforeCatch: true
   - type: ClockworkSpear
     embedChance: 0.6
+  - type: Tool
+    qualities:
+    - Prying
+  - type: Prying
   - type: MeleeEffectWielding
   - type: MeleeWeapon
     wideAnimationRotation: -135
@@ -128,13 +137,26 @@
         interactionRange: 2.0
 
 - type: entity
-  parent: SunriseClockSword
+  parent: BaseItem
   id: SunriseClockworkMarauderSword
   categories: [ HideSpawnMenu ]
   name: clockwork gladius
   description: A clockwork sword issued to the marauder.
   components:
+  - type: GuideHelp
+    guides:
+    - SunriseClockworkEquipment
+    - SunriseClockworkCult
+  - type: Sprite
+    sprite: _Sunrise/ClockworkCult/Weapons/clock_sword.rsi
+    state: clock_sword
+  - type: Appearance
+  - type: ClockworkSword
   - type: Unremoveable
+  - type: Tool
+    qualities:
+    - Prying
+  - type: Prying
   - type: MeleeWeapon
     wideAnimationRotation: -135
     attackRate: 1.25
@@ -142,7 +164,39 @@
       path: /Audio/Weapons/bladeslice.ogg
     damage:
       types:
-        Slash: 16
+        Slash: 15
+  - type: RestrictedFactionEquipment
+    igniteHostile: true
+    selfHitPopup: clockwork-weapon-self-hit
+    allowedUsers:
+      components:
+      - ClockworkCultist
+    hostileFactions:
+    - BloodCult
+    penaltyDamage:
+      types:
+        Slash: 20
+    hostileDamage:
+      types:
+        Heat: 35
+        Slash: 25
+    hostileFireStacks: 3
+    hostilePopupMessage: clockwork-item-hostile-rejected
+    penaltyPopup: clockwork-item-nonmember-rejected
+    selfHitOnAttack: true
+    dropOnFail: true
+    vomitNonMember: true
+    knockdownDuration: 5
+  - type: EnchantableItem
+    faction: Clockwork
+    allowedEnchants:
+    - ClockworkEnchantSwordBloodshed
+    - ClockworkEnchantSwordSwordsman
+  - type: UserInterface
+    interfaces:
+      enum.RadialSelectorUiKey.Key:
+        type: RadialSelectorBoundUserInterface
+        interactionRange: 2.0
 
 - type: entity
   parent: [ BaseRepairableShield, BaseRoundShield ]
@@ -151,6 +205,10 @@
   name: marauder's clockwork shield
   description: A clockwork shield issued to the marauder.
   components:
+  - type: GuideHelp
+    guides:
+    - SunriseClockworkEquipment
+    - SunriseClockworkCult
   - type: Sprite
     state: ratvarian-icon
   - type: Item
@@ -193,6 +251,10 @@
   name: clockwork hammer
   description: A massive brass warhammer with interlocking gears that deliver crushing kinetic blows.
   components:
+  - type: GuideHelp
+    guides:
+    - SunriseClockworkEquipment
+    - SunriseClockworkCult
   - type: Sprite
     sprite: _Sunrise/ClockworkCult/Weapons/clock_hammer.rsi
     layers:
@@ -212,7 +274,12 @@
     quickEquip: false
     slots:
     - back
+    - suitStorage
   - type: ClockworkThrownWeapon
+  - type: Tool
+    qualities:
+    - Prying
+  - type: Prying
   - type: AllyThrownCatch
     whitelist:
       components: [ClockworkCultist]
@@ -293,6 +360,10 @@
   name: rustless sword
   description: A masterwork blade of polished, untarnished brass that hums with precision.
   components:
+  - type: GuideHelp
+    guides:
+    - SunriseClockworkEquipment
+    - SunriseClockworkCult
   - type: Sprite
     sprite: _Sunrise/ClockworkCult/Weapons/clock_sword.rsi
     state: clock_sword
@@ -300,7 +371,16 @@
   - type: Item
     size: Normal
     sprite: _Sunrise/ClockworkCult/Weapons/clock_sword.rsi
+  - type: Clothing
+    quickEquip: false
+    slots:
+    - back
+    - suitStorage
   - type: ClockworkThrownWeapon
+  - type: Tool
+    qualities:
+    - Prying
+  - type: Prying
   - type: AllyThrownCatch
     whitelist:
       components: [ClockworkCultist]
@@ -362,6 +442,10 @@
   name: brass buckler
   description: A sturdy brass shield reinforced with celestial gears, capable of deflecting blows and lasers.
   components:
+  - type: GuideHelp
+    guides:
+    - SunriseClockworkEquipment
+    - SunriseClockworkCult
   - type: Sprite
     sprite: _Sunrise/ClockworkCult/Weapons/brass_buckler.rsi
     state: brass_buckler

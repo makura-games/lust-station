@@ -9,6 +9,7 @@ using Content.Shared.Buckle.Components;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Systems;
 using Content.Shared.Mind;
+using Content.Shared.Mind.Components;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Popups;
@@ -40,6 +41,7 @@ public sealed partial class ClockworkAltarSystem : EntitySystem
     [Dependency] private DisguiseSystem _disguise = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private ClockworkCultRuleSystem _ruleSystem = default!;
+    [Dependency] private ClockworkPowerPopupSystem _powerPopup = default!;
     [Dependency] private ClockworkCultistSystem _cultistSystem = default!;
     [Dependency] private HeartOfRatvarSystem _heartSystem = default!;
 
@@ -89,6 +91,16 @@ public sealed partial class ClockworkAltarSystem : EntitySystem
         }
     }
 
+    private bool HasMindHistory(EntityUid target)
+    {
+        if (_mind.TryGetMind(target, out _, out _))
+            return true;
+
+        // Уход в призрака не стирает факт того, что в теле прежде находился разум.
+        return TryComp<MindContainerComponent>(target, out var container) &&
+               (container.LastMind != null || container.LastMindStored != null);
+    }
+
     private void ProcessRitualTick(
         EntityUid altarUid,
         ClockworkAltarComponent altar,
@@ -117,6 +129,7 @@ public sealed partial class ClockworkAltarSystem : EntitySystem
                 _buckle.TryUnbuckle(victim, victim);
 
                 _ruleSystem.AdjustClockworkPower(altar.ConvertPower, rule);
+                _powerPopup.ShowPopup(altarUid, altar.ConvertPower);
 
                 if (altar.ConvertSound != null)
                     _audio.PlayPvs(altar.ConvertSound, altarUid);
@@ -173,6 +186,7 @@ public sealed partial class ClockworkAltarSystem : EntitySystem
                     _audio.PlayPvs(altar.SoulExtractSound, coords);
 
                 _ruleSystem.AdjustClockworkPower(altar.SoulExtractPower, rule);
+                _powerPopup.ShowPopup(altarUid, altar.SoulExtractPower);
                 altar.RitualSeconds = 0;
                 _appearance.SetData(altarUid, ClockworkAltarVisuals.State, ClockworkAltarVisualState.Idle);
             }
@@ -207,7 +221,8 @@ public sealed partial class ClockworkAltarSystem : EntitySystem
             }
 
             var isCultistVictim = victim != EntityUid.Invalid && _cultistSystem.IsCultist(victim);
-            var hasVictim = victim != EntityUid.Invalid && !isCultistVictim && _mobStateQuery.HasComponent(victim);
+            var hasVictim = victim != EntityUid.Invalid && !isCultistVictim &&
+                            _mobStateQuery.HasComponent(victim) && HasMindHistory(victim);
 
             if (altar.RitualVictim != victim)
                 ResetAltar(altarUid, altar, isAnchored);

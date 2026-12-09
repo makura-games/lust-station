@@ -6,6 +6,10 @@
   - SunriseClockworkGolemAppearance
   - BaseSpeciesMob
   components:
+  - type: GuideHelp
+    guides:
+    - SunriseClockworkConstructs
+    - SunriseClockworkCult
   - type: Damageable
     damageModifierSet: SunriseClockworkGolem
   - type: Injurable
@@ -78,6 +82,10 @@
   - MobCombat
   - BaseMobDestructible
   components:
+  - type: GuideHelp
+    guides:
+    - SunriseClockworkConstructs
+    - SunriseClockworkCult
   - type: Sprite
     drawdepth: Mobs
     sprite: _Sunrise/ClockworkCult/Mobs/clockwork_mobs.rsi
@@ -121,7 +129,7 @@
   - type: MobThresholds
     thresholds:
       0: Alive
-      175: Dead
+      100: Dead
   - type: CombatMode
     canDisarm: true
   - type: NpcFactionMember
@@ -131,6 +139,7 @@
     factions:
     - ClockworkCult
   - type: ClockworkCultist
+  - type: Insulated
   - type: ClockworkMarauder
   - type: TTS
     voice: Sentrybot
@@ -167,6 +176,10 @@
   - MobCombat
   - BaseMobDestructible
   components:
+  - type: GuideHelp
+    guides:
+    - SunriseClockworkConstructs
+    - SunriseClockworkCult
   - type: Sprite
     drawdepth: SmallMobs
     sprite: _Sunrise/ClockworkCult/Mobs/clockwork_mobs.rsi
@@ -198,6 +211,8 @@
         - SmallMobLayer
   - type: Damageable
     damageModifierSet: Metallic
+  - type: Insulated
+  - type: EyeProtection
   - type: Injurable
     damageContainer: Silicon
   - type: MobThresholds
@@ -295,6 +310,10 @@
   name: Ratvar, the Clockwork Justiciar
   description: A towering celestial automaton of golden brass and blinding gears. Reality itself bends and reshapes into brass before His gaze.
   components:
+  - type: GuideHelp
+    guides:
+    - SunriseClockworkRitual
+    - SunriseClockworkCult
   - type: Sprite
     drawdepth: Ghosts
     noRot: true
@@ -311,6 +330,7 @@
   - type: PointLight
     radius: 16.0
     energy: 6.0
+    castShadows: false
     color: "#ffb700"
   - type: AmbientSound
     volume: -2
@@ -388,7 +408,7 @@
     consumeEffects:
     - !type:NestedEffect
       proto: SunriseRatvarConsume
-    conversionInterval: 1.5
+    conversionInterval: 2.5
     conversionRadius: 8.0
     conversionMap: ClockworkWorldConversion
     moveSpeed: 0.42
@@ -407,6 +427,10 @@
   - BaseMobDestructible
   - MobNightVision
   components:
+  - type: GuideHelp
+    guides:
+    - SunriseClockworkConstructs
+    - SunriseClockworkCult
   - type: Sprite
     drawdepth: SmallMobs
     sprite: _Sunrise/ClockworkCult/Mobs/clockwork_mobs.rsi
@@ -515,6 +539,10 @@
   - BaseMobDestructible
   - MobNightVision
   components:
+  - type: GuideHelp
+    guides:
+    - SunriseClockworkConstructs
+    - SunriseClockworkCult
   - type: Sprite
     drawdepth: Mobs
     sprite: _Sunrise/ClockworkCult/Mobs/clockwork_mobs.rsi

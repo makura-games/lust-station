@@ -3,6 +3,7 @@ using Content.Shared._Sunrise.ClockworkCult;
 using Content.Shared._Sunrise.ClockworkCult.Components;
 using Content.Shared._Sunrise.Disguise;
 using Content.Shared._Sunrise.RadialSelector;
+using Content.Shared._Sunrise.StatusEffects;
 using Content.Shared.Bible.Components;
 using Content.Shared.Cuffs;
 using Content.Shared.Cuffs.Components;
@@ -671,14 +672,21 @@ public sealed partial class ClockworkItemEnchantSystem
             return;
         }
 
-        _stun.TryKnockdown(target, slab.Comp.StunKnockdownDuration, force: true);
+        _stun.TryUpdateParalyzeDuration(target, slab.Comp.StunParalyzeDuration);
         _stamina.TakeStaminaDamage(target, slab.Comp.StunStaminaDamage, source: user, with: slab.Owner);
+        if (TryComp<StaminaComponent>(target, out var stamina) && !stamina.Critical &&
+            _statusEffects.TryUpdateStatusEffectDuration(target, slab.Comp.StaminaDrainEffect, out var effect,
+                slab.Comp.StaminaDrainDuration) && TryComp<StaminaDrainStatusEffectComponent>(effect, out var drain))
+        {
+            drain.Source = user;
+            drain.Weapon = slab.Owner;
+        }
         _flash.Flash(target, user, slab.Owner, slab.Comp.StunFlashDuration, 1f, displayPopup: false);
 
         if (_borgQuery.HasComponent(target))
         {
             var coords = _transform.GetMapCoordinates(target);
-            _emp.EmpPulse(coords, slab.Comp.StunBorgEmpRange, slab.Comp.StunBorgEmpEnergy, slab.Comp.StunBorgEmpDuration, user);
+            TriggerClockworkEmpPulse(coords, slab.Comp.StunBorgEmpRange, slab.Comp.StunBorgEmpEnergy, slab.Comp.StunBorgEmpDuration, user);
             _expandingWave.SpawnEmpWave(coords, slab.Comp.StunBorgEmpRange);
         }
         else
