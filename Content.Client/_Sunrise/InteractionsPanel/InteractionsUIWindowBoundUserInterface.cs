@@ -56,7 +56,9 @@ public sealed partial class InteractionsWindowBoundUserInterface : BoundUserInte
                 interactionsState.AvailableInteractionIds,
                 // Lust edit - синхронизация настройки отключения панели.
                 interactionsState.PanelEnabled,
-                interactionsState.LoveDecayEnabled
+                interactionsState.LoveDecayEnabled,
+                interactionsState.UserSex,
+                interactionsState.TargetSex // Lust-Edit
             );
         }
     }

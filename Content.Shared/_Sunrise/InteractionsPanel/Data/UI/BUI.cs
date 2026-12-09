@@ -1,3 +1,4 @@
+using Content.Shared.Humanoid;
 using Robust.Shared.Configuration;
 using Robust.Shared.Network;
 using Robust.Shared.Serialization;
@@ -17,14 +18,19 @@ public sealed class InteractionWindowBoundUserInterfaceState(
     NetEntity targetEntity,
     List<string> availableInteractionIds,
     bool panelEnabled,
-    bool loveDecayEnabled) : BoundUserInterfaceState
+    bool loveDecayEnabled,
+    Sex? userSex,
+    Sex? targetSex) : BoundUserInterfaceState
 {
     public NetEntity UserEntity { get; } = userEntity;
     public NetEntity TargetEntity { get; } = targetEntity;
     public List<string> AvailableInteractionIds { get; } = availableInteractionIds;
     public bool PanelEnabled { get; } = panelEnabled;
     public bool LoveDecayEnabled { get; } = loveDecayEnabled;
+    public Sex? UserSex { get; } = userSex;
+    public Sex? TargetSex { get; } = targetSex;
 }
+// Lust edit end
 
 [Serializable, NetSerializable]
 public sealed class InteractionMessage : BoundUserInterfaceMessage
