@@ -1,0 +1,7 @@
+﻿- type: antagSpecifier
+  abstract: true
+  parent: BaseAntagSpecifier
+  id: LustCargoBlacklistedAntag
+  jobBlacklist:
+  - SalvageSpecialist
+  - MiningSpecialist
