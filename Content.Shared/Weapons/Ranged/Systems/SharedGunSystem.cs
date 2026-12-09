@@ -397,6 +397,10 @@ public abstract partial class SharedGunSystem : EntitySystem
             fromCoordinates = Transform(gun).Coordinates;
         }
         // Sunrise edit end
+        // Lust edit - не расходуем патроны и не стреляем из сущности без действительных координат
+        if (!fromCoordinates.IsValid(EntityManager))
+            return false;
+
         // Remove ammo
         var ev = new TakeAmmoEvent(shots, [], fromCoordinates, user);
 

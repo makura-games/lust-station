@@ -91,6 +91,13 @@ public sealed partial class BorgSystem : SharedBorgSystem
         }
         // Sunrise added end
 
+        // Lust edit start - отдельная обработка визуала сидящих боргов
+        var lustHandled = false;
+        UpdateLustBorgStandingVisuals(ent, ref lustHandled);
+        if (lustHandled)
+            return;
+        // Lust edit end
+
         if (_appearance.TryGetData<MobState>(ent.Owner, MobStateVisuals.State, out var state, ent.Comp2))
         {
             if (state != MobState.Alive)
@@ -110,6 +117,9 @@ public sealed partial class BorgSystem : SharedBorgSystem
         // Sunrise added end
         _sprite.LayerSetRsiState((ent.Owner, ent.Comp3), BorgVisualLayers.Light, hasPlayer ? ent.Comp1.HasMindState : ent.Comp1.NoMindState);
     }
+
+    // Lust edit - отдельная обработка визуала сидящих боргов
+    partial void UpdateLustBorgStandingVisuals(Entity<BorgChassisComponent?, AppearanceComponent?, SpriteComponent?> ent, ref bool handled);
 
     private void OnMMIAppearanceChanged(EntityUid uid, MMIComponent component, ref AppearanceChangeEvent args)
     {
