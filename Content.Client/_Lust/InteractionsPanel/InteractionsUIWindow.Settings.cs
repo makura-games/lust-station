@@ -25,7 +25,10 @@ public sealed partial class InteractionsUIWindow
         if (!args.Pressed)
         {
             if (!_panelEnabled)
+            {
+                _panelEnabled = true;
                 _owner?.SendBoundUserInterfaceMessage(new SetInteractionPanelEnabledMessage(true));
+            }
 
             return;
         }
@@ -117,6 +120,7 @@ public sealed partial class InteractionsUIWindow
         {
             confirmed = true;
             ApplySettings();
+            _panelEnabled = false;
             _owner?.SendBoundUserInterfaceMessage(new SetInteractionPanelEnabledMessage(false));
             confirmDialog.Close();
         };

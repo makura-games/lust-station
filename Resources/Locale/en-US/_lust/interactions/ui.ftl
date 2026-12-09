@@ -1,6 +1,6 @@
 # Lust added start
 interaction-panel-disable-label = Disable interaction panel
-interaction-panel-disable-description = Other players will not be able to open the interaction panel with your character.
+interaction-panel-disable-description = Other players will not be able to open your character's panel, and you will not be able to open theirs.
 interaction-panel-disable-confirmation-title = Disable interaction panel
 interaction-panel-disable-confirmation-text = Are you sure you want to disable the interaction panel?
 interaction-panel-disable-confirm = Disable

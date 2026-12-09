@@ -11,4 +11,7 @@ public sealed partial class InteractionsComponent
     /// </summary>
     [ViewVariables, AutoNetworkedField]
     public bool LoveDecayEnabled = true;
+
+    // Lust added - партнёр определяется последним фактически выполненным взаимодействием.
+    public EntityUid? LoveDecayPartner;
 }

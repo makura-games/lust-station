@@ -104,7 +104,22 @@ public partial class InteractionsPanel
 
     private bool ShouldDecayLove(Entity<InteractionsComponent> ent)
     {
-        return ent.Comp.LoveDecayEnabled;
+        if (ent.Comp.LoveDecayPartner is not { } partner ||
+            !TryComp<InteractionsComponent>(partner, out var partnerInteractions) ||
+            partnerInteractions.LoveDecayPartner != ent.Owner)
+            return ent.Comp.LoveDecayEnabled;
+
+        return ent.Comp.LoveDecayEnabled || partnerInteractions.LoveDecayEnabled;
+    }
+
+    private void TrackLoveDecayPartner(EntityUid user, EntityUid target)
+    {
+        if (!TryComp<InteractionsComponent>(user, out var userInteractions) ||
+            !TryComp<InteractionsComponent>(target, out var targetInteractions))
+            return;
+
+        userInteractions.LoveDecayPartner = target;
+        targetInteractions.LoveDecayPartner = user;
     }
 
     private void SetLoveDecayEnabledValue(Entity<InteractionsComponent> ent, bool enabled)
@@ -165,6 +180,6 @@ public partial class InteractionsPanel
 
         return TryComp<InteractionsComponent>(user, out var userInteractions) && userInteractions.Erp &&
                TryComp<InteractionsComponent>(target, out var targetInteractions) && targetInteractions.Erp &&
-               TryComp<ErpStatusComponent>(target, out var erpStatus) && erpStatus.Erp != Erp.No;
+               (!TryComp<ErpStatusComponent>(target, out var erpStatus) || erpStatus.Erp != Erp.No);
     }
 }

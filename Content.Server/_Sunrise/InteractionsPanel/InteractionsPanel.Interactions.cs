@@ -216,6 +216,8 @@ public partial class InteractionsPanel
 
         if (args is { IsCustom: true, CustomData: not null })
         {
+            // Lust added - снижение прогресса учитывает фактического партнёра по взаимодействию.
+            TrackLoveDecayPartner(ent.Owner, target.Value);
             HandleCustomInteraction(ent.Owner, target.Value, args.InteractionId, args.CustomData, userSession, targetSession, targetIsPlayer);
             return;
         }
@@ -225,6 +227,9 @@ public partial class InteractionsPanel
 
         if (!CheckAllAppearConditions(interactionPrototype, ent.Owner, target.Value))
             return;
+
+        // Lust added - снижение прогресса учитывает фактического партнёра по взаимодействию.
+        TrackLoveDecayPartner(ent.Owner, target.Value);
 
         var userPref = _playerCacheManager.GetEmoteVisibility(userSession.UserId);
         var targetPref = _playerCacheManager.GetEmoteVisibility(targetIsPlayer ? targetSession!.UserId : null);
