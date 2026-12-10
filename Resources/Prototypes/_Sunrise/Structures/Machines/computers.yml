@@ -505,11 +505,16 @@
   name: centcom communications computer
   components:
   - type: AccessReader
-    access: [[ "Command" ]]
+    access: [[ "CentralCommand" ]] # Lust-edit
   - type: CommunicationsConsole
     title: comms-console-announcement-title-centcom
     global: true
     announceVoice: NecoArcTwo
+    # Lust-start
+    allowedAlertLevels: [ Green, Blue, Violet, Yellow, Red, Gamma ]
+    forceAlertLevelChanges: true
+    canSelectAlertStation: true
+    # Lust-end
 
 - type: entity
   parent: BaseComputerShuttle

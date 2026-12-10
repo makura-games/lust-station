@@ -26,6 +26,9 @@ public sealed partial class AccessReaderComponent : Component
     [ViewVariables(VVAccess.ReadWrite)]
     public ProtoId<AccessGroupPrototype>? Group;
 
+    [ViewVariables] // Lust-edit
+    public HashSet<ProtoId<AccessGroupPrototype>> AdditionalGroups = new(); // Lust-edit
+
     [DataField, ViewVariables]
     public Dictionary<string, ProtoId<AccessGroupPrototype>> AlertAccesses = new();
 
@@ -135,6 +138,7 @@ public sealed class AccessReaderComponentState : ComponentState
     public List<HashSet<ProtoId<AccessLevelPrototype>>> AccessLists;
     public List<HashSet<ProtoId<AccessLevelPrototype>>>? AccessListsOriginal;
     public ProtoId<AccessGroupPrototype>? Group; // Sunrise-alertAccesses, нужно для связывания клиента с сервером
+    public HashSet<ProtoId<AccessGroupPrototype>> AdditionalGroups = new(); // Lust-edit
     public List<(NetEntity, uint)> AccessKeys;
     public Queue<AccessRecord> AccessLog;
     public int AccessLogLimit;

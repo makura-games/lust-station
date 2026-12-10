@@ -71,6 +71,7 @@ namespace Content.Server.PDA
             SubscribeLocalEvent<StationRenamedEvent>(OnStationRenamed);
             SubscribeLocalEvent<EntityRenamedEvent>(OnEntityRenamed, after: new[] { typeof(IdCardSystem) });
             SubscribeLocalEvent<AlertLevelChangedEvent>(OnAlertLevelChanged);
+            SubscribeLocalEvent<AdditionalAlertLevelChangedEvent>(OnAdditionalAlertLevelChanged); // Lust-edit
             SubscribeLocalEvent<PdaComponent, InventoryRelayedEvent<ChameleonControllerOutfitSelectedEvent>>(OnRelayedEventToIdCard);
             SubscribeLocalEvent<PdaComponent, InventoryRelayedEvent<VoiceMaskNameUpdatedEvent>>(OnRelayedEventToIdCard);
         }
@@ -229,6 +230,7 @@ namespace Content.Server.PDA
                     JobTitle = id?.LocalizedJobTitle,
                     StationAlertLevel = pda.StationAlertLevel,
                     StationAlertColor = pda.StationAlertColor,
+                    StationAlertLevels = pda.StationAlertLevels, // Lust-edit
                     EvacShuttleStatus = pda.ShuttleStatus, // Sunrise-edit
                     EvacShuttleTime = pda.ShuttleTime // Sunrise-edit
                 },
@@ -376,8 +378,7 @@ namespace Content.Server.PDA
             if (!TryComp(station, out AlertLevelComponent? alertComp))
                 return;
             pda.StationAlertLevel = alertComp.CurrentAlertLevel;
-            if (_prototype.Resolve(alertComp.CurrentAlertLevel, out var level))
-                pda.StationAlertColor = level.Color;
+            UpdateAdditionalAlertLevels((uid, pda), (station.Value, alertComp)); // Lust-edit
         }
 
         private string? GetDeviceNetAddress(EntityUid uid)

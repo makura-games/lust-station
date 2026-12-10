@@ -14,6 +14,7 @@
 - type: alertLevel
   id: Blue
   name: alert-level-blue
+  visualPriority: 10 # Lust-edit
   announcement: alert-level-blue-announcement
   instructions: alert-level-blue-instructions
   sound: /Audio/Misc/bluealert.ogg
@@ -29,6 +30,10 @@
 - type: alertLevel
   id: Yellow
   name: alert-level-yellow
+  # Lust-start
+  isAdditional: true
+  visualPriority: 20
+  # Lust-end
   announcement: alert-level-yellow-announcement
   instructions: alert-level-yellow-instructions
   sound: /Audio/Misc/notice1.ogg
@@ -44,6 +49,7 @@
 - type: alertLevel
   id: Red
   name: alert-level-red
+  visualPriority: 30 # Lust-edit
   announcement: alert-level-red-announcement
   instructions: alert-level-red-instructions
   sound: /Audio/Misc/redalert.ogg
@@ -62,6 +68,10 @@
 - type: alertLevel
   id: Violet
   name: alert-level-violet
+  # Lust-start
+  isAdditional: true
+  visualPriority: 21
+  # Lust-end
   announcement: alert-level-violet-announcement
   instructions: alert-level-violet-instructions
   sound: /Audio/Misc/notice1.ogg
@@ -74,6 +84,7 @@
   abstract: true
   id: BaseDelta
   name: alert-level-delta
+  visualPriority: 50 # Lust-edit
   instructions: alert-level-delta-instructions
   selectable: false
   disableSelection: true
@@ -98,6 +109,7 @@
 - type: alertLevel
   id: Epsilon
   name: alert-level-epsilon
+  visualPriority: 60 # Lust-edit
   announcement: alert-level-epsilon-announcement
   instructions: alert-level-epsilon-instructions
   selectable: false
@@ -114,6 +126,7 @@
 - type: alertLevel
   id: Gamma
   name: alert-level-gamma
+  visualPriority: 40 # Lust-edit
   announcement: alert-level-gamma-announcement
   instructions: alert-level-gamma-instructions
   selectable: false

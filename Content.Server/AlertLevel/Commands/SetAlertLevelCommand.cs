@@ -1,6 +1,8 @@
 ﻿using Content.Server.Administration;
+using Content.Server.Administration.Logs; // Lust-edit
 using Content.Shared.Administration;
 using Content.Shared.AlertLevel;
+using Content.Shared.Database; // Lust-edit
 using Content.Shared.Station;
 using Robust.Shared.Console;
 using Robust.Shared.Prototypes;
@@ -13,6 +15,7 @@ public sealed partial class SetAlertLevelCommand : LocalizedEntityCommands
     [Dependency] private AlertLevelSystem _alertLevelSystem = default!;
     [Dependency] private SharedStationSystem _stationSystem = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!; // Lust-edit
 
     public override string Command => "setalertlevel";
 
@@ -70,6 +73,23 @@ public sealed partial class SetAlertLevelCommand : LocalizedEntityCommands
             shell.WriteLine(LocalizationManager.GetString("cmd-setalertlevel-invalid-level"));
             return;
         }
+
+        // Lust-start
+        if (_prototype.Resolve<AlertLevelPrototype>(level, out var prototype) && prototype.IsAdditional)
+        {
+            var enabled = locked != false;
+            if (!_alertLevelSystem.TrySetAdditionalLevel(stationUid.Value, level, enabled, force: true))
+            {
+                shell.WriteLine(LocalizationManager.GetString("cmd-setalertlevel-additional-failed"));
+                return;
+            }
+
+            _adminLogger.Add(LogType.AdminCommands, LogImpact.High,
+                $"{EntityManager.ToPrettyString(player.AttachedEntity.Value):player} set additional alert level {level} to {enabled} on {EntityManager.ToPrettyString(stationUid.Value)}");
+
+            return;
+        }
+        // Lust-end
 
         _alertLevelSystem.SetLevel(stationUid.Value, level, force: true, locked: locked);
     }

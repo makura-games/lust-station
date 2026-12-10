@@ -22,8 +22,10 @@ public sealed partial class ExtendedAccessSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<SunriseAlertLevelChangedEvent>(OnAlertLevelChanged);
+        SubscribeLocalEvent<AdditionalAlertLevelChangedEvent>(OnAdditionalAlertLevelChanged); // Lust-edit
+        SubscribeLocalEvent<AlertLevelComponent, EntityTerminatingEvent>(OnAlertStationTerminating); // Lust-edit
 
-        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => RecreateToken());
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(_ => RoundCleanup()); // Lust-edit
     }
 
 
@@ -32,6 +34,8 @@ public sealed partial class ExtendedAccessSystem : EntitySystem
     /// </summary>
     private void OnAlertLevelChanged(ref SunriseAlertLevelChangedEvent ev)
     {
+        _appliedPrimary.TryAdd(ev.Station, ev.PreviousLevel); // Lust-edit
+
         if (!TryComp<AlertLevelComponent>(ev.Station, out var alert))
             return;
 
@@ -79,17 +83,10 @@ public sealed partial class ExtendedAccessSystem : EntitySystem
             colorOverride: Color.Yellow,
             sender: Loc.GetString("access-system-sender"));
 
-        var query = EntityQueryEnumerator<AccessReaderComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var reader, out var xform))
-        {
-            if (CompOrNull<StationMemberComponent>(xform.GridUid)?.Station != station)
-                continue;
-
-            if (reader.AlertAccesses.Count == 0)
-                continue;
-
-            _accessReader.UpdateAccess((uid, reader), level.Id.ToLowerInvariant());
-        }
+        // Lust-start
+        _appliedPrimary[station] = level;
+        ApplyAccess(station, level);
+        // Lust-end
     }
 
     private static void RecreateToken()

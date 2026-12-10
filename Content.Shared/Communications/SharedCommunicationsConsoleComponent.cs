@@ -10,7 +10,7 @@ namespace Content.Shared.Communications
     }
 
     [Serializable, NetSerializable]
-    public sealed class CommunicationsConsoleInterfaceState : BoundUserInterfaceState
+    public sealed partial class CommunicationsConsoleInterfaceState : BoundUserInterfaceState // Lust-edit
     {
         public readonly bool CanAnnounce;
         public readonly bool CanBroadcast = true;
@@ -50,6 +50,7 @@ namespace Content.Shared.Communications
     public sealed class CommunicationsConsoleSelectAlertLevelMessage(ProtoId<AlertLevelPrototype> level) : BoundUserInterfaceMessage
     {
         public ProtoId<AlertLevelPrototype> Level = level;
+        public NetEntity? Station; // Lust-edit
     }
 
     [Serializable, NetSerializable]

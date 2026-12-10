@@ -39,6 +39,7 @@ namespace Content.Shared.PDA
         [ViewVariables]
         public ProtoId<AlertLevelPrototype>? StationAlertLevel;
         [ViewVariables] public Color StationAlertColor = Color.White;
+        [ViewVariables] public List<Content.Shared._Lust.PDA.PdaAlertLevelInfo> StationAlertLevels = new(); // Lust-edit
         [ViewVariables] public TimeSpan? ShuttleTime; // Sunrise-edit
         [ViewVariables] public EvacShuttleStatus ShuttleStatus; // Sunrise-edit
     }

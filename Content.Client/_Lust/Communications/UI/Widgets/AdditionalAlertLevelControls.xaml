@@ -1,0 +1,13 @@
+<BoxContainer xmlns="https://spacestation14.io"
+    Orientation="Vertical">
+    <BoxContainer Name="StationSelectorContainer" Margin="9 0 9 6" Visible="False">
+        <Label StyleClasses="StatusFieldTitle" Margin="0 0 9 0"
+            Text="{Loc 'comms-console-alert-station-header'}" />
+        <OptionButton Name="StationSelector" HorizontalExpand="True" />
+    </BoxContainer>
+
+    <BoxContainer Name="AdditionalLevelsContainer" Orientation="Vertical" Margin="9 0 9 0" Visible="False">
+        <Label StyleClasses="StatusFieldTitle" Text="{Loc 'comms-console-additional-alert-levels-header'}" />
+        <BoxContainer Name="AdditionalLevelsList" Orientation="Vertical" />
+    </BoxContainer>
+</BoxContainer>

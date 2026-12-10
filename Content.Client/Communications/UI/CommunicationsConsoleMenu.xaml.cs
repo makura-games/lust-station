@@ -34,6 +34,8 @@ public sealed partial class CommunicationsConsoleMenu : FancyWindow
         ShuttleControls.OnShuttleRecalled += () => OnShuttleRecalled?.Invoke();
 
         RelayControls.OnToggleRelay += () => OnToggleRelay?.Invoke(); // Sunrise-Edit - подключаем виджет ретрансляции.
+
+        InitializeLustAlertControls(); // Lust-edit
     }
 
     /// <summary>

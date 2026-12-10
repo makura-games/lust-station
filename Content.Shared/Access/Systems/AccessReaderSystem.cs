@@ -120,7 +120,10 @@ public sealed partial class AccessReaderSystem : EntitySystem
             component.Group, //Sunrise added
             _recordsSystem.Convert(component.AccessKeys),
             component.AccessLog,
-            component.AccessLogLimit); // Sunrise-edit
+            component.AccessLogLimit) // Sunrise-edit
+        {
+            AdditionalGroups = new(component.AdditionalGroups), // Lust-edit
+        };
     }
 
     private void OnHandleState(EntityUid uid, AccessReaderComponent component, ref ComponentHandleState args)
@@ -143,6 +146,7 @@ public sealed partial class AccessReaderSystem : EntitySystem
         component.DenyTags = new(state.DenyTags);
         component.AccessLog = new(state.AccessLog);
         component.Group = state.Group != null ? new (state.Group) : null; // Sunrise added - автодоступы по коду
+        component.AdditionalGroups = new(state.AdditionalGroups); // Lust-edit
         component.AccessLogLimit = state.AccessLogLimit;
 
         // Sunrise added start - уведомляем client-side UI/overlays после изменения replicated access settings
@@ -352,16 +356,7 @@ public sealed partial class AccessReaderSystem : EntitySystem
     /// </summary>
     public bool IsAccessAllowedByExtendedAccess(ICollection<ProtoId<AccessLevelPrototype>> access, AccessReaderComponent reader)
     {
-        if (!ProtoMan.TryIndex(reader.Group, out var accessTags))
-            return false;
-
-        if (accessTags.Tags.Count == 0)
-            return false;
-
-        if (!accessTags.Tags.Any(access.Contains))
-            return false;
-
-        return true;
+        return IsAccessAllowedByAlertGroups(access, reader); // Lust-edit
     }
     // Sunrise-end
 
@@ -990,6 +985,8 @@ public sealed partial class AccessReaderSystem : EntitySystem
             ent.Comp.Group = value;
         else
             ent.Comp.Group = null;
+
+        ent.Comp.AdditionalGroups.Clear(); // Lust-edit
 
         Dirty(ent);
     }

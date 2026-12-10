@@ -30,6 +30,7 @@ public sealed partial class EmergencyLightSystem : SharedEmergencyLightSystem
 
         SubscribeLocalEvent<EmergencyLightComponent, EmergencyLightEvent>(OnEmergencyLightEvent);
         SubscribeLocalEvent<AlertLevelChangedEvent>(OnAlertLevelChanged);
+        SubscribeLocalEvent<AdditionalAlertLevelChangedEvent>(OnAdditionalAlertLevelChanged); // Lust-edit
         SubscribeLocalEvent<EmergencyLightComponent, ExaminedEvent>(OnEmergencyExamine);
         SubscribeLocalEvent<EmergencyLightComponent, PowerChangedEvent>(OnEmergencyPower);
     }
@@ -61,8 +62,7 @@ public sealed partial class EmergencyLightSystem : SharedEmergencyLightSystem
             if (_station.GetOwningStation(uid) is not { } station)
                 return;
 
-            if (!_alert.TryGetLevel(station, out var level)
-                || !ProtoMan.Resolve(level, out var proto))
+            if (!_alert.TryGetVisualAlertLevel(station, out _, out var proto)) // Lust-edit
                 return;
 
             args.PushMarkup(
@@ -91,30 +91,7 @@ public sealed partial class EmergencyLightSystem : SharedEmergencyLightSystem
 
     private void OnAlertLevelChanged(ref AlertLevelChangedEvent ev)
     {
-        if (!ProtoMan.Resolve(ev.AlertLevel, out var level))
-            return;
-
-        var query = EntityQueryEnumerator<EmergencyLightComponent, PointLightComponent, AppearanceComponent, TransformComponent>();
-        while (query.MoveNext(out var uid, out var light, out var pointLight, out var appearance, out var xform))
-        {
-            if (CompOrNull<StationMemberComponent>(xform.GridUid)?.Station != ev.Station)
-                continue;
-
-            _pointLight.SetColor(uid, level.EmergencyLightColor, pointLight);
-            _appearance.SetData(uid, EmergencyLightVisuals.Color, level.EmergencyLightColor, appearance);
-
-            if (level.ForceEnableEmergencyLights && !light.ForciblyEnabled)
-            {
-                light.ForciblyEnabled = true;
-                TurnOn((uid, light));
-            }
-            else if (!level.ForceEnableEmergencyLights && light.ForciblyEnabled)
-            {
-                // Previously forcibly enabled, and we went down an alert level.
-                light.ForciblyEnabled = false;
-                UpdateState((uid, light));
-            }
-        }
+        UpdateStationLights(ev.Station); // Lust-edit
     }
 
     public void SetState(EntityUid uid, EmergencyLightComponent component, EmergencyLightState state)
@@ -169,8 +146,7 @@ public sealed partial class EmergencyLightSystem : SharedEmergencyLightSystem
 
         // Show alert level on the light itself.
         if (_station.GetOwningStation(entity.Owner) is not { } station
-            || !_alert.TryGetLevel(station, out var level)
-            || !ProtoMan.Resolve(level, out var proto))
+            || !_alert.TryGetVisualAlertLevel(station, out _, out var proto)) // Lust-edit
         {
             TurnOff(entity, Color.Red); // if no alert, default to off red state
             return;

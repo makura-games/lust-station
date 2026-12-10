@@ -49,6 +49,7 @@ namespace Content.Shared.PDA
         public string? JobTitle;
         public string? StationAlertLevel;
         public Color StationAlertColor;
+        public List<Content.Shared._Lust.PDA.PdaAlertLevelInfo>? StationAlertLevels; // Lust-edit
         public TimeSpan? EvacShuttleTime; // Sunrise-edit
         public EvacShuttleStatus EvacShuttleStatus; // Sunrise-edit
     }

@@ -3,6 +3,7 @@
     xmlns:widgets="clr-namespace:Content.Client.Communications.UI.Widgets"
     xmlns:sunriseWidgets="clr-namespace:Content.Client._Sunrise.Communications.UI.Widgets"
     xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+    xmlns:lustWidgets="clr-namespace:Content.Client._Lust.Communications.UI.Widgets"
     MinSize="450 710" SetSize="450 710"
     Title="{Loc 'comms-console-menu-title'}">
     <BoxContainer Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True" Margin="12">
@@ -17,6 +18,16 @@
         </PanelContainer>
 
         <controls:HSpacer Spacing="12" />
+
+        <!-- Lust-start -->
+        <BoxContainer Name="AdditionalAlertPanel" Orientation="Vertical" Visible="False">
+            <PanelContainer StyleClasses="BackgroundPanelDark">
+                <lustWidgets:AdditionalAlertLevelControls Name="AdditionalAlertLevelControls" Margin="0 12 0 12" />
+            </PanelContainer>
+
+            <controls:HSpacer Spacing="12" />
+        </BoxContainer>
+        <!-- Lust-end -->
 
         <!-- Sunrise-Start: сохраняем управление ретрансляцией. -->
         <PanelContainer StyleClasses="BackgroundPanelDark">

@@ -65,6 +65,13 @@ namespace Content.Server.Communications
             SubscribeLocalEvent<CommunicationsConsoleComponent, CommunicationsConsoleToggleRelayMessage>(OnToggleRelayMessage);
             SubscribeLocalEvent<CommunicationsConsoleComponent, ListenEvent>(OnEntitySpokeNearbyRelay);
             // Sunrise-End
+
+            // Lust-start
+            SubscribeLocalEvent<AdditionalAlertLevelChangedEvent>(OnAdditionalAlertLevelChanged);
+            SubscribeLocalEvent<CommunicationsConsoleComponent, CommunicationsConsoleSetAdditionalAlertLevelMessage>(OnSetAdditionalAlertLevelMessage);
+            SubscribeLocalEvent<CommunicationsConsoleComponent, CommunicationsConsoleSelectAlertStationMessage>(OnSelectAlertStationMessage);
+            SubscribeLocalEvent<CommunicationsConsoleComponent, BoundUIOpenedEvent>(OnAlertConsoleOpened);
+            // Lust-end
         }
 
         public override void Update(float frameTime)
@@ -136,7 +143,12 @@ namespace Content.Server.Communications
             var query = EntityQueryEnumerator<CommunicationsConsoleComponent>();
             while (query.MoveNext(out var uid, out var comp))
             {
-                var entStation = _stationSystem.GetOwningStation(uid);
+                // Lust-start
+                if (!_uiSystem.IsUiOpen(uid, CommunicationsConsoleUiKey.Key))
+                    continue;
+
+                var entStation = ResolveAlertStation((uid, comp));
+                // Lust-end
                 if (args.Station == entStation)
                     UpdateCommsConsoleInterface(uid, comp);
             }
@@ -161,7 +173,8 @@ namespace Content.Server.Communications
         {
             var canRelay = comp.RelayCooldownRemaining <= 0f && !comp.IsRelaying && this.IsPowered(uid, EntityManager); // Sunrise-Edit
             // TODO: Use component states and predict the UI
-            _uiSystem.SetUiState(uid, CommunicationsConsoleUiKey.Key, new CommunicationsConsoleInterfaceState(
+            // Lust-start
+            var state = new CommunicationsConsoleInterfaceState(
                 CanAnnounce(comp),
                 CanCallOrRecall(comp),
                 _roundEndSystem.ExpectedCountdownEnd,
@@ -171,7 +184,11 @@ namespace Content.Server.Communications
                 MathF.Max(0f, comp.RelayCooldownRemaining),
                 MathF.Max(0f, comp.RelayTimeRemaining)
                 // Sunrise edit end
-            ));
+            );
+
+            FillAlertLevelState((uid, comp), state);
+            _uiSystem.SetUiState(uid, CommunicationsConsoleUiKey.Key, state);
+            // Lust-end
         }
 
         private static bool CanAnnounce(CommunicationsConsoleComponent comp)
@@ -224,11 +241,10 @@ namespace Content.Server.Communications
                 return;
             }
 
-            var stationUid = _stationSystem.GetOwningStation(uid);
-            if (stationUid != null)
-            {
-                _alertLevelSystem.SetLevel(stationUid.Value, message.Level);
-            }
+            // Lust-start
+            if (TrySetPrimaryAlertLevel((uid, comp), message.Level, message.Station))
+                UpdateCommsConsoleInterface(uid, comp);
+            // Lust-end
         }
 
         private void OnAnnounceMessage(EntityUid uid, CommunicationsConsoleComponent comp,

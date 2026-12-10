@@ -18,8 +18,6 @@ namespace Content.Client.Communications.UI;
 public sealed partial class CommunicationsConsoleBoundUserInterface(EntityUid owner, Enum uiKey) : BoundUserInterface(owner, uiKey)
 {
     [Dependency] private IConfigurationManager _cfg = default!;
-    [Dependency] private SharedStationSystem _station = default!;
-    [Dependency] private AlertLevelSystem _alertLevel = default!;
 
     [ViewVariables]
     private CommunicationsConsoleMenu? _menu;
@@ -38,6 +36,8 @@ public sealed partial class CommunicationsConsoleBoundUserInterface(EntityUid ow
         _menu.OnShuttleCalled += CallShuttle;
         _menu.OnShuttleRecalled += RecallShuttle;
         _menu.OnToggleRelay += ToggleRelayPressed; // Sunrise-Edit - сохраняем управление ретрансляцией в новом интерфейсе.
+        _menu.OnAdditionalAlertLevelChanged += AdditionalAlertLevelChanged; // Lust-edit
+        _menu.OnAlertStationSelected += AlertStationSelected; // Lust-edit
 
         if (EntMan.TryGetComponent<CommunicationsConsoleComponent>(Owner, out var console))
             _menu.SetBroadcastDisplayEntity(console.ScreenDisplayId);
@@ -52,7 +52,7 @@ public sealed partial class CommunicationsConsoleBoundUserInterface(EntityUid ow
         // _menu.CurrentAlertLevel = level;
         // _menu.AlertLevelSelectable = false;
         // _menu.AlertLevelButton.Disabled = true;
-        SendMessage(new CommunicationsConsoleSelectAlertLevelMessage(level));
+        SendMessage(new CommunicationsConsoleSelectAlertLevelMessage(level) { Station = _alertStation }); // Lust-edit
     }
 
     public void RadioAnnounceButtonPressed(string message)
@@ -85,19 +85,18 @@ public sealed partial class CommunicationsConsoleBoundUserInterface(EntityUid ow
         if (state is not CommunicationsConsoleInterfaceState commsState)
             return;
 
-        var stationUid = _station.GetOwningStation(Owner);
-
-        if (!EntMan.TryGetComponent<AlertLevelComponent>(stationUid, out var alertComp))
+        // Lust-start
+        if (commsState.CurrentAlertLevel is not { } currentAlertLevel)
             return;
 
         if (_menu != null)
         {
-            var currentAlertLevel = alertComp.CurrentAlertLevel;
-            var selectableAlertLevels = _alertLevel.GetSelectableAlertLevels((stationUid.Value, alertComp));
-            var canChangeAlertLevel = _alertLevel.CanChangeAlertLevel((stationUid.Value, alertComp));
-
-            _menu.UpdateState(commsState, currentAlertLevel, selectableAlertLevels, canChangeAlertLevel);
+            var hasAccess = HasAccess();
+            _alertStation = commsState.SelectedAlertStation;
+            _menu.UpdateState(commsState, currentAlertLevel, commsState.AlertLevels, commsState.AlertLevelSelectable && hasAccess);
             _menu.UpdateSunriseState(commsState); // Sunrise-Edit - обновляем состояние ретрансляции.
+            _menu.UpdateLustState(commsState, hasAccess);
         }
+        // Lust-end
     }
 }

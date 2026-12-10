@@ -24,7 +24,7 @@ public sealed partial class AlertLevelCondition : FireModeCondition
             alertSystem.TryGetLevel(stationMember.Station, out var alertLevel) &&
             alertLevel is { } level)
         {
-            return AlertLevels.Contains(level);
+            return AlertLevels.Contains(level) || alertSystem.IsAnyLevelActive(stationMember.Station, AlertLevels); // Lust-edit
         }
 
         return false;

@@ -220,12 +220,12 @@ namespace Content.Client.PDA
             // Sunrise-end
 
             var alertColor = state.PdaOwnerInfo.StationAlertColor;
-            (_alertLevel, _, _instructions) = _alert.AlertLevelData(state.PdaOwnerInfo.StationAlertLevel);
+            UpdateAlertLevelText(state.PdaOwnerInfo); // Lust-edit
 
             StationAlertLevelLabel.SetMarkup(Loc.GetString(
                 "comp-pda-ui-station-alert-level",
                 ("color", alertColor),
-                ("level", _alertLevel)
+                ("level", _alertLevelMarkup) // Lust-edit
             ));
             StationAlertLevelInstructions.SetMarkup(Loc.GetString(
                 "comp-pda-ui-station-alert-level-instructions",

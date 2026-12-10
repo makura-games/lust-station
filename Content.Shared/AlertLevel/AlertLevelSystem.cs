@@ -69,7 +69,7 @@ public sealed partial class AlertLevelSystem : EntitySystem
             if (!_prototype.Resolve(levelId, out var level))
                 continue;
 
-            if (level.Selectable)
+            if (level.Selectable && !level.IsAdditional) // Lust-edit
                 list.Add(levelId);
         }
 
@@ -141,6 +141,14 @@ public sealed partial class AlertLevelSystem : EntitySystem
 
         if (!_prototype.Resolve(level, out var prototype))
             return;
+
+        // Lust-start
+        if (prototype.IsAdditional)
+        {
+            TrySetAdditionalLevel(station, level, true, playSound, announce, force);
+            return;
+        }
+        // Lust-end
 
         var previousLevel = station.Comp.CurrentAlertLevel; // Sunrise-Edit - передаём предыдущий уровень Sunrise-системам
 

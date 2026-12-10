@@ -13,17 +13,14 @@ public sealed partial class AlertLevelDisplaySystem : EntitySystem
     public override void Initialize()
     {
         SubscribeLocalEvent<AlertLevelChangedEvent>(OnAlertChanged);
+        SubscribeLocalEvent<AdditionalAlertLevelChangedEvent>(OnAdditionalAlertChanged); // Lust-edit
         SubscribeLocalEvent<AlertLevelDisplayComponent, ComponentInit>(OnDisplayInit);
         SubscribeLocalEvent<AlertLevelDisplayComponent, PowerChangedEvent>(OnPowerChanged);
     }
 
     private void OnAlertChanged(ref AlertLevelChangedEvent args)
     {
-        var query = EntityQueryEnumerator<AlertLevelDisplayComponent, AppearanceComponent>();
-        while (query.MoveNext(out var uid, out _, out var appearance))
-        {
-            _appearance.SetData(uid, AlertLevelDisplay.CurrentLevel, args.AlertLevel, appearance);
-        }
+        UpdateDisplays(args.Station); // Lust-edit
     }
 
     private void OnDisplayInit(EntityUid uid, AlertLevelDisplayComponent alertLevelDisplay, ComponentInit args)
@@ -33,7 +30,10 @@ public sealed partial class AlertLevelDisplaySystem : EntitySystem
             var stationUid = _stationSystem.GetOwningStation(uid);
             if (stationUid != null && TryComp(stationUid, out AlertLevelComponent? alert))
             {
-                _appearance.SetData(uid, AlertLevelDisplay.CurrentLevel, alert.CurrentAlertLevel, appearance);
+                // Lust-start
+                var level = _alertLevel.TryGetVisualAlertLevel((stationUid.Value, alert), out var visual, out _) ? visual : alert.CurrentAlertLevel;
+                _appearance.SetData(uid, AlertLevelDisplay.CurrentLevel, level, appearance);
+                // Lust-end
             }
         }
     }

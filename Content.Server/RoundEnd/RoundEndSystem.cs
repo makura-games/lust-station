@@ -145,9 +145,7 @@ namespace Content.Server.RoundEnd
                 var stationUid = _stationSystem.GetOwningStation(requester.Value);
                 if (TryComp<AlertLevelComponent>(stationUid, out var alertLevelComp))
                 {
-                    duration = ProtoMan
-                        .Index(alertLevelComp.CurrentAlertLevel)
-                        .ShuttleTime;
+                    duration = GetAlertLevelShuttleTime(alertLevelComp); // Lust-edit
                 }
             }
 
