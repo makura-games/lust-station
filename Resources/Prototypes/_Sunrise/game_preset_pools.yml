@@ -2,8 +2,8 @@
   id: StorytellerPresetPool
   presets:
     StorytellerCalm: { min: 0, max: 300 }
-    StorytellerClassic: { min: 0, max: 300 }
-    StorytellerInsane: { min: 0, max: 300 }
+    StorytellerClassic: { min: 40, max: 300 }
+    StorytellerInsane: { min: 80, max: 300 }
   exclusionGroups:
     - [ StorytellerClassic, StorytellerInsane ]
     - [ StorytellerCalm ]
