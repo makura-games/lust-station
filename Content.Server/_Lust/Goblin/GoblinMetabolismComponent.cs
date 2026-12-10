@@ -14,7 +14,7 @@ public sealed partial class GoblinMetabolismComponent : Component
     /// Сколько урона ядом выводится за секунду, пока метаболизм работает.
     /// </summary>
     [DataField]
-    public float PoisonDecayPerSecond = 0.5f;
+    public float PoisonDecayPerSecond = 0.03f;
 
     /// <summary>
     /// Ниже этого значения суммарного урона ядом гоблин получает дебаф к настроению.
@@ -57,6 +57,8 @@ public sealed partial class GoblinMetabolismComponent : Component
             { "Blunt", -2f },
             { "Slash", -2f },
             { "Piercing", -2f },
+            { "Cellular", -2f },
+            { "Heat", -2f },
         },
     };
 }

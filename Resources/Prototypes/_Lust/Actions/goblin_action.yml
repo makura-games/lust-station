@@ -4,7 +4,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Action
-    useDelay: 900
+    useDelay: 30
     priority: 20
   - type: Sprite
     sprite: _Lust/Mobs/Species/Goblin/marking.rsi

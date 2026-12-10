@@ -178,7 +178,7 @@
     damageModifierSet: goblin
     damage:
       types:
-        Poison: 20
+        Poison: 40
   - type: Injurable
     damageContainer: Biological
   - type: Destructible
