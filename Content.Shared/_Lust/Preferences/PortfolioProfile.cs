@@ -1,6 +1,7 @@
 ﻿using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
+using System.Linq;
 
 namespace Content.Shared._Lust.Preferences;
 
@@ -193,7 +194,7 @@ public sealed partial class PortfolioProfile : IEquatable<PortfolioProfile>
 
     private static string ValidateEntry(string value, int maxLength)
     {
-        var trimmed = value.Trim();
+        var trimmed = string.Concat((value ?? string.Empty).Where(c => !char.IsSurrogate(c))).Trim();
         return trimmed.Length <= maxLength
             ? trimmed
             : trimmed[..maxLength];

@@ -38,6 +38,15 @@ public sealed partial class HumanoidCharacterProfile
         return new(this) { Portfolio = new(portfolio) };
     }
 
+    /// <summary>
+    /// Защита от null данных от клиента
+    /// </summary>
+    public void EnsureLustProfileValid()
+    {
+        Portfolio ??= new PortfolioProfile();
+        Portfolio.EnsureValid();
+    }
+
     private void CopyLustProfile(HumanoidCharacterProfile other)
     {
         Erp = other.Erp;

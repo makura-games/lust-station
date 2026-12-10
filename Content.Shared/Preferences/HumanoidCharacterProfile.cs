@@ -821,7 +821,7 @@ namespace Content.Shared.Preferences
             }
 
             EnsureSunriseProfileValid(speciesPrototype, sex, session, collection, sponsorPrototypes); // Sunrise-Edit
-            Portfolio.EnsureValid(); // Lust-edit
+            EnsureLustProfileValid(); // Lust edit - проверяем и ограничиваем портфолио
 
             PreferenceUnavailable = prefsUnavailableMode;
 
