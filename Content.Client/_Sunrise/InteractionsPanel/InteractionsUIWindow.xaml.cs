@@ -155,12 +155,7 @@ public sealed partial class InteractionsUIWindow : DefaultWindow
 
     private void OnApplySettings(BaseButton.ButtonEventArgs args)
     {
-        ApplySettings();
-    }
-
-    // Lust edit - применяет отложенные настройки окна перед его возможным закрытием.
-    private void ApplySettings()
-    {
+        // Lust edit - применяет настройки окна только по явному нажатию кнопки.
         var emoteVisible = EmoteVisibilityCheckBox.Pressed;
         var expand = HideTopPanelCheckBox.Pressed;
         SetEmoteVisibility(emoteVisible);

@@ -57,6 +57,18 @@ public partial class InteractionsPanel
         ent.Comp.Erp = enabled;
         Dirty(ent);
 
+        if (TryComp<ErpStatusComponent>(ent, out var erpStatus))
+        {
+            var oldErp = erpStatus.Erp;
+            var newErp = enabled ? Erp.Yes : Erp.No;
+            if (oldErp != newErp)
+            {
+                erpStatus.Erp = newErp;
+                Dirty(ent, erpStatus);
+                RaiseLocalEvent(ent.Owner, new ErpChangedEvent(oldErp, newErp));
+            }
+        }
+
         if (!enabled)
         {
             ClosePanelsTargeting(ent);
@@ -112,14 +124,39 @@ public partial class InteractionsPanel
         return ent.Comp.LoveDecayEnabled || partnerInteractions.LoveDecayEnabled;
     }
 
+    private static readonly TimeSpan LoveDecayPartnerTimeout = TimeSpan.FromMinutes(5);
+
     private void TrackLoveDecayPartner(EntityUid user, EntityUid target)
     {
         if (!TryComp<InteractionsComponent>(user, out var userInteractions) ||
             !TryComp<InteractionsComponent>(target, out var targetInteractions))
             return;
 
+        var now = _gameTiming.CurTime;
         userInteractions.LoveDecayPartner = target;
+        userInteractions.LoveDecayPartnerLastInteraction = now;
         targetInteractions.LoveDecayPartner = user;
+        targetInteractions.LoveDecayPartnerLastInteraction = now;
+    }
+
+    private void UpdateLoveDecayPartner(EntityUid uid, InteractionsComponent interactions)
+    {
+        if (interactions.LoveDecayPartner is not { } partner)
+            return;
+
+        if (interactions.LoveDecayPartnerLastInteraction is { } lastInteraction &&
+            _gameTiming.CurTime - lastInteraction < LoveDecayPartnerTimeout)
+            return;
+
+        interactions.LoveDecayPartner = null;
+        interactions.LoveDecayPartnerLastInteraction = null;
+
+        if (TryComp<InteractionsComponent>(partner, out var partnerInteractions) &&
+            partnerInteractions.LoveDecayPartner == uid)
+        {
+            partnerInteractions.LoveDecayPartner = null;
+            partnerInteractions.LoveDecayPartnerLastInteraction = null;
+        }
     }
 
     private void SetLoveDecayEnabledValue(Entity<InteractionsComponent> ent, bool enabled)
@@ -179,7 +216,6 @@ public partial class InteractionsPanel
             return true;
 
         return TryComp<InteractionsComponent>(user, out var userInteractions) && userInteractions.Erp &&
-               TryComp<InteractionsComponent>(target, out var targetInteractions) && targetInteractions.Erp &&
-               (!TryComp<ErpStatusComponent>(target, out var erpStatus) || erpStatus.Erp != Erp.No);
+               TryComp<InteractionsComponent>(target, out var targetInteractions) && targetInteractions.Erp;
     }
 }

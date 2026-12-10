@@ -141,7 +141,23 @@ public partial class InteractionsPanel
         if (_mobState.IsDead(entity))
             return false;
         // Lust-End
-        return TryOpenUI(player, entity); // Lust edit - проверка доступности панели.
+
+        if (entity != player && TryComp<InteractionsComponent>(entity, out var targetInteractions) &&
+            !targetInteractions.Erp)
+        {
+            _popup.PopupClient(Loc.GetString("interaction-panel-target-disabled"), player, player);
+            return true;
+        }
+
+        if (entity != player && TryComp<InteractionsComponent>(player, out var userInteractions) &&
+            !userInteractions.Erp)
+        {
+            _popup.PopupClient(Loc.GetString("interaction-panel-user-disabled"), player, player);
+            return true;
+        }
+
+        TryOpenUI(player, entity); // Lust edit - ввод по цели панели поглощается даже при отказе.
+        return true;
     }
 
     private void DidEquipped(EntityUid uid, InteractionsComponent component, DidEquipHandEvent args)
@@ -472,6 +488,8 @@ public partial class InteractionsPanel
 
     private void UpdateLove(EntityUid uid, InteractionsComponent comp, float frameTime)
     {
+        UpdateLoveDecayPartner(uid, comp);
+
         if (comp.LoveAmount <= 0)
         {
             if (TryComp<LoveVisionComponent>(uid, out var loveVisionComp) && loveVisionComp.FromLoveSystem)

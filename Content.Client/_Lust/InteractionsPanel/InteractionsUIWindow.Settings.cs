@@ -119,7 +119,6 @@ public sealed partial class InteractionsUIWindow
         confirmButton.OnPressed += _ =>
         {
             confirmed = true;
-            ApplySettings();
             _panelEnabled = false;
             _owner?.SendBoundUserInterfaceMessage(new SetInteractionPanelEnabledMessage(false));
             confirmDialog.Close();

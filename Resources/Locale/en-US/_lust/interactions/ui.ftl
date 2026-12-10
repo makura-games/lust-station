@@ -6,5 +6,7 @@ interaction-panel-disable-confirmation-text = Are you sure you want to disable t
 interaction-panel-disable-confirm = Disable
 interaction-panel-disable-cancel = Cancel
 interaction-panel-disable-love-decay-label = Disable progress decay
-interaction-panel-disable-love-decay-description = Progress decay is disabled while this checkbox is selected and resumes when it is cleared.
+interaction-panel-disable-love-decay-description = Progress decay stops only when both you and your current partner have disabled it. The partner link expires 5 minutes after the last interaction.
+interaction-panel-target-disabled = This character's interaction panel is disabled.
+interaction-panel-user-disabled = Your interaction panel is disabled.
 # Lust added end
