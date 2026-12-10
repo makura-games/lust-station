@@ -16,6 +16,7 @@ public sealed partial class InteractionsUIWindow
     private bool _updatingPanelSetting;
     private bool _loveDecayEnabled = true;
     private bool _updatingLoveDecaySetting;
+    private DefaultWindow? _disablePanelConfirmDialog;
 
     private void OnDisableInteractionPanelToggled(BaseButton.ButtonToggledEventArgs args)
     {
@@ -54,6 +55,9 @@ public sealed partial class InteractionsUIWindow
 
     private void OpenDisablePanelConfirmation()
     {
+        if (_disablePanelConfirmDialog != null)
+            return;
+
         DisableInteractionPanelCheckBox.Disabled = true;
 
         var confirmDialog = new DefaultWindow
@@ -61,6 +65,8 @@ public sealed partial class InteractionsUIWindow
             Title = Loc.GetString("interaction-panel-disable-confirmation-title"),
             MinSize = new Vector2(340, 150)
         };
+        _disablePanelConfirmDialog = confirmDialog;
+        OnClose += OnInteractionPanelClosed;
 
         var dialogPanel = new PanelContainer
         {
@@ -109,6 +115,8 @@ public sealed partial class InteractionsUIWindow
         var confirmed = false;
         confirmDialog.OnClose += () =>
         {
+            OnClose -= OnInteractionPanelClosed;
+            _disablePanelConfirmDialog = null;
             DisableInteractionPanelCheckBox.Disabled = false;
             if (!confirmed)
                 DisableInteractionPanelCheckBox.Pressed = false;
@@ -118,6 +126,9 @@ public sealed partial class InteractionsUIWindow
 
         confirmButton.OnPressed += _ =>
         {
+            if (_disablePanelConfirmDialog != confirmDialog)
+                return;
+
             confirmed = true;
             _panelEnabled = false;
             _owner?.SendBoundUserInterfaceMessage(new SetInteractionPanelEnabledMessage(false));
@@ -131,5 +142,10 @@ public sealed partial class InteractionsUIWindow
         dialogPanel.AddChild(dialogBox);
         confirmDialog.AddChild(dialogPanel);
         confirmDialog.OpenCentered();
+    }
+
+    private void OnInteractionPanelClosed()
+    {
+        _disablePanelConfirmDialog?.Close();
     }
 }

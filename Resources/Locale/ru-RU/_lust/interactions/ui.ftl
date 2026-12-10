@@ -6,7 +6,7 @@ interaction-panel-disable-confirmation-text = Вы уверены, что хот
 interaction-panel-disable-confirm = Отключить
 interaction-panel-disable-cancel = Отмена
 interaction-panel-disable-love-decay-label = Отключить снижение прогресса
-interaction-panel-disable-love-decay-description = Снижение прогресса прекратится, только если вы и ваш текущий партнёр отключили его. Связь с партнёром сбрасывается через 5 минут после последнего взаимодействия.
+interaction-panel-disable-love-decay-description = Снижение прогресса отключено только тогда, когда флажок включён у вас обоих. Если кто-то из вас снимет его, снижение прогресса возобновится. Связь с партнёром сбрасывается через 5 минут после последнего взаимодействия.
 interaction-panel-target-disabled = У этого персонажа отключена панель взаимодействия.
 interaction-panel-user-disabled = У вас отключена панель взаимодействия.
 # Lust added end
