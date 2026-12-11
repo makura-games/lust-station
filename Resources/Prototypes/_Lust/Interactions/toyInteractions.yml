@@ -57,7 +57,7 @@
   appearConditions:
   - !type:HasTargetCondition
     allowSelfTargeting: false
-  - !type:SexCondition
+  - !type:LustSexCondition
     checkInitiator: false
     checkTarget: true
     requiredSex: [ Female, Futanari ]
@@ -111,7 +111,7 @@
   appearConditions:
   - !type:HasTargetCondition
     allowSelfTargeting: false
-  - !type:SexCondition
+  - !type:LustSexCondition
     checkInitiator: false
     checkTarget: true
     requiredSex: [ Futanari, Male ]
@@ -157,7 +157,7 @@
   category: Fleshlights
   appearConditions:
   - !type:SelfOnlyCondition
-  - !type:SexCondition
+  - !type:LustSexCondition
     checkInitiator: true
     checkTarget: false
     requiredSex: [ Futanari, Male ]
@@ -250,7 +250,7 @@
   category: Dildos
   appearConditions:
   - !type:SelfOnlyCondition
-  - !type:SexCondition
+  - !type:LustSexCondition
     checkInitiator: true
     checkTarget: false
     requiredSex: [ Female, Futanari ]

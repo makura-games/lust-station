@@ -1,4 +1,4 @@
-﻿- type: interaction
+- type: interaction
   id: MouthQuickPeck
   isErp: false
   name: lust-interaction-MouthQuickPeck
@@ -83,7 +83,7 @@
   appearConditions:
   - !type:HasTargetCondition
     allowSelfTargeting: false
-  - !type:SexCondition
+  - !type:LustSexCondition
     checkInitiator: true
     checkTarget: false
     requiredSex: [ Male, Futanari ]
@@ -146,7 +146,7 @@
   appearConditions:
   - !type:HasTargetCondition
     allowSelfTargeting: false
-  - !type:SexCondition
+  - !type:LustSexCondition
     checkInitiator: true
     checkTarget: false
     requiredSex: [ Male, Futanari ]
@@ -182,7 +182,7 @@
   appearConditions:
   - !type:HasTargetCondition
     allowSelfTargeting: false
-  - !type:SexCondition
+  - !type:LustSexCondition
     checkInitiator: true
     checkTarget: false
     requiredSex: [ Male, Futanari ]

@@ -1,4 +1,4 @@
-﻿- type: interaction
+- type: interaction
   id: FeetFaceLickDoggyStyleSound1
   isErp: true
   name: lust-interaction-FeetFaceLickDoggyStyleSound1
@@ -98,7 +98,7 @@
   appearConditions:
   - !type:HasTargetCondition
     allowSelfTargeting: false
-  - !type:SexCondition
+  - !type:LustSexCondition
     checkInitiator: false
     checkTarget: true
     requiredSex: [ Male, Futanari ]
