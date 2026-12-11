@@ -1,3 +1,4 @@
+using Content.Shared.Humanoid;
 using Robust.Shared.GameStates;
 
 // Lust edit - настройки Sunrise-панели хранятся в папке форка.
@@ -11,6 +12,11 @@ public sealed partial class InteractionsComponent
     /// </summary>
     [ViewVariables, AutoNetworkedField]
     public bool LoveDecayEnabled = true;
+
+    /// <summary>
+    /// ERP status to restore when the interaction panel is enabled again.
+    /// </summary>
+    public Erp? ErpBeforePanelDisable;
 
     /// <summary>Персонаж, с которым недавно было взаимодействие.</summary>
     public EntityUid? LoveDecayPartner;
