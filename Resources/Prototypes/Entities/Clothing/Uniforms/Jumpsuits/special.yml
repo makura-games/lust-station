@@ -41,14 +41,14 @@
     sprite: Clothing/Uniforms/Jumpsuits/Special/operative.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpsuits/Special/operative.rsi
-  # Sunrise added start - сохраняем защитные свойства формы оперативника.
+  # Lust edit start - сохраняем защитные свойства формы оперативника.
   - type: Armor
     modifiers:
       coefficients:
         Slash: 0.95
   - type: StaminaResistance
     damageCoefficient: 0.95
-  # Sunrise added end
+  # Lust edit end
   - type: StaticPrice
     price: 500
 
@@ -59,9 +59,9 @@
   description: Uniform for subpar operative LARPers performing tactical insulated glove theft in deep space.
   components:
   - type: Sprite
-    sprite: Clothing/Uniforms/Jumpsuits/Special/operative.rsi
+    sprite: Clothing/Uniforms/Jumpsuits/Special/operative.rsi # Lust edit - используем существующий спрайт, так как tacticool.rsi отсутствует.
   - type: Clothing
-    sprite: Clothing/Uniforms/Jumpsuits/Special/operative.rsi
+    sprite: Clothing/Uniforms/Jumpsuits/Special/operative.rsi # Lust edit - используем существующий спрайт, так как tacticool.rsi отсутствует.
   # Too cool for sensors to be on
   - type: SuitSensor
     randomMode: false

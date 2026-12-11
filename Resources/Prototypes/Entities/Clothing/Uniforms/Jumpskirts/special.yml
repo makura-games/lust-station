@@ -8,7 +8,7 @@
     sprite: Clothing/Uniforms/Jumpskirts/Special/operative_s.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpskirts/Special/operative_s.rsi
-  # Sunrise added start - сохраняем защитные свойства формы оперативника.
+  # Lust edit start - сохраняем защитные свойства формы оперативника.
   - type: Armor
     modifiers:
       coefficients:
@@ -17,20 +17,20 @@
         Heat: 0.95
   - type: StaminaResistance
     damageCoefficient: 0.95
-  # Sunrise added end
+  # Lust edit end
   - type: StaticPrice
     price: 500
 
 - type: entity
-  parent: ClothingUniformJumpskirtOperative # Sunrise-Edit - наследуем защиту формы оперативника.
+  parent: ClothingUniformJumpskirtOperative # Lust edit - наследуем защиту формы оперативника.
   id: ClothingUniformJumpskirtTacticool
   name: tacticool jumpskirt
   description: Uniform for subpar operative LARPers performing tactical insulated glove theft in deep space.
   components:
   - type: Sprite
-    sprite: Clothing/Uniforms/Jumpskirts/Special/operative_s.rsi
+    sprite: Clothing/Uniforms/Jumpskirts/Special/operative_s.rsi # Lust edit - используем существующий спрайт, так как tacticool_s.rsi отсутствует.
   - type: Clothing
-    sprite: Clothing/Uniforms/Jumpskirts/Special/operative_s.rsi
+    sprite: Clothing/Uniforms/Jumpskirts/Special/operative_s.rsi # Lust edit - используем существующий спрайт, так как tacticool_s.rsi отсутствует.
   # Too cool for sensors to be on
   - type: SuitSensor
     randomMode: false
