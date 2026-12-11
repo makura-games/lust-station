@@ -148,4 +148,13 @@ public sealed partial class InteractionsUIWindow
     {
         _disablePanelConfirmDialog?.Close();
     }
+
+    // Lust added - закрываем дочерний диалог вместе с основным окном.
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+            _disablePanelConfirmDialog?.Close();
+
+        base.Dispose(disposing);
+    }
 }
