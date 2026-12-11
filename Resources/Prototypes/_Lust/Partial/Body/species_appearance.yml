@@ -1,0 +1,14 @@
+﻿- type: !PartialOnly entity
+  id: BaseSpeciesLayers
+  components:
+  - type: Sprite
+    layers:
+    # Слои запираемой экипировки под бельём
+    - map: [ "lockable_under" ]
+    - map: [ "lockable_chest" ]
+    # Слой запираемой экипировки поверх белья
+    - map: [ "lockable_underpants" ]
+    # Обычный слой запираемой экипировки
+    - map: [ "lockable_normal" ]
+    # Затычка
+    - map: [ "plug" ]

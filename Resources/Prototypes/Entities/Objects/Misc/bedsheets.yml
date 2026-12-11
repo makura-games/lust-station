@@ -333,7 +333,6 @@
   - type: ToolRefinable
     refineResult:
     - id: ClothingOuterGhostSheet #ghostly!
-      # amound: 1 # lust-add
   - type: Sprite
     state: sheetwhite
   - type: Clothing

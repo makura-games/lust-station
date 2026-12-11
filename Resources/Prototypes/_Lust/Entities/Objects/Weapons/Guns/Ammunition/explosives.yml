@@ -1,0 +1,29 @@
+﻿- type: entity
+  parent: [ BulletGrenadeCleanade, BaseSyndicateContraband ]
+  id: LustBulletGrenadePhosgene
+  name: ferrochromic acid grenade
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: SmokeOnTrigger
+    duration: 3.5
+    spreadAmount: 10
+    smokePrototype: TearGasSmokeWhite
+    solution:
+      reagents:
+      - ReagentId: FerrochromicAcid
+        Quantity: 10
+      - ReagentId: TearGas
+        Quantity: 5
+      - ReagentId: Razorium
+        Quantity: 5
+
+- type: entity
+  parent: [ GrenadeCleanade, BaseSyndicateContraband ]
+  id: LustGrenadePhosgene
+  name: 'граната с фосгеном'
+  description: 'Граната с токсичным газом, обжигающее лёгкие.'
+  components:
+  - type: CartridgeAmmo
+    proto: LustBulletGrenadePhosgene
+  - type: Contraband
+    severity: Syndicate

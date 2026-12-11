@@ -319,13 +319,6 @@
     proto: vulpkanin
   - type: Vocal
     emoteSounds: MaleVulpkanin
-    # lust archived start
-#    sounds:
-#      Male: MaleVulpkanin
-#      Female: FemaleVulpkanin
-#      Futanari: FemaleVulpkanin # Lust edit - используем женский набор звуков
-#      Unsexed: MaleVulpkanin
-  # lust archived end
   - type: Damageable
     damageModifierSet: Vulpkanin
   - type: MeleeWeapon
@@ -370,11 +363,6 @@
     leftBareFootState: [ footprint-left-bare-cat ]
     rightBareFootState: [ footprint-right-bare-cat ]
   # Sunrise edit end
-  # Lust start
-  - type: Scent
-    personalScentProfile: LustVulpkanin
-  - type: Smell
-  # Lust end
   - type: Bloodstream
     bloodReferenceSolution:
       reagents:

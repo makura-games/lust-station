@@ -1,0 +1,14 @@
+﻿- type: !PartialOnly entity
+  id: MobDwarf
+  components:
+  - type: Scent
+    personalScentProfile: LustDwarf
+
+# OBSOLETE
+#  - type: Vocal
+#    emoteSounds: UnisexDwarf
+#    sounds:
+#      Male: UnisexDwarf
+#      Female: FemaleDwarf
+#      Futanari: FemaleDwarf # Lust edit - используем женский набор звуков
+#      Unsexed: UnisexDwarf

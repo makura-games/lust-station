@@ -120,21 +120,13 @@
     nameFormat: name-format-regal-rat
   - type: NameIdentifier
     group: null  # Strips the numeric identifier from the rat king's name, since they already have randomly-generated names anyway
-# lust-edit-start
-#  - type: Grammar
-#    attributes:
-#      proper: true
-#      gender: male
-# lust-edit-end
-  - type: GuideHelp
-    guides:
-    - MinorAntagonists
-# lust-edit-start
   - type: Grammar
     attributes:
       proper: true
-      gender: female
-  # lust-edit-end
+      gender: male
+  - type: GuideHelp
+    guides:
+    - MinorAntagonists
   - type: Tool
     qualities:
     - Slicing
@@ -146,10 +138,6 @@
   - type: VentCrawler
   - type: NightVision
   # Sunrise-end
-  # Lust-Start
-  - type: TTS
-    voice: Planya
-  # Lust-End
 
 - type: entity
   id: MobRatKingBuff

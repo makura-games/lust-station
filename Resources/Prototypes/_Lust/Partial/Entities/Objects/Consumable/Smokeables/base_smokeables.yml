@@ -1,0 +1,7 @@
+﻿- type: !PartialOnly entity
+  id: BaseSmokable
+  components:
+  - type: ScentEmitter
+    slot: mask
+    scent: LustSmoke
+    duration: 900

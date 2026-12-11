@@ -1,0 +1,11 @@
+﻿- type: !PartialOnly entity
+  id: XenoborgModuleBasic
+  components:
+  - type: ItemBorgModule
+    hands:
+    - hand:
+        emptyRepresentative: ClothingHeadHatBeret
+        emptyLabel: borg-slot-heat-empty
+        whitelist:
+          tags:
+          - WhitelistChameleon

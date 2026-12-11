@@ -1,0 +1,7 @@
+﻿- type: !PartialOnly entity
+  id: C4
+  components:
+  - type: ScentEmitter
+    spot: AnySlot
+    scent: LustGunpowder
+    duration: 900

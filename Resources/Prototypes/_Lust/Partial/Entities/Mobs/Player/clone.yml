@@ -1,0 +1,5 @@
+﻿- type: !PartialOnly cloningSettings
+  id: Body
+  components:
+  # general
+  - ErpStatus
