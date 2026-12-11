@@ -11,18 +11,22 @@ public enum InteractionWindowUiKey : byte
     Key
 }
 
+// Lust edit - состояние включает настройку доступности панели взаимодействия.
 [Serializable, NetSerializable]
-// Lust edit start - передаём актуальный пол в состоянии BUI
 public sealed class InteractionWindowBoundUserInterfaceState(
     NetEntity userEntity,
     NetEntity targetEntity,
     List<string> availableInteractionIds,
+    bool panelEnabled,
+    bool loveDecayEnabled,
     Sex? userSex,
     Sex? targetSex) : BoundUserInterfaceState
 {
     public NetEntity UserEntity { get; } = userEntity;
     public NetEntity TargetEntity { get; } = targetEntity;
     public List<string> AvailableInteractionIds { get; } = availableInteractionIds;
+    public bool PanelEnabled { get; } = panelEnabled;
+    public bool LoveDecayEnabled { get; } = loveDecayEnabled;
     public Sex? UserSex { get; } = userSex;
     public Sex? TargetSex { get; } = targetSex;
 }
