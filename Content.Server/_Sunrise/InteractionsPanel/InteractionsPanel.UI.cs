@@ -95,7 +95,12 @@ public partial class InteractionsPanel
             interactionIds,
             userSex,
             targetSex
-        );
+        )
+        {
+            // Lust-Start: тот же запрет используем для клиентских кастомных действий.
+            TargetErpLocked = HasTargetErpLock(user, target)
+            // Lust-End
+        };
     }
 
     private List<InteractionPrototype> FetchInteractions(EntityUid user, EntityUid target)
@@ -105,6 +110,10 @@ public partial class InteractionsPanel
 
         foreach (var interaction in allInteractions)
         {
+            // Lust-Start: фильтруем ERP-действия по метке прототипа и запрету цели.
+            if (IsInteractionBlockedByErp(user, target, interaction))
+                continue;
+            // Lust-End
 
             if (interaction.AppearConditions.Count == 0)
             {
