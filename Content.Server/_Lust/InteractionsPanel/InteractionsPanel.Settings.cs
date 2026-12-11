@@ -55,16 +55,12 @@ public partial class InteractionsPanel
     private void DoSetInteractionPanelEnabled(Entity<InteractionsComponent> ent, bool enabled)
     {
         ent.Comp.Erp = enabled;
+        Dirty(ent);
 
         if (TryComp<ErpStatusComponent>(ent, out var erpStatus))
         {
             var oldErp = erpStatus.Erp;
-            var newErp = enabled
-                ? ent.Comp.ErpBeforePanelDisable ?? oldErp
-                : Erp.No;
-
-            ent.Comp.ErpBeforePanelDisable = enabled ? null : oldErp;
-
+            var newErp = enabled ? Erp.Yes : Erp.No;
             if (oldErp != newErp)
             {
                 erpStatus.Erp = newErp;
@@ -72,12 +68,6 @@ public partial class InteractionsPanel
                 RaiseLocalEvent(ent.Owner, new ErpChangedEvent(oldErp, newErp));
             }
         }
-        else if (enabled)
-        {
-            ent.Comp.ErpBeforePanelDisable = null;
-        }
-
-        Dirty(ent);
 
         if (!enabled)
         {

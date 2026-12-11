@@ -145,14 +145,14 @@ public partial class InteractionsPanel
         if (entity != player && TryComp<InteractionsComponent>(entity, out var targetInteractions) &&
             !targetInteractions.Erp)
         {
-            _popup.PopupEntity(Loc.GetString("interaction-panel-target-disabled"), player, player);
+            _popup.PopupClient(Loc.GetString("interaction-panel-target-disabled"), player, player);
             return true;
         }
 
         if (entity != player && TryComp<InteractionsComponent>(player, out var userInteractions) &&
             !userInteractions.Erp)
         {
-            _popup.PopupEntity(Loc.GetString("interaction-panel-user-disabled"), player, player);
+            _popup.PopupClient(Loc.GetString("interaction-panel-user-disabled"), player, player);
             return true;
         }
 
