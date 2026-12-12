@@ -1,5 +1,5 @@
+using Content.Shared._Lust.Preferences;
 using Content.Shared.Humanoid;
-using Robust.Shared.Serialization;
 
 #pragma warning disable IDE0130 // Namespace does not match folder structure
 namespace Content.Shared.Preferences;
@@ -14,6 +14,9 @@ public sealed partial class HumanoidCharacterProfile
 
     [DataField]
     public Virginity AnalVirginity { get; set; } = Virginity.Yes;
+
+    [DataField]
+    public PortfolioProfile Portfolio { get; set; } = new();
 
     public HumanoidCharacterProfile WithErp(Erp erp)
     {
@@ -30,18 +33,36 @@ public sealed partial class HumanoidCharacterProfile
         return new(this) { AnalVirginity = analVirginity };
     }
 
+    public HumanoidCharacterProfile WithPortfolio(PortfolioProfile portfolio)
+    {
+        return new(this) { Portfolio = new(portfolio) };
+    }
+
+    /// <summary>
+    /// Защита от null данных от клиента
+    /// </summary>
+    public void EnsureLustProfileValid()
+    {
+        Portfolio ??= new PortfolioProfile();
+        Portfolio.EnsureValid();
+    }
+
     private void CopyLustProfile(HumanoidCharacterProfile other)
     {
         Erp = other.Erp;
         Virginity = other.Virginity;
         AnalVirginity = other.AnalVirginity;
+        // Портфоли
+        Portfolio = new(other.Portfolio);
     }
 
     private bool LustProfileEquals(HumanoidCharacterProfile other)
     {
         return Erp == other.Erp &&
                Virginity == other.Virginity &&
-               AnalVirginity == other.AnalVirginity;
+               AnalVirginity == other.AnalVirginity &&
+               // Парфтоли
+               Portfolio.Equals(other.Portfolio);
     }
 
     private void AddLustHashCode(ref HashCode hashCode)
@@ -49,5 +70,7 @@ public sealed partial class HumanoidCharacterProfile
         hashCode.Add((int) Erp);
         hashCode.Add((int) Virginity);
         hashCode.Add((int) AnalVirginity);
+        // Портфоли
+        hashCode.Add(Portfolio);
     }
 }
