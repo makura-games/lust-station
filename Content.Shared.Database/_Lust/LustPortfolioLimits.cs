@@ -1,4 +1,4 @@
-namespace Content.Shared._Lust.Preferences;
+namespace Content.Shared.Database;
 
 /// <summary>
 /// Единые лимиты длин для портфолио.
@@ -10,7 +10,7 @@ namespace Content.Shared._Lust.Preferences;
 /// При изменении любого лимита в сторону увеличения НЕОБХОДИМА новая миграция,
 /// иначе БД отклонит строки длиннее текущей колонки.
 /// </remarks>
-public static class LustPorftolioLimits
+public static class LustPortfolioLimits
 {
     /// <summary>
     /// Многострочные поля портфолио (черты, образование, история и т.д.).

@@ -1,4 +1,4 @@
-﻿namespace Content.Shared._Lust.Preferences;
+namespace Content.Shared.Database;
 
 /// <summary>
 /// Семейное положение персонажа. Хранится как enum в PortfolioProfile.MaritalStatusValue.

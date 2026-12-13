@@ -183,7 +183,7 @@ public sealed partial class GeneralStationRecordConsoleWindow : DefaultWindow
     {
         RecordContainer.RemoveAllChildren();
         // Sunrise edit start - расширенная редактируемая запись
-        var newRecord = new LustGeneralRecord( // Lust edit - Подмена концоли санрайза на концоль ласта с полями портфолио
+        var newRecord = new LustGeneralRecord( // Lust edit - Подмена консоли Sunrise на консоль Lust с полями портфолио
             record,
             enableDelete,
             canRedactSensitiveData,

@@ -7,6 +7,7 @@ using Content.Server.Station.Systems;
 using Content.Shared.StationRecords.Events;
 using Content.Shared._Lust.Preferences;
 using Content.Shared._Lust.MedicalRecords;
+using Content.Shared.Database;
 using Content.Shared._Sunrise.Helpers;
 using Content.Shared.Access.Components;
 using Content.Shared.Access.Systems;
@@ -338,9 +339,9 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
         {
             var portfolio = new PortfolioProfile(profile?.Portfolio);
             if (msg.PhysiologicalTraits is { } physiological)
-                portfolio.PhysiologicalTraits = physiological.SanitizeInput(LustPorftolioLimits.PortfolioText);
+                portfolio.PhysiologicalTraits = physiological.SanitizeInput(LustPortfolioLimits.PortfolioText);
             if (msg.PsychologicalTraits is { } psychological)
-                portfolio.PsychologicalTraits = psychological.SanitizeInput(LustPorftolioLimits.PortfolioText);
+                portfolio.PsychologicalTraits = psychological.SanitizeInput(LustPortfolioLimits.PortfolioText);
             portfolio.EnsureValid();
 
             profile = (profile ?? new HumanoidCharacterProfile()).WithPortfolio(portfolio);

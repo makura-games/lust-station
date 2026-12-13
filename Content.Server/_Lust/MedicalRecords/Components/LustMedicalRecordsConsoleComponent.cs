@@ -6,7 +6,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._Lust.MedicalRecords.Components;
 
 /// <summary>
-/// Компонент мед концоли, хранит данные о ней
+/// Компонент медконсоли, хранит данные о ней
 /// </summary>
 [RegisterComponent, Access(typeof(LustMedicalRecordsConsoleSystem))]
 public sealed partial class LustMedicalRecordsConsoleComponent : Component

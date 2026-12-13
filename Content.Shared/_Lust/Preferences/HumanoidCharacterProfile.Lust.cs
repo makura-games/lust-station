@@ -61,7 +61,7 @@ public sealed partial class HumanoidCharacterProfile
         return Erp == other.Erp &&
                Virginity == other.Virginity &&
                AnalVirginity == other.AnalVirginity &&
-               // Парфтоли
+               // Портфолио
                Portfolio.Equals(other.Portfolio);
     }
 

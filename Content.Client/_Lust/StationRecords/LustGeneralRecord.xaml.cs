@@ -2,6 +2,7 @@
 using Content.Client.Lobby;
 using Content.Client.Roles;
 using Content.Shared._Lust.Preferences;
+using Content.Shared.Database;
 using Content.Shared._Sunrise.Helpers;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Preferences;

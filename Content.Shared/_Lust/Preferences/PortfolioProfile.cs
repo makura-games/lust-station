@@ -1,4 +1,5 @@
-﻿using Content.Shared.Humanoid.Prototypes;
+﻿using Content.Shared.Database;
+using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization;
 using System.Linq;
@@ -6,7 +7,7 @@ using System.Linq;
 namespace Content.Shared._Lust.Preferences;
 
 /// <summary>
-/// Класс портфолио хранит в себе всю информацию портфоли и медтоды, создания, капирования, сравнения, хеширования
+/// Класс портфолио хранит в себе всю информацию портфолио и методы создания, копирования, сравнения, хеширования
 /// </summary>
 [DataDefinition]
 [Serializable, NetSerializable]
@@ -170,19 +171,19 @@ public sealed partial class PortfolioProfile : IEquatable<PortfolioProfile>
     /// </summary>
     public void EnsureValid()
     {
-        DistinguishingFeatures = ValidateEntry(DistinguishingFeatures, LustPorftolioLimits.PortfolioText);
-        Education = ValidateEntry(Education, LustPorftolioLimits.PortfolioText);
-        WorkExperience = ValidateEntry(WorkExperience, LustPorftolioLimits.PortfolioText);
-        CloseRelatives = ValidateEntry(CloseRelatives, LustPorftolioLimits.PortfolioText);
-        EmergencyContact = ValidateEntry(EmergencyContact, LustPorftolioLimits.PortfolioText);
-        PhysiologicalTraits = ValidateEntry(PhysiologicalTraits, LustPorftolioLimits.PortfolioText);
-        PsychologicalTraits = ValidateEntry(PsychologicalTraits, LustPorftolioLimits.PortfolioText);
-        ArrestHistory = ValidateEntry(ArrestHistory, LustPorftolioLimits.PortfolioText);
-        ConvictionHistory = ValidateEntry(ConvictionHistory, LustPorftolioLimits.PortfolioText);
+        DistinguishingFeatures = ValidateEntry(DistinguishingFeatures, LustPortfolioLimits.PortfolioText);
+        Education = ValidateEntry(Education, LustPortfolioLimits.PortfolioText);
+        WorkExperience = ValidateEntry(WorkExperience, LustPortfolioLimits.PortfolioText);
+        CloseRelatives = ValidateEntry(CloseRelatives, LustPortfolioLimits.PortfolioText);
+        EmergencyContact = ValidateEntry(EmergencyContact, LustPortfolioLimits.PortfolioText);
+        PhysiologicalTraits = ValidateEntry(PhysiologicalTraits, LustPortfolioLimits.PortfolioText);
+        PsychologicalTraits = ValidateEntry(PsychologicalTraits, LustPortfolioLimits.PortfolioText);
+        ArrestHistory = ValidateEntry(ArrestHistory, LustPortfolioLimits.PortfolioText);
+        ConvictionHistory = ValidateEntry(ConvictionHistory, LustPortfolioLimits.PortfolioText);
         MaritalStatusValue = ValidateEntry(MaritalStatusValue);
-        Region = ValidateEntry(Region, LustPorftolioLimits.PortfolioShortText);
-        PlanetOrColony = ValidateEntry(PlanetOrColony, LustPorftolioLimits.PortfolioShortText);
-        Address = ValidateEntry(Address, LustPorftolioLimits.PortfolioShortText);
+        Region = ValidateEntry(Region, LustPortfolioLimits.PortfolioShortText);
+        PlanetOrColony = ValidateEntry(PlanetOrColony, LustPortfolioLimits.PortfolioShortText);
+        Address = ValidateEntry(Address, LustPortfolioLimits.PortfolioShortText);
     }
 
     private static MaritalStatus ValidateEntry(MaritalStatus maritalStatus)

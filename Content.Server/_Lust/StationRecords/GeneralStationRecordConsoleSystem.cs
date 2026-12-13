@@ -1,4 +1,5 @@
 ﻿using Content.Shared._Lust.Preferences;
+using Content.Shared.Database;
 using Content.Shared.StationRecords;
 using Robust.Shared.Utility;
 
@@ -6,7 +7,7 @@ using Robust.Shared.Utility;
 namespace Content.Server.StationRecords;
 
 /// <summary>
-/// Расширение системы печатанья информаци в концоли станционного учёта о человеке
+/// Расширение системы печатанья информаци в консоли станционного учёта о человеке
 /// </summary>
 public sealed partial class GeneralStationRecordConsoleSystem
 {
@@ -29,7 +30,7 @@ public sealed partial class GeneralStationRecordConsoleSystem
     }
 
     /// <summary>
-    /// Приминяем измменение только мед данных в общем records
+    /// Применяем изменение только мед данных в общем records
     /// </summary>
     internal GeneralStationRecord PreserveMedicalPortfolio(
         GeneralStationRecord incoming,
