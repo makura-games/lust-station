@@ -8,7 +8,7 @@ using Robust.Shared.Utility;
 namespace Content.Server.StationRecords;
 
 /// <summary>
-/// Расширение системы печатанья информаци в консоли станционного учёта о человеке
+/// Расширение системы печати информации в консоли станционного учёта о человеке
 /// </summary>
 public sealed partial class GeneralStationRecordConsoleSystem
 {
@@ -31,7 +31,7 @@ public sealed partial class GeneralStationRecordConsoleSystem
     }
 
     /// <summary>
-    /// Проверка запрещающая устанавливать скрытые рассы иск если своя расса уже скрытая
+    /// Проверка запрещает выставлять скрытую расу, если она не совпадает с текущей расой записи.
     /// </summary>
     private bool CanSaveRecord(GeneralStationRecord incoming, GeneralStationRecord stored)
     {

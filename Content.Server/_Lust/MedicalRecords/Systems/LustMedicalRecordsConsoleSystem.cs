@@ -115,7 +115,7 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
         Entity<LustMedicalRecordsConsoleComponent> ent,
         ref AfterInteractUsingEvent args)
     {
-        if (args.Handled || !args.CanReach)
+        if (args.Handled || !args.CanReach || !HasComp<IdCardComponent>(args.Used))
             return;
 
         args.Handled = TryToggleBiometrics(ent, args.Used, args.User);
@@ -129,10 +129,11 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
         Entity<LustMedicalRecordsConsoleComponent> ent,
         ref GotEmaggedEvent args)
     {
-        if (args.Handled)
+        if (!TryUnlockBiometrics(ent))
             return;
 
-        args.Handled = TryUnlockBiometrics(ent);
+        args.Handled = true;
+        args.Repeatable = true;
     }
 
     /// <summary>
@@ -182,6 +183,12 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
         Entity<LustMedicalRecordsConsoleComponent> ent,
         EntityUid actor)
     {
+        if (ent.Comp.BiometricsEmagged)
+        {
+            DenyBiometricsChange(ent, actor);
+            return false;
+        }
+
         if (!CanLockBiometrics(ent, actor))
         {
             if (ent.Comp.BiometricsUnlocked)
@@ -199,7 +206,7 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
         EntityUid actor,
         bool quiet = false)
     {
-        if (!ent.Comp.BiometricsUnlocked)
+        if (!ent.Comp.BiometricsUnlocked || ent.Comp.BiometricsEmagged)
             return false;
 
         return CanAccess(ent, actor, quiet);
@@ -226,6 +233,12 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
         EntityUid used,
         EntityUid user)
     {
+        if (ent.Comp.BiometricsEmagged)
+        {
+            DenyBiometricsChange(ent, user);
+            return false;
+        }
+
         if (!CanToggleBiometrics(ent, used, user, out var deniedByAccess))
         {
             if (deniedByAccess)
@@ -246,6 +259,9 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
         bool quiet = false)
     {
         deniedByAccess = false;
+
+        if (ent.Comp.BiometricsEmagged)
+            return false;
 
         if (!this.IsPowered(ent.Owner, EntityManager))
             return false;
@@ -280,6 +296,18 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
     }
 
     /// <summary>
+    /// Отказ в изменении биометрии на эмагнутой консоли.
+    /// </summary>
+    private void DenyBiometricsChange(Entity<LustMedicalRecordsConsoleComponent> ent, EntityUid user)
+    {
+        _audio.PlayPvs(ent.Comp.FailedSound, ent.Owner);
+        _popup.PopupEntity(
+            Loc.GetString("lust-medical-records-access-denied"),
+            ent.Owner,
+            user);
+    }
+
+    /// <summary>
     /// Разблокировка биометрии эмагом.
     /// </summary>
     private bool TryUnlockBiometrics(Entity<LustMedicalRecordsConsoleComponent> ent)
@@ -293,12 +321,18 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
 
     private bool CanUnlockBiometrics(Entity<LustMedicalRecordsConsoleComponent> ent)
     {
-        return !ent.Comp.BiometricsUnlocked;
+        return !ent.Comp.BiometricsEmagged;
     }
 
     private void DoUnlockBiometrics(Entity<LustMedicalRecordsConsoleComponent> ent)
     {
         ent.Comp.BiometricsUnlocked = true;
+        ent.Comp.BiometricsEmagged = true;
+
+        // Взломанная консоль открыта всем.
+        if (TryComp<AccessReaderComponent>(ent.Owner, out var reader))
+            _access.TryClearAccesses((ent.Owner, reader));
+
         UpdateUserInterface(ent.Owner, ent.Comp, ent.Comp.BiometricsUnlocked);
     }
 

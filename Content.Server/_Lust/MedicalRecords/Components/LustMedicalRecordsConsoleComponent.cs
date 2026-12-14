@@ -25,6 +25,11 @@ public sealed partial class LustMedicalRecordsConsoleComponent : Component
     public bool BiometricsUnlocked;
 
     /// <summary>
+    /// Биометрия разблокирована эмагом, заблокировать её больше нельзя.
+    /// </summary>
+    public bool BiometricsEmagged;
+
+    /// <summary>
     /// Тег доступа, открывающий редактирование биометрии.
     /// По умолчанию — <c>Captain</c>.
     /// </summary>
