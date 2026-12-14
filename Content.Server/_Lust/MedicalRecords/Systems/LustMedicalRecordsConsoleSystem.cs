@@ -161,21 +161,44 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
         Entity<LustMedicalRecordsConsoleComponent> ent,
         ref LustMedicalRecordsLockBiometricsMessage msg)
     {
-        if (!CanAccess(ent, msg.Actor))
+        TryLockBiometrics(ent, msg.Actor);
+    }
+
+    private bool TryLockBiometrics(
+        Entity<LustMedicalRecordsConsoleComponent> ent,
+        EntityUid actor)
+    {
+        if (!CanLockBiometrics(ent, actor))
         {
             _audio.PlayPvs(ent.Comp.FailedSound, ent.Owner);
-            return;
+            return false;
         }
 
-        if (!ent.Comp.BiometricsUnlocked)
-            return;
+        DoLockBiometrics(ent, actor);
+        return true;
+    }
 
+    private bool CanLockBiometrics(
+        Entity<LustMedicalRecordsConsoleComponent> ent,
+        EntityUid actor,
+        bool quiet = false)
+    {
+        if (!CanAccess(ent, actor, quiet))
+            return false;
+
+        return ent.Comp.BiometricsUnlocked;
+    }
+
+    private void DoLockBiometrics(
+        Entity<LustMedicalRecordsConsoleComponent> ent,
+        EntityUid actor)
+    {
         ent.Comp.BiometricsUnlocked = false;
         _audio.PlayPvs(ent.Comp.SuccessfulSound, ent.Owner);
         _popup.PopupEntity(
             Loc.GetString("lust-medical-records-biometrics-locked"),
             ent.Owner,
-            msg.Actor);
+            actor);
         UpdateUserInterface(ent.Owner, ent.Comp, ent.Comp.BiometricsUnlocked);
     }
 
