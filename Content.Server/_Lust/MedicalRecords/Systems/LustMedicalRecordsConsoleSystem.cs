@@ -81,10 +81,24 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnRecordModified(ref RecordModifiedEvent args)
     {
+        UpdateStationConsoles(args.Key.OriginStation);
+    }
+
+    [SubscribeLocalEvent]
+    private void OnRecordRemoved(ref RecordRemovedEvent args)
+    {
+        UpdateStationConsoles(args.Key.OriginStation);
+    }
+
+    /// <summary>
+    /// Рассылает свежий стейт всем медконсолям станции.
+    /// </summary>
+    private void UpdateStationConsoles(EntityUid station)
+    {
         var consoles = EntityQueryEnumerator<LustMedicalRecordsConsoleComponent>();
         while (consoles.MoveNext(out var uid, out var console))
         {
-            if (_station.GetOwningStation(uid) != args.Key.OriginStation)
+            if (_station.GetOwningStation(uid) != station)
                 continue;
 
             UpdateUserInterface(uid, console, console.BiometricsUnlocked);
@@ -170,7 +184,9 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
     {
         if (!CanLockBiometrics(ent, actor))
         {
-            _audio.PlayPvs(ent.Comp.FailedSound, ent.Owner);
+            if (ent.Comp.BiometricsUnlocked)
+                _audio.PlayPvs(ent.Comp.FailedSound, ent.Owner);
+
             return false;
         }
 
@@ -183,10 +199,10 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
         EntityUid actor,
         bool quiet = false)
     {
-        if (!CanAccess(ent, actor, quiet))
+        if (!ent.Comp.BiometricsUnlocked)
             return false;
 
-        return ent.Comp.BiometricsUnlocked;
+        return CanAccess(ent, actor, quiet);
     }
 
     private void DoLockBiometrics(
@@ -256,7 +272,7 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
     {
         ent.Comp.BiometricsUnlocked = !ent.Comp.BiometricsUnlocked;
         _audio.PlayPvs(ent.Comp.CardInsertSound, ent.Owner);
-        var message = ent.Comp.BiometricsUnlocked
+        LocId message = ent.Comp.BiometricsUnlocked
             ? "lust-medical-records-biometrics-unlocked"
             : "lust-medical-records-biometrics-locked";
         _popup.PopupEntity(Loc.GetString(message), ent.Owner, user);
@@ -310,18 +326,23 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
         EntityUid actor,
         bool quiet = false)
     {
-        if (!CanAccess(ent, actor, quiet))
-            return false;
-
         if (selectedKey is null)
-            return ent.Comp.ActiveKey is not null;
+        {
+            if (ent.Comp.ActiveKey is null)
+                return false;
+
+            return CanAccess(ent, actor, quiet);
+        }
 
         if (_station.GetOwningStation(ent.Owner) is not { } station)
             return false;
 
-        return _records.TryGetRecord<GeneralStationRecord>(
-            new StationRecordKey(selectedKey.Value, station),
-            out _);
+        if (!_records.TryGetRecord<GeneralStationRecord>(
+                new StationRecordKey(selectedKey.Value, station),
+                out _))
+            return false;
+
+        return CanAccess(ent, actor, quiet);
     }
 
     private void DoSelectRecord(Entity<LustMedicalRecordsConsoleComponent> ent, uint? selectedKey)
@@ -359,9 +380,6 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
         EntityUid actor,
         bool quiet = false)
     {
-        if (!CanAccess(ent, actor, quiet))
-            return false;
-
         if (ent.Comp.ActiveKey != msg.RecordId
             || (msg.Gender is { } gender && !Enum.IsDefined(typeof(Gender), gender))
             || _station.GetOwningStation(ent.Owner) is not { } station)
@@ -387,7 +405,7 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
             && (msg.Fingerprint is not null || msg.DNA is not null))
             return false;
 
-        return true;
+        return CanAccess(ent, actor, quiet);
     }
 
     private bool DoSaveRecord(Entity<LustMedicalRecordsConsoleComponent> ent, LustMedicalRecordsSaveMessage msg)
@@ -461,8 +479,7 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
             return false;
         }
 
-        DoPrintRecord(ent, recordId, actor);
-        return true;
+        return DoPrintRecord(ent, recordId, actor);
     }
 
     private bool CanPrintRecord(
@@ -471,9 +488,6 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
         EntityUid actor,
         bool quiet = false)
     {
-        if (!CanAccess(ent, actor, quiet))
-            return false;
-
         if (ent.Comp.ActiveKey != recordId)
             return false;
 
@@ -489,33 +503,37 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
         if (_station.GetOwningStation(ent.Owner) is not { } station)
             return false;
 
-        return _records.TryGetRecord<GeneralStationRecord>(
-            new StationRecordKey(recordId, station),
-            out _);
+        if (!_records.TryGetRecord<GeneralStationRecord>(
+                new StationRecordKey(recordId, station),
+                out _))
+            return false;
+
+        return CanAccess(ent, actor, quiet);
     }
 
-    private void DoPrintRecord(
+    private bool DoPrintRecord(
         Entity<LustMedicalRecordsConsoleComponent> ent,
         uint recordId,
         EntityUid actor)
     {
         if (_station.GetOwningStation(ent.Owner) is not { } station)
-            return;
+            return false;
 
         var key = new StationRecordKey(recordId, station);
         if (!_records.TryGetRecord<GeneralStationRecord>(key, out var record))
-            return;
+            return false;
 
         _records.TryGetRecord<MedicalRecord>(key, out var medicalRecord);
 
         var printed = Spawn(ent.Comp.Paper, Transform(ent).Coordinates);
-        _hands.PickupOrDrop(actor, printed, checkActionBlocker: false);
-
         if (!TryComp<PaperComponent>(printed, out var paper))
         {
+            QueueDel(printed);
             _audio.PlayPvs(ent.Comp.FailedSound, ent.Owner);
-            return;
+            return false;
         }
+
+        _hands.PickupOrDrop(actor, printed, checkActionBlocker: false);
 
         var unrecognized = Loc.GetString("printed-station-records-unrecognized");
         string Printable(string? value) => string.IsNullOrWhiteSpace(value)
@@ -549,6 +567,7 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
         _paper.SetContent((printed, paper), content);
         _audio.PlayPvs(ent.Comp.SoundPrint, ent);
         ent.Comp.NextPrintTime = _timing.CurTime + ent.Comp.PrintCooldown;
+        return true;
     }
 
     /// <summary>
@@ -584,6 +603,7 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
 
         if (listingRecords.Count == 0)
         {
+            component.ActiveKey = null;
             _ui.SetUiState(
                 uid,
                 LustMedicalRecordsUiKey.Key,
