@@ -637,6 +637,9 @@ public sealed partial class NukeopsRuleSystem : GameRuleSystem<NukeopsRuleCompon
 
         // Sunrise-Edit - custom commander/fighter uplink setup and TC grants moved to partial
         OnAfterAntagEntSelectedSunrise(ent, ref args);
+
+        // Lust edit - показываем катсцену спавна ядерного оперативника
+        OnAfterAntagEntSelectedLust(ent, ref args);
     }
 
     private void OnGetBriefing(Entity<NukeopsRoleComponent> role, ref GetBriefingEvent args)
