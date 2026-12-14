@@ -4,6 +4,7 @@ using Content.Server.Chat.Systems;
 using Content.Shared.Interaction;
 using Content.Shared.Inventory;
 using Content.Shared.Mobs.Systems;
+using Content.Shared.Popups;
 using Robust.Server.Player;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
@@ -27,6 +28,7 @@ public partial class InteractionsPanel : EntitySystem
     [Dependency] private ChatSystem _chatSystem = default!;
     [Dependency] private IAdminLogManager _log = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
+    [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
     {
