@@ -1,12 +1,16 @@
 using Content.Server.Antag;
 using Content.Server.GameTicking.Rules.Components;
 using Content.Shared._Lust.NukeOps;
+using Robust.Server.GameStates;
+using Robust.Shared.Timing;
 
 // ReSharper disable once CheckNamespace
 namespace Content.Server.GameTicking.Rules;
 
 public sealed partial class TraitorRuleSystem
 {
+    [Dependency] private PvsOverrideSystem _pvsOverride = default!;
+
     private void OnAfterEntitySelectedLust(Entity<TraitorRuleComponent> ent, ref AfterAntagEntitySelectedEvent args)
     {
         if (args.Session is not { } session)
@@ -20,6 +24,8 @@ public sealed partial class TraitorRuleSystem
             ? Loc.GetString("traitor-cutscene-sleeper-title")
             : Loc.GetString("traitor-cutscene-title");
 
+        var entityUid = args.EntityUid;
+        _pvsOverride.AddSessionOverride(entityUid, session);
         RaiseNetworkEvent(
             new NukeopsSpawnCutsceneEvent(
                 GetNetEntity(args.EntityUid),
@@ -29,5 +35,8 @@ public sealed partial class TraitorRuleSystem
                 title,
                 Loc.GetString("traitor-cutscene-message")),
             session.Channel);
+
+        Timer.Spawn(TimeSpan.FromSeconds(12.618), () =>
+            _pvsOverride.RemoveSessionOverride(entityUid, session));
     }
 }

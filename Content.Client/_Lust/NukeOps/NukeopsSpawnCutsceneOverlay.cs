@@ -234,7 +234,7 @@ public sealed partial class NukeopsSpawnCutsceneOverlay : Overlay
             labelColor);
 
         var roleText = $"{_roleLabel} // {_roleName}";
-        var roleScale = uiScale * 1.05f;
+        var roleScale = uiScale * 1.25f;
         var roleDimensions = handle.GetDimensions(_fontBold, roleText, roleScale);
         handle.DrawString(
             _fontBold,
@@ -246,14 +246,15 @@ public sealed partial class NukeopsSpawnCutsceneOverlay : Overlay
             labelColor);
 
         var operationText = Loc.GetString("nukeops-cutscene-operation", ("operation", _operationName));
-        var operationDimensions = handle.GetDimensions(_font, operationText, labelScale);
+        var operationScale = uiScale * 0.82f;
+        var operationDimensions = handle.GetDimensions(_font, operationText, operationScale);
         handle.DrawString(
             _font,
             new Vector2(
                 bounds.Right - operationDimensions.X - bounds.Width * 0.07f,
                 bounds.Bottom - bounds.Height * 0.09f),
             operationText,
-            labelScale,
+            operationScale,
             labelColor);
 
         var packet = (int)(elapsed * 6f) % 100;
@@ -274,7 +275,7 @@ public sealed partial class NukeopsSpawnCutsceneOverlay : Overlay
         float uiScale)
     {
         var textWidth = bounds.Width * 0.58f;
-        var titleScale = uiScale * 1.75f;
+        var titleScale = uiScale * 2.15f;
         var title = WrapText(handle, _fontBold, _title, titleScale, textWidth);
         var visibleTitle = RevealText(title, elapsed / 1.2f * title.Length);
         var titleIntro = EaseOutCubic(Math.Clamp((elapsed - 0.35f) / 0.85f, 0f, 1f));
@@ -289,7 +290,7 @@ public sealed partial class NukeopsSpawnCutsceneOverlay : Overlay
             titleScale,
             Color.Red.WithAlpha(alpha * titleIntro));
 
-        var messageScale = uiScale * 0.9f;
+        var messageScale = uiScale * 1.12f;
         var message = WrapText(handle, _font, _message, messageScale, textWidth);
         var messageDimensions = handle.GetDimensions(_font, message, messageScale);
         var availableHeight = bounds.Height * 0.48f;
