@@ -105,13 +105,16 @@
                         </BoxContainer>
                     </ScrollContainer>
 
-                    <GridContainer Columns="2" HorizontalAlignment="Stretch" HorizontalExpand="True" HSeparationOverride="5">
+                    <GridContainer Columns="3" HorizontalAlignment="Stretch" HorizontalExpand="True" HSeparationOverride="5">
                         <Button Name="SaveButton"
                                 Text="{Loc 'lust-medical-records-save'}"
                                 Disabled="True"
                                 StyleClasses="ButtonColorGreen" />
                         <Button Name="PrintButton"
                                 Text="{Loc 'lust-medical-records-print'}"
+                                Disabled="True" />
+                        <Button Name="LockBiometricsButton"
+                                Text="{Loc 'lust-medical-records-lock-biometrics'}"
                                 Disabled="True" />
                     </GridContainer>
                 </BoxContainer>

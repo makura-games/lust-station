@@ -59,6 +59,7 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
             subs.Event<LustMedicalRecordsSelectRecordMessage>(OnSelectRecord);
             subs.Event<LustMedicalRecordsSaveMessage>(OnSaveRecord);
             subs.Event<LustMedicalRecordsPrintMessage>(OnPrintRecord);
+            subs.Event<LustMedicalRecordsLockBiometricsMessage>(OnLockBiometrics);
         });
 
     }
@@ -78,11 +79,16 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
     /// Обновляет стейт консоли, когда любая из записей станции меняется.
     /// </summary>
     [SubscribeLocalEvent]
-    private void OnRecordModified(
-        Entity<LustMedicalRecordsConsoleComponent> ent,
-        ref RecordModifiedEvent args)
+    private void OnRecordModified(ref RecordModifiedEvent args)
     {
-        UpdateUserInterface(ent.Owner, ent.Comp, ent.Comp.BiometricsUnlocked);
+        var consoles = EntityQueryEnumerator<LustMedicalRecordsConsoleComponent>();
+        while (consoles.MoveNext(out var uid, out var console))
+        {
+            if (_station.GetOwningStation(uid) != args.Key.OriginStation)
+                continue;
+
+            UpdateUserInterface(uid, console, console.BiometricsUnlocked);
+        }
     }
 
     /// <summary>
@@ -146,6 +152,31 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
     private void OnPrintRecord(Entity<LustMedicalRecordsConsoleComponent> ent, ref LustMedicalRecordsPrintMessage msg)
     {
         TryPrintRecord(ent, msg.RecordId, msg.Actor);
+    }
+
+    /// <summary>
+    /// Блокирует редактирование биометрии без ID-карты.
+    /// </summary>
+    private void OnLockBiometrics(
+        Entity<LustMedicalRecordsConsoleComponent> ent,
+        ref LustMedicalRecordsLockBiometricsMessage msg)
+    {
+        if (!CanAccess(ent, msg.Actor))
+        {
+            _audio.PlayPvs(ent.Comp.FailedSound, ent.Owner);
+            return;
+        }
+
+        if (!ent.Comp.BiometricsUnlocked)
+            return;
+
+        ent.Comp.BiometricsUnlocked = false;
+        _audio.PlayPvs(ent.Comp.SuccessfulSound, ent.Owner);
+        _popup.PopupEntity(
+            Loc.GetString("lust-medical-records-biometrics-locked"),
+            ent.Owner,
+            msg.Actor);
+        UpdateUserInterface(ent.Owner, ent.Comp, ent.Comp.BiometricsUnlocked);
     }
 
     /// <summary>

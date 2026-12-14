@@ -150,3 +150,11 @@ public sealed class LustMedicalRecordsPrintMessage(uint recordId) : BoundUserInt
 {
     public readonly uint RecordId = recordId;
 }
+
+/// <summary>
+/// Просит сервер заблокировать редактирование биометрии, через кномку в UI.
+/// </summary>
+[Serializable, NetSerializable]
+public sealed class LustMedicalRecordsLockBiometricsMessage : BoundUserInterfaceMessage
+{
+}

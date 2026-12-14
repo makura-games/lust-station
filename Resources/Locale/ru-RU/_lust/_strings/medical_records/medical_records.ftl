@@ -11,6 +11,7 @@ lust-medical-records-save = Сохранить
 lust-medical-records-print = Распечатать
 lust-medical-records-biometrics-unlocked = Консоль разблокирована. Редактирование ДНК и отпечатков разрешено.
 lust-medical-records-biometrics-locked = Консоль заблокирована. Редактирование ДНК и отпечатков запрещено.
+lust-medical-records-lock-biometrics = Заблокировать биометрию
 lust-medical-records-advanced-access-locked = Продвинутый доступ: Заблокирован
 lust-medical-records-advanced-access-unlocked = Продвинутый доступ: Разблокирован
 lust-medical-records-notes-placeholder = Здесь будет текст...

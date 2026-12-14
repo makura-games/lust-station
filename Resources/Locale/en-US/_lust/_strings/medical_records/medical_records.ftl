@@ -11,6 +11,7 @@ lust-medical-records-save = Save
 lust-medical-records-print = Print
 lust-medical-records-biometrics-unlocked = Console unlocked. DNA and fingerprint editing allowed.
 lust-medical-records-biometrics-locked = Console locked. DNA and fingerprint editing forbidden.
+lust-medical-records-lock-biometrics = Lock biometrics
 lust-medical-records-advanced-access-locked = Advanced access: Locked
 lust-medical-records-advanced-access-unlocked = Advanced access: Unlocked
 lust-medical-records-notes-placeholder = Text will appear here...

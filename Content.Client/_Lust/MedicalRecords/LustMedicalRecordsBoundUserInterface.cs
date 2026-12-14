@@ -35,6 +35,9 @@ public sealed class LustMedicalRecordsBoundUserInterface(EntityUid owner, Enum u
 
         _window.OnPrintRequested += recordId =>
             SendMessage(new LustMedicalRecordsPrintMessage(recordId));
+
+        _window.OnLockBiometricsRequested += () =>
+            SendMessage(new LustMedicalRecordsLockBiometricsMessage());
     }
 
     /// <summary>

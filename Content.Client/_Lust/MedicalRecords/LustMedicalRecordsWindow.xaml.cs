@@ -41,6 +41,11 @@ public sealed partial class LustMedicalRecordsWindow : DefaultWindow
     public Action<uint>? OnPrintRequested;
 
     /// <summary>
+    /// Вызывается при нажатии «Заблокировать биометрию».
+    /// </summary>
+    public Action? OnLockBiometricsRequested;
+
+    /// <summary>
     /// Поля, изменённые пользователем с момента последнего выбора/Save.
     /// Broadcast обновляет только не-грязные поля, а Save отправляет только грязные
     /// </summary>
@@ -108,6 +113,7 @@ public sealed partial class LustMedicalRecordsWindow : DefaultWindow
             if (_selectedKey is { } key)
                 OnPrintRequested?.Invoke(key);
         };
+        LockBiometricsButton.OnPressed += _ => OnLockBiometricsRequested?.Invoke();
 
         var placeholder = new Rope.Leaf(loc.GetString("lust-humanoid-profile-data-null"));
         PhysiologicalTraits.Placeholder = placeholder;
@@ -235,6 +241,7 @@ public sealed partial class LustMedicalRecordsWindow : DefaultWindow
         PrintButton.Disabled = !RecordDetails.Visible;
         FingerprintValue.Editable = state.CanEditBiometrics;
         DnaValue.Editable = state.CanEditBiometrics;
+        LockBiometricsButton.Disabled = !state.CanEditBiometrics;
     }
 
     /// <summary>
