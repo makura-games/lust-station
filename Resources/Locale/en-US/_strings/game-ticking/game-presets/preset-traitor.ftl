@@ -10,10 +10,6 @@ objective-issuer-unknown = [color=white]Unknown[/color]
 
 traitor-title = Traitor
 traitor-description = There are traitors among us...
-traitor-cutscene-role-label = SYNDICATE AGENT
-traitor-cutscene-title = SYNDICATE AGENT
-traitor-cutscene-sleeper-title = SYNDICATE SLEEPER AGENT
-traitor-cutscene-message = You are a Syndicate agent. Your mission has begun. Complete your objectives and remain unseen.
 traitor-not-enough-ready-players = Not enough players readied up for the game! There were {$readyPlayersCount} players readied up out of {$minimumPlayers} needed. Can't start Traitor.
 traitor-no-one-ready = No players readied up! Can't start Traitor.
 

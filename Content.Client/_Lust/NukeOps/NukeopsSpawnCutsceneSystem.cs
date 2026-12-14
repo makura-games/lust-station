@@ -7,9 +7,9 @@ namespace Content.Client._Lust.NukeOps;
 public sealed partial class NukeopsSpawnCutsceneSystem : EntitySystem
 {
     [Dependency] private IGameTiming _timing = default!;
-    [Dependency] private IOverlayManager _overlayManager = default!;
+    [Dependency] private IOverlayManager _overlay = default!;
 
-    private NukeopsSpawnCutsceneOverlay? _overlay;
+    private NukeopsSpawnCutsceneOverlay? _cutscene;
 
     public override void Initialize()
     {
@@ -25,18 +25,10 @@ public sealed partial class NukeopsSpawnCutsceneSystem : EntitySystem
         RemoveOverlay();
     }
 
-    public override void Update(float frameTime)
-    {
-        base.Update(frameTime);
-
-        if (_overlay != null && _timing.RealTime >= _overlay.EndTime)
-            RemoveOverlay();
-    }
-
     private void OnCutscene(NukeopsSpawnCutsceneEvent ev)
     {
         RemoveOverlay();
-        _overlay = new NukeopsSpawnCutsceneOverlay(
+        _cutscene = new NukeopsSpawnCutsceneOverlay(
             ev.Entity,
             ev.RoleLabel,
             ev.RoleName,
@@ -44,15 +36,24 @@ public sealed partial class NukeopsSpawnCutsceneSystem : EntitySystem
             ev.Title,
             ev.Message,
             _timing.RealTime);
-        _overlayManager.AddOverlay(_overlay);
+        _overlay.AddOverlay(_cutscene);
+    }
+
+    public override void Update(float frameTime)
+    {
+        base.Update(frameTime);
+
+        if (_cutscene != null && _timing.RealTime >= _cutscene.EndTime)
+            RemoveOverlay();
     }
 
     private void RemoveOverlay()
     {
-        if (_overlay == null)
+        if (_cutscene == null)
             return;
 
-        _overlayManager.RemoveOverlay(_overlay);
-        _overlay = null;
+        _overlay.RemoveOverlay(_cutscene);
+        _cutscene.Dispose();
+        _cutscene = null;
     }
 }

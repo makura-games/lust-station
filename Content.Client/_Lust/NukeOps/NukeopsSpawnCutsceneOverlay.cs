@@ -22,8 +22,8 @@ public sealed partial class NukeopsSpawnCutsceneOverlay : Overlay
 
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IResourceCache _resourceCache = default!;
-    [Dependency] private IUserInterfaceManager _userInterfaceManager = default!;
-    [Dependency] private IEntityManager _entityManager = default!;
+    [Dependency] private IUserInterfaceManager _userInterface = default!;
+    [Dependency] private IEntityManager _entity = default!;
 
     private readonly Font _font;
     private readonly Font _fontBold;
@@ -62,7 +62,7 @@ public sealed partial class NukeopsSpawnCutsceneOverlay : Overlay
         _startTime = startTime;
         _font = _resourceCache.GetFont("/Fonts/RobotoMono/RobotoMono-Regular.ttf", size: 10);
         _fontBold = _resourceCache.GetFont("/Fonts/RobotoMono/RobotoMono-Bold.ttf", size: 10);
-        _spriteSystem = _entityManager.System<SpriteSystem>();
+        _spriteSystem = _entity.System<SpriteSystem>();
         _shadowTexture = _resourceCache.GetTexture("/Textures/Effects/HeatBlur/soft_circle.png");
         _displayEntity = CreateDisplayEntity();
         ZIndex = 300;
@@ -79,7 +79,7 @@ public sealed partial class NukeopsSpawnCutsceneOverlay : Overlay
         var intro = EaseOutCubic(Math.Clamp(elapsed / IntroDuration, 0f, 1f));
         var fadeOut = Math.Clamp((Duration - elapsed) / 0.45f, 0f, 1f);
         var alpha = intro * fadeOut;
-        var uiScale = _userInterfaceManager.RootControl.UIScale;
+        var uiScale = _userInterface.RootControl.UIScale;
         var bounds = args.ViewportBounds;
         var handle = args.ScreenHandle;
 
@@ -233,7 +233,10 @@ public sealed partial class NukeopsSpawnCutsceneOverlay : Overlay
             labelScale,
             labelColor);
 
-        var roleText = $"{_roleLabel} // {_roleName}";
+        var roleText = Loc.GetString(
+            "antag-cutscene-role",
+            ("label", _roleLabel),
+            ("role", _roleName));
         var roleScale = uiScale * 1.25f;
         var roleDimensions = handle.GetDimensions(_fontBold, roleText, roleScale);
         handle.DrawString(
@@ -326,7 +329,7 @@ public sealed partial class NukeopsSpawnCutsceneOverlay : Overlay
         float uiScale)
     {
         if (_displayEntity is not { } displayEntity ||
-            !_entityManager.TryGetComponent(displayEntity, out SpriteComponent? displaySprite))
+            !_entity.TryGetComponent(displayEntity, out SpriteComponent? displaySprite))
         {
             _displayEntity = CreateDisplayEntity();
             return;
@@ -347,7 +350,7 @@ public sealed partial class NukeopsSpawnCutsceneOverlay : Overlay
             UIBox2.FromDimensions(shadowPosition, new Vector2(shadowSize, shadowSize * 0.38f)),
             Color.Black.WithAlpha(alpha * 0.82f));
 
-        var scale = operativeSize / 32f * uiScale * (0.82f + 0.18f * entrance);
+        var scale = operativeSize / 32f * (0.82f + 0.18f * entrance);
         _spriteSystem.SetColor((displayEntity, displaySprite), Color.White.WithAlpha(alpha * entrance));
         handle.DrawEntity(
             displayEntity,
@@ -434,8 +437,10 @@ public sealed partial class NukeopsSpawnCutsceneOverlay : Overlay
             return;
 
         var dimensions = handle.GetDimensions(_font, visibleText, scale);
+        var lastLine = visibleText[(visibleText.LastIndexOf('\n') + 1)..];
+        var lastLineWidth = handle.GetDimensions(_font, lastLine, scale).X;
         var cursorPosition = position + new Vector2(
-            dimensions.X,
+            lastLineWidth,
             dimensions.Y - _font.GetLineHeight(scale));
         var cursorAlpha = (MathF.Sin(elapsed * 12f) + 1f) * 0.5f;
         handle.DrawRect(
@@ -501,12 +506,12 @@ public sealed partial class NukeopsSpawnCutsceneOverlay : Overlay
 
     private EntityUid? CreateDisplayEntity()
     {
-        var operative = _entityManager.GetEntity(_operative);
-        if (!_entityManager.TryGetComponent(operative, out SpriteComponent? sourceSprite))
+        var operative = _entity.GetEntity(_operative);
+        if (!_entity.TryGetComponent(operative, out SpriteComponent? sourceSprite))
             return null;
 
-        var displayEntity = _entityManager.Spawn();
-        var displaySprite = _entityManager.AddComponent<SpriteComponent>(displayEntity);
+        var displayEntity = _entity.Spawn();
+        var displaySprite = _entity.AddComponent<SpriteComponent>(displayEntity);
         _spriteSystem.CopySprite((operative, sourceSprite), (displayEntity, displaySprite));
         _spriteSystem.SetOffset((displayEntity, displaySprite), Vector2.Zero);
         return displayEntity;
@@ -516,7 +521,7 @@ public sealed partial class NukeopsSpawnCutsceneOverlay : Overlay
     {
         base.DisposeBehavior();
 
-        if (_displayEntity is { } displayEntity && _entityManager.EntityExists(displayEntity))
-            _entityManager.DeleteEntity(displayEntity);
+        if (_displayEntity is { } displayEntity && _entity.EntityExists(displayEntity))
+            _entity.DeleteEntity(displayEntity);
     }
 }

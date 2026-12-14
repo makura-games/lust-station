@@ -9,10 +9,6 @@ objective-issuer-unknown = Неизвестно
 
 traitor-title = Предатели
 traitor-description = Среди нас есть предатели...
-traitor-cutscene-role-label = АГЕНТ СИНДИКАТА
-traitor-cutscene-title = АГЕНТ СИНДИКАТА
-traitor-cutscene-sleeper-title = СПЯЩИЙ АГЕНТ СИНДИКАТА
-traitor-cutscene-message = Вы — агент Синдиката. Ваша миссия началась. Выполняйте цели и оставайтесь незаметными.
 traitor-not-enough-ready-players = Недостаточно игроков готовы к игре! Из { $minimumPlayers } необходимых игроков готовы { $readyPlayersCount }. Нельзя запустить пресет Предатели.
 traitor-no-one-ready = Нет готовых игроков! Нельзя запустить пресет Предатели.
 
