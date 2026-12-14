@@ -310,19 +310,30 @@ public sealed partial class LustMedicalRecordsConsoleSystem : EntitySystem
 
         if (ent.Comp.ActiveKey != msg.RecordId
             || (msg.Gender is { } gender && !Enum.IsDefined(typeof(Gender), gender))
-            || _station.GetOwningStation(ent.Owner) is not { } station
-            || (msg.Species is { } species && !_prototype.TryIndex<SpeciesPrototype>(species, out _)))
+            || _station.GetOwningStation(ent.Owner) is not { } station)
         {
             return false;
+        }
+
+        if (!_records.TryGetRecord<GeneralStationRecord>(
+                new StationRecordKey(msg.RecordId, station),
+                out var record))
+            return false;
+
+        if (msg.Species is { } speciesId)
+        {
+            if (!_prototype.TryIndex<SpeciesPrototype>(speciesId, out var species))
+                return false;
+
+            if (species.StationRecordsHidden && species.ID != record.Species)
+                return false;
         }
 
         if (!ent.Comp.BiometricsUnlocked
             && (msg.Fingerprint is not null || msg.DNA is not null))
             return false;
 
-        return _records.TryGetRecord<GeneralStationRecord>(
-            new StationRecordKey(msg.RecordId, station),
-            out _);
+        return true;
     }
 
     private bool DoSaveRecord(Entity<LustMedicalRecordsConsoleComponent> ent, LustMedicalRecordsSaveMessage msg)

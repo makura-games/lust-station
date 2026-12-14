@@ -21,7 +21,8 @@ namespace Content.Client._Lust.MedicalRecords;
 public sealed partial class LustMedicalRecordsWindow : DefaultWindow
 {
     private readonly Gender[] _genders = Enum.GetValues<Gender>();
-    private readonly List<SpeciesPrototype> _species;
+    private readonly List<SpeciesPrototype> _allSpecies;
+    private readonly List<SpeciesPrototype> _species = new();
     private readonly IPrototypeManager _prototype;
 
     /// <summary>
@@ -79,21 +80,18 @@ public sealed partial class LustMedicalRecordsWindow : DefaultWindow
         _prototype = IoCManager.Resolve<IPrototypeManager>();
         var loc = IoCManager.Resolve<ILocalizationManager>();
 
-        _species = _prototype.EnumeratePrototypes<SpeciesPrototype>().ToList();
-        _species.Sort((a, b) => string.Compare(
+        _allSpecies = _prototype.EnumeratePrototypes<SpeciesPrototype>().ToList();
+        _allSpecies.Sort((a, b) => string.Compare(
             loc.GetString(a.Name),
             loc.GetString(b.Name),
             StringComparison.Ordinal));
+
+        RebuildSpeciesOptions(null);
 
         for (var i = 0; i < _genders.Length; i++)
         {
             var gender = _genders[i];
             GenderOption.AddItem(loc.GetString("station-records-gender", ("gender", gender.ToString())), i);
-        }
-
-        for (var i = 0; i < _species.Count; i++)
-        {
-            SpeciesOption.AddItem(loc.GetString(_species[i].Name), i);
         }
 
         GenderOption.OnItemSelected += args => OnOptionSelected(args, DirtyField.Gender);
@@ -142,6 +140,25 @@ public sealed partial class LustMedicalRecordsWindow : DefaultWindow
         };
 
         SearchInput.OnTextChanged += args => RefreshRecordList(args.Text);
+    }
+
+    /// <summary>
+    /// Пересобирает список видов под выбранную запись и не показываем скрытые виды,
+    /// кроме текущего вида записи.
+    /// </summary>
+    private void RebuildSpeciesOptions(string? currentSpecies)
+    {
+        _species.Clear();
+        SpeciesOption.Clear();
+
+        foreach (var species in _allSpecies)
+        {
+            if (species.StationRecordsHidden && species.ID != currentSpecies)
+                continue;
+
+            _species.Add(species);
+            SpeciesOption.AddItem(Loc.GetString(species.Name), _species.Count - 1);
+        }
     }
 
     /// <summary>
@@ -200,13 +217,16 @@ public sealed partial class LustMedicalRecordsWindow : DefaultWindow
         EmergencyContact.TextRope = new Rope.Leaf(PrintableField(portfolio?.EmergencyContact, missing));
 
         var genderIndex = state.Gender is { } gender ? Array.IndexOf(_genders, gender) : 0;
-        var speciesIndex = state.Species is not null
-            ? _species.FindIndex(s => s.ID == state.Species)
-            : 0;
         if ((_dirty & DirtyField.Gender) == 0)
             GenderOption.SelectId(genderIndex < 0 ? 0 : genderIndex);
         if ((_dirty & DirtyField.Species) == 0)
+        {
+            RebuildSpeciesOptions(state.Species);
+            var speciesIndex = state.Species is not null
+                ? _species.FindIndex(s => s.ID == state.Species)
+                : 0;
             SpeciesOption.SelectId(speciesIndex < 0 ? 0 : speciesIndex);
+        }
 
         _isPopulating = false;
 
@@ -360,11 +380,6 @@ public sealed partial class LustMedicalRecordsWindow : DefaultWindow
             || SpeciesOption.SelectedId < 0 || SpeciesOption.SelectedId >= _species.Count)
             return;
 
-        _savePending = true;
-        _pendingSaveFields = _dirty;
-        _editedAfterSave = DirtyField.None;
-        SaveButton.Disabled = true;
-
         // Санитизируем только отправляемые строки.
         var physiological = (_dirty & DirtyField.Physiological) != 0
             ? Rope.Collapse(PhysiologicalTraits.TextRope).SanitizeInput(LustPortfolioLimits.PortfolioText)
@@ -396,6 +411,11 @@ public sealed partial class LustMedicalRecordsWindow : DefaultWindow
             Notes.CursorPosition = cursor;
         }
         _isPopulating = false;
+
+        _savePending = true;
+        _pendingSaveFields = _dirty;
+        _editedAfterSave = DirtyField.None;
+        SaveButton.Disabled = true;
 
         OnSaveRequested?.Invoke(
             key,

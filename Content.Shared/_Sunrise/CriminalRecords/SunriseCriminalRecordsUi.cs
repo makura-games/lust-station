@@ -80,10 +80,10 @@ public sealed class SunriseCriminalRecordsConsoleState : BoundUserInterfaceState
     /// <summary>The reason for the current security status.</summary>
     public readonly string? StatusReason;
 
-    // Lust-edit-start
+    // Lust edit start - данные портфолио для консоли
     /// <summary> Данные партфолио для консоли.</summary>
     public readonly LustCriminalPortfolioView? Portfolio;
-    // Lust-edit-end
+    // Lust edit end
 
     public SunriseCriminalRecordsConsoleState(
         List<SunriseCriminalRecordListing> records,

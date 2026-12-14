@@ -80,13 +80,20 @@ public sealed partial class GeneralStationRecordConsoleSystem
         }
 
         var key = new StationRecordKey(args.Id, owning.Value);
-        if (!StationRecordsSys.TryGetRecord<GeneralStationRecord>(key, out var storedRecord)) // lust edit
+        if (!StationRecordsSys.TryGetRecord<GeneralStationRecord>(key, out var storedRecord)) // Lust edit - берём сохранённую запись, чтобы не потерять её поля
         {
             _audio.PlayPvs(ent.Comp.FailedSound, ent);
             return;
         }
 
-        var record = PrepareRecordForSave(args.Record, storedRecord); // Lust edit
+        // Lust edit start - готовим запись к перезаписи и запрещаем вставлять скрытые расы
+        var record = PrepareRecordForSave(args.Record, storedRecord);
+        if (!CanSaveRecord(record, storedRecord))
+        {
+            _audio.PlayPvs(ent.Comp.FailedSound, ent);
+            return;
+        }
+        // Lust edit end
         StationRecordsSys.AddRecordEntry(key, record);
         StationRecordsSys.Synchronize(key);
 
@@ -146,10 +153,10 @@ public sealed partial class GeneralStationRecordConsoleSystem
         var documentName = Loc.GetString("printed-station-records-document-name", ("name", record.Name));
         _metaData.SetEntityName(printed, documentName);
 
-        var portfolio = record.HumanoidProfile?.Portfolio; // lust edit
+        var portfolio = record.HumanoidProfile?.Portfolio; // Lust edit - портфолио для печатной формы
 
         var text = Loc.GetString(
-            "lust-printed-station-records-content", // lust edit
+            "lust-printed-station-records-content", // Lust edit - своя печатная форма станционного учёта
             ("name", record.Name),
             ("job", GetJobName(record.JobPrototype)),
             ("department", GetDepartmentName(record.JobPrototype)),
@@ -159,7 +166,7 @@ public sealed partial class GeneralStationRecordConsoleSystem
             ("dna", record.DNA ?? Loc.GetString("printed-station-records-unrecognized")),
             ("fingerprint", record.Fingerprint ?? Loc.GetString("printed-station-records-unrecognized")),
             ("personality", GetPersonality(record.Personality)),
-            //  Lust edit start
+            // Lust edit start - поля портфолио для печати
             ("distinguishingFeatures", PrintableField(portfolio?.DistinguishingFeatures)),
             ("education", PrintableField(portfolio?.Education)),
             ("workExperience", PrintableField(portfolio?.WorkExperience)),

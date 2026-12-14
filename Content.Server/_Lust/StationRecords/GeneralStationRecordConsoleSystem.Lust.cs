@@ -1,5 +1,6 @@
 ﻿using Content.Shared._Lust.Preferences;
 using Content.Shared.Database;
+using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.StationRecords;
 using Robust.Shared.Utility;
 
@@ -27,6 +28,17 @@ public sealed partial class GeneralStationRecordConsoleSystem
             Fingerprint = string.IsNullOrWhiteSpace(incoming.Fingerprint) ? null : sanitized.Fingerprint,
             DNA = string.IsNullOrWhiteSpace(incoming.DNA) ? null : sanitized.DNA,
         };
+    }
+
+    /// <summary>
+    /// Проверка запрещающая устанавливать скрытые рассы иск если своя расса уже скрытая
+    /// </summary>
+    private bool CanSaveRecord(GeneralStationRecord incoming, GeneralStationRecord stored)
+    {
+        if (!ProtoMan.TryIndex<SpeciesPrototype>(incoming.Species, out var species))
+            return false;
+
+        return !species.StationRecordsHidden || species.ID == stored.Species;
     }
 
     /// <summary>

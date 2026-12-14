@@ -252,7 +252,7 @@ namespace Content.Shared.Preferences
             Eyes = 1 << 5,
             Skin = 1 << 6,
             Markings = 1 << 7,
-            Portfolio = 1 << 8, // lust edit
+            Portfolio = 1 << 8, // Lust edit - флаг рандомизации портфолио
         }
 
         /// <summary>
@@ -397,10 +397,10 @@ namespace Content.Shared.Preferences
             else if (profile.Species != baseProfile.Species || profile.Sex != baseProfile.Sex)
                 profile.AdaptSunriseRandomProfile(speciesProto, prototypeManager);
             // Sunrise edit end
-            // Lust start - портфолио регенерируется, если включён флаг RandomizeCfg.Portfolio
+            // Lust edit start - портфолио регенерируется, если включён флаг RandomizeCfg.Portfolio
             if ((randomizeCfg & RandomizeCfg.Portfolio) != 0)
                 profile.Portfolio = PortfolioProfile.RandomForSpecies(profile.Species);
-            // Lust end
+            // Lust edit end
             return profile;
         }
 
