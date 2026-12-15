@@ -28,9 +28,10 @@ public sealed partial class LustGeneralRecord : BoxContainer
     private readonly LobbyUIController _controller;
 
     /// <summary>
-    /// Вызывается при нажатии Save. Аргументы — собранная из полей запись и её id.
+    /// Вызывается при нажатии Save. Аргументы — собранная из полей запись,
+    /// её id и набор полей, которые пользователь изменил.
     /// </summary>
-    public Action<GeneralStationRecord, uint>? OnSaveButtonPressed;
+    public Action<GeneralStationRecord, uint, StationRecordDirty>? OnSaveButtonPressed;
     /// <summary>
     /// Вызывается при нажатии Print. Аргумент — id записи.
     /// </summary>
@@ -49,6 +50,8 @@ public sealed partial class LustGeneralRecord : BoxContainer
     private readonly MaritalStatus[] _allMaritalStatus;
 
     private readonly bool _hasAccess;
+
+    private StationRecordDirty _dirty;
 
     // Копия этого хранится в серверной системе
     private const int MaxAgeLength = 6;
@@ -135,7 +138,7 @@ public sealed partial class LustGeneralRecord : BoxContainer
             SaveButton.OnPressed += _ =>
             {
                 var updatedRecord = BuildUpdatedRecord(record);
-                OnSaveButtonPressed?.Invoke(updatedRecord, id.Value);
+                OnSaveButtonPressed?.Invoke(updatedRecord, id.Value, _dirty);
             };
         }
 
@@ -151,7 +154,6 @@ public sealed partial class LustGeneralRecord : BoxContainer
         UpdateHeading(record);
         ReloadPreview(record.JobPrototype);
 
-        MakeDropDownSelectable();
         CheckAccess();
         CheckChanges();
     }
@@ -327,21 +329,13 @@ public sealed partial class LustGeneralRecord : BoxContainer
         return GeneralStationRecord.SanitizeRecord(updated, in _prototype);
     }
 
-    private void MakeDropDownSelectable()
-    {
-        foreach (var child in ControlGrid.Children)
-        {
-            if (child is not OptionButton optionButton)
-                continue;
-
-            optionButton.OnItemSelected += Select;
-        }
-    }
-
-    private void Select(OptionButton.ItemSelectedEventArgs args)
+    /// <summary>
+    /// Общий обработчик выбора для <see cref="OptionButton"/>.
+    /// </summary>
+    private void OnOptionSelected(OptionButton.ItemSelectedEventArgs args, StationRecordDirty field)
     {
         args.Button.SelectId(args.Id);
-        MakeSaveAvailable();
+        MarkDirty(field);
     }
 
     private void CheckAccess()
@@ -371,34 +365,42 @@ public sealed partial class LustGeneralRecord : BoxContainer
 
     private void CheckChanges()
     {
-        foreach (var child in ControlGrid.Children)
-        {
-            if (child is not LineEdit lineEdit)
-                continue;
+        NameEdit.OnTextChanged += _ => MarkDirty(StationRecordDirty.Name);
+        Age.OnTextChanged += _ => MarkDirty(StationRecordDirty.Age);
+        Fingerprint.OnTextChanged += _ => MarkDirty(StationRecordDirty.Fingerprint);
+        Dna.OnTextChanged += _ => MarkDirty(StationRecordDirty.Dna);
 
-            lineEdit.OnTextChanged += _ => MakeSaveAvailable();
-        }
+        Personality.OnTextChanged += _ => MarkDirty(StationRecordDirty.Personality);
 
-        Personality.OnTextChanged += _ => MakeSaveAvailable();
+        LustRegion.OnTextChanged += _ => MarkDirty(StationRecordDirty.Region);
+        LustPlanetOrColony.OnTextChanged += _ => MarkDirty(StationRecordDirty.PlanetOrColony);
+        LustAddress.OnTextChanged += _ => MarkDirty(StationRecordDirty.Address);
+        LustDistinguishingFeatures.OnTextChanged += _ => MarkDirty(StationRecordDirty.DistinguishingFeatures);
+        LustEducation.OnTextChanged += _ => MarkDirty(StationRecordDirty.Education);
+        LustWorkExperience.OnTextChanged += _ => MarkDirty(StationRecordDirty.WorkExperience);
+        LustCloseRelatives.OnTextChanged += _ => MarkDirty(StationRecordDirty.CloseRelatives);
+        LustEmergencyContact.OnTextChanged += _ => MarkDirty(StationRecordDirty.EmergencyContact);
 
-        foreach (var child in PortfolioGrid.Children)
-        {
-            switch (child)
-            {
-                case LineEdit line:
-                    line.OnTextChanged += _ => MakeSaveAvailable();
-                    break;
-                case TextEdit text:
-                    text.OnTextChanged += _ => MakeSaveAvailable();
-                    break;
-            }
-        }
+        Gender.OnItemSelected += args => OnOptionSelected(args, StationRecordDirty.Gender);
+        Species.OnItemSelected += args => OnOptionSelected(args, StationRecordDirty.Species);
+        Job.OnItemSelected += args => OnOptionSelected(args, StationRecordDirty.Job);
+        LustMaritalStatus.OnItemSelected += args => OnOptionSelected(args, StationRecordDirty.MaritalStatus);
+    }
 
-        LustMaritalStatus.OnItemSelected += Select;
+    /// <summary>
+    /// Отмечает поле как изменённое и разрешает сохранение.
+    /// </summary>
+    private void MarkDirty(StationRecordDirty field)
+    {
+        if (field == StationRecordDirty.None)
+            return;
+
+        _dirty |= field;
+        MakeSaveAvailable();
     }
 
     private void MakeSaveAvailable()
     {
-        SaveButton.Disabled = !_hasAccess;
+        SaveButton.Disabled = !_hasAccess || _dirty == StationRecordDirty.None;
     }
 }

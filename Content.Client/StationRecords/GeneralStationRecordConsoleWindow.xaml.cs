@@ -22,7 +22,7 @@ public sealed partial class GeneralStationRecordConsoleWindow : DefaultWindow
     public Action<uint>? OnDeleted;
 
     // Sunrise added start - действия расширенной записи
-    public Action<GeneralStationRecord, uint>? OnSaved;
+    public Action<GeneralStationRecord, uint, StationRecordDirty>? OnSaved; // Lust edit - добавил dirty, чтобы сервер применял только изменённые поля формы.
     public Action<uint>? OnPrinted;
 
     private readonly IEntityManager _entity;

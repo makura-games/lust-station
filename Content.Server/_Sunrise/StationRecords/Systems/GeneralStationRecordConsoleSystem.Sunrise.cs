@@ -87,7 +87,7 @@ public sealed partial class GeneralStationRecordConsoleSystem
         }
 
         // Lust edit start - готовим запись к перезаписи и запрещаем вставлять скрытые расы
-        var record = PrepareRecordForSave(args.Record, storedRecord);
+        var record = PrepareRecordForSave(args.Record, storedRecord, args.Dirty);
         if (!CanSaveRecord(record, storedRecord))
         {
             _audio.PlayPvs(ent.Comp.FailedSound, ent);
