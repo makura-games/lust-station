@@ -359,12 +359,14 @@
     holidays:
       festive:
       - WinterPresents
-  - type: HolidayRsiSwap
-    sprite:
-      festive: _Sunrise/Clothing/Head/Hardsuits/syndicate_santa.rsi
-  - type: HolidayClothingSwap
-    sprite:
-      festive: _Sunrise/Clothing/Head/Hardsuits/syndicate_santa.rsi
+  # Lust-edit-start
+  #  - type: HolidayRsiSwap
+  #    sprite:
+  #      festive: _Sunrise/Clothing/Head/Hardsuits/syndicate_santa.rsi
+  #  - type: HolidayClothingSwap
+  #    sprite:
+  #      festive: _Sunrise/Clothing/Head/Hardsuits/syndicate_santa.rsi
+  # Lust-edit-end
   # Sunrise added end
 
 #Blood-red Medic Hardsuit
@@ -395,12 +397,14 @@
     holidays:
       festive:
       - WinterPresents
-  - type: HolidayRsiSwap
-    sprite:
-      festive: _Sunrise/Clothing/Head/Hardsuits/syndiemedic_santa.rsi
-  - type: HolidayClothingSwap
-    sprite:
-      festive: _Sunrise/Clothing/Head/Hardsuits/syndiemedic_santa.rsi
+  # Lust-edit-start
+  #  - type: HolidayRsiSwap
+  #    sprite:
+  #      festive: _Sunrise/Clothing/Head/Hardsuits/syndiemedic_santa.rsi
+  #  - type: HolidayClothingSwap
+  #    sprite:
+  #      festive: _Sunrise/Clothing/Head/Hardsuits/syndiemedic_santa.rsi
+  # Lust-edit-end
   # Sunrise added end
 
 #Syndicate Elite Hardsuit
@@ -436,12 +440,14 @@
     holidays:
       festive:
       - WinterPresents
-  - type: HolidayRsiSwap
-    sprite:
-      festive: _Sunrise/Clothing/Head/Hardsuits/syndieelite_santa.rsi
-  - type: HolidayClothingSwap
-    sprite:
-      festive: _Sunrise/Clothing/Head/Hardsuits/syndieelite_santa.rsi
+  # Lust-edit-start
+  #  - type: HolidayRsiSwap
+  #    sprite:
+  #      festive: _Sunrise/Clothing/Head/Hardsuits/syndieelite_santa.rsi
+  #  - type: HolidayClothingSwap
+  #    sprite:
+  #      festive: _Sunrise/Clothing/Head/Hardsuits/syndieelite_santa.rsi
+  # Lust-edit-end
   # Sunrise added end
 
 #Syndicate Commander Hardsuit
@@ -475,12 +481,14 @@
     holidays:
       festive:
       - WinterPresents
-  - type: HolidayRsiSwap
-    sprite:
-      festive: _Sunrise/Clothing/Head/Hardsuits/syndiecommander_santa.rsi
-  - type: HolidayClothingSwap
-    sprite:
-      festive: _Sunrise/Clothing/Head/Hardsuits/syndiecommander_santa.rsi
+  # Lust-edit-start
+  #  - type: HolidayRsiSwap
+  #    sprite:
+  #      festive: _Sunrise/Clothing/Head/Hardsuits/syndiecommander_santa.rsi
+  #  - type: HolidayClothingSwap
+  #    sprite:
+  #      festive: _Sunrise/Clothing/Head/Hardsuits/syndiecommander_santa.rsi
+  # Lust-edit-end
   # Sunrise added end
 
 #Cybersun Juggernaut Hardsuit
