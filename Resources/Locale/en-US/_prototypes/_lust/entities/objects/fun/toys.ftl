@@ -41,4 +41,4 @@ ent-PlushieDiegoVulpa = Plushie Diego
 ent-PlushiePavelitel = Plushie Arianna Ayr’nii‑Wulfovna
     .desc = A strikingly soft plush toy that embodies true Vulpian carefree optimism, yet at the same time possesses fox‑like cunning and profound compassion. Dressed in the uniform of a staff head. It smells of ink mixed with the pungent scent of medicine.
 ent-PlushieAsyaFartuna = Plushie Asya Fartuna
-    .desc = { ent-BasePlushie.desc }
+    .desc = It looks like an ordinary toy that smells like the most ordinary toy, there is a tag on it and it says "Hello everyone, workers!"
