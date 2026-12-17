@@ -1784,3 +1784,10 @@
     description: 'БЫЛО:'
   - url: https://github.com/user-attachments/assets/3b1965d6-30cc-4048-8d00-4ea405ce927d
     description: 'СТАЛО:'
+- author: Wardex
+  time: '2026-12-17T09:33:33.0000000+00:00'
+  changes:
+  - type: Add
+    message: Добавлена игрушка Аси Фартуны
+  id: 366
+  url: https://github.com/makura-games/lust-station/pull/727
