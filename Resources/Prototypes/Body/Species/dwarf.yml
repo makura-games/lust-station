@@ -64,11 +64,6 @@
         - MobLayer
   - type: Vocal
     emoteSounds: UnisexDwarf
-#    sounds:
-#      Male: UnisexDwarf
-#      Female: FemaleDwarf
-#      Futanari: FemaleDwarf # Lust edit - используем женский набор звуков
-#      Unsexed: UnisexDwarf
   - type: ReplacementAccent
     accent: dwarf
   - type: Speech
@@ -78,10 +73,6 @@
     leftBareFootState: [ footprint-left-bare-dwarf ]
     rightBareFootState: [ footprint-right-bare-dwarf ]
   # Sunrise edit end
-  # Lust start
-  - type: Scent
-    personalScentProfile: LustDwarf
-  # Lust end
 
 - type: entity
   parent: OrganBaseOrganic

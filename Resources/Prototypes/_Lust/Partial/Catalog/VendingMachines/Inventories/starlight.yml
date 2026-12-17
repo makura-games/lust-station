@@ -1,0 +1,19 @@
+﻿- type: !PartialOnly vendingMachineInventory
+  id: NanoMedSecurityInventory
+  startingInventory:
+    Brutepack: 5
+    RedBrutePack: 3
+    Ointment: 5
+    RedOintment: 1
+    Blueointment20: 1
+    RedPunctPack: 1
+    RedLacePack: 1
+    RedBruizPack: 1
+    !Remove AutoMenderBruteFilled: 1
+    !Remove AutoMenderBurnFilled: 1
+
+- type: !PartialOnly vendingMachineInventory
+  id: NanoMedSecurityInventorySalvaged
+  startingInventory:
+    !Remove AutoMenderBruteFilled: 1
+    !Remove AutoMenderBurnFilled: 1

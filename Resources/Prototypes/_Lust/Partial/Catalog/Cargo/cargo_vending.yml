@@ -1,0 +1,7 @@
+﻿- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockDinnerware
+  cost: 800 # def. 2000
+
+- type: !PartialOnly cargoProduct
+  id: CrateVendingMachineRestockCondimentStation
+  cost: 500 # def. 300

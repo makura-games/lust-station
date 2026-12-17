@@ -30,15 +30,9 @@
     #- map: [ "enum.HumanoidVisualLayers.UndergarmentBottom" ] # Sunrise-edit
     #- map: [ "enum.HumanoidVisualLayers.UndergarmentTop" ] # Sunrise-edit
     # - map: ["jumpsuit"] # Sunrise-edit
-    # Lust edit start - слои запираемой экипировки под бельём
-    - map: ["lockable_under"]
-    - map: ["lockable_chest"]
-    # Lust edit end
     - map: [ "socks" ]
     - map: [ "pants" ]
     - map: [ "bra" ]
-    - map: [ "plug" ] # Lust edit - слот интимной экипировки
-    - map: [ "lockable_underpants" ] # Lust edit - слой запираемой экипировки поверх белья
     - map: ["jumpsuit"] # Sunrise-edit
 
     # Кисти должны отображаться поверх комбинезона, но ниже перчаток
@@ -50,12 +44,10 @@
     - map: [ "gloves" ]
     - map: [ "shoes" ]
     - map: [ "ears" ]
-    - map: [ "lockable_normal" ] # Lust edit - обычный слой запираемой экипировки
     - map: [ "eyes" ]
     - map: [ "belt" ]
     - map: [ "id" ]
     - map: [ "outerClothing" ]
-    - map: [ "lockable_over" ] # Lust edit - верхний слой запираемой экипировки
     - map: [ "back" ]
     - map: [ "neck" ]
     - map: [ "suitstorage" ]

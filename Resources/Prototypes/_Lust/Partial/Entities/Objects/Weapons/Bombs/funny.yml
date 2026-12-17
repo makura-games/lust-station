@@ -1,0 +1,23 @@
+﻿- type: !PartialOnly entity
+  id: HotPotato
+  components:
+  - type: ScentEmitter
+    spot: AnySlot
+    scent: LustGunpowder
+    duration: 120
+
+- type: !PartialOnly entity
+  id: TrashBananaPeelExplosive
+  components:
+  - type: ScentEmitter
+    spot: AnySlot
+    scent: LustGunpowder
+    duration: 120
+
+- type: !PartialOnly entity
+  id: SnapPopExplosive
+  components:
+  - type: ScentEmitter
+    spot: AnySlot
+    scent: LustGunpowder
+    duration: 120

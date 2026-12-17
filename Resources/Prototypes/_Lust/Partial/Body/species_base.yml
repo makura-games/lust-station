@@ -1,0 +1,14 @@
+- type: !PartialOnly entity
+  id: BaseSpeciesMobOrganic
+  components:
+  # контейнер запираемой экипировки
+  - type: EquipmentContainer
+
+# OBSOLETE
+#  - type: Vocal
+#    emoteSounds: MaleHuman
+#      sounds:
+#        Male: MaleHuman
+#        Female: FemaleHuman
+#        Futanari: FemaleHuman # Lust edit - используем женский набор звуков
+#        Unsexed: MaleHuman

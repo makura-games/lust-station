@@ -1,0 +1,7 @@
+﻿- type: !PartialOnly entity
+  id: SpawnMobMcGriff
+  components:
+  - type: ConditionalSpawner
+    prototypes:
+    - !Remove MobMcGriff
+    - LustMobShoebill

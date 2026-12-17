@@ -1,0 +1,5 @@
+﻿- type: !PartialOnly entity
+  id: PartSilicon
+  components:
+  - type: Sprite
+    sprite: _Lust/Objects/Specific/Robotics/cyborg_parts.rsi

@@ -1,0 +1,15 @@
+﻿- type: !PartialOnly entity
+  id: MobVulpkanin
+  components:
+  - type: Scent
+    personalScentProfile: LustVulpkanin
+  - type: Smell
+
+# OBSOLETE
+#  - type: Vocal
+#    emoteSounds: MaleVulpkanin
+#      sounds:
+#        Male: MaleVulpkanin
+#        Female: FemaleVulpkanin
+#        Futanari: FemaleVulpkanin # Lust edit - используем женский набор звуков
+#        Unsexed: MaleVulpkanin

@@ -1,0 +1,5 @@
+﻿- type: !PartialOnly entity
+  id: TegCenter
+  components:
+  - type: TegGenerator
+    thermalEfficiency: 0.2
