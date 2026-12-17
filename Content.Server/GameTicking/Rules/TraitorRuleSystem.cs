@@ -46,7 +46,8 @@ public sealed partial class TraitorRuleSystem : GameRuleSystem<TraitorRuleCompon
     private void AfterEntitySelected(Entity<TraitorRuleComponent> ent, ref AfterAntagEntitySelectedEvent args)
     {
         Log.Debug($"AfterAntagEntitySelected {ToPrettyString(ent)}");
-        MakeTraitor(args.EntityUid, ent);
+        if (MakeTraitor(args.EntityUid, ent)) // Lust edit - запускаем катсцену агента Синдиката
+            OnAfterEntitySelectedLust(ent, ref args); // Lust edit - показываем катсцену агента Синдиката
     }
 
     public bool MakeTraitor(EntityUid traitor, TraitorRuleComponent component)
