@@ -22,6 +22,9 @@
   - Milira
   - Goblin
   requirements:
+  - !type:SpeciesRequirement
+    species: [ Vox, Diona, Felinid, Moth, Arachnid, Reptilian, Vulpkanin, Swine, Felinid, Tajaran, Demon, SlimePerson, HumanoidXeno, Dwarf, Predator, Resomi, Milira ]
+    inverted: true
   - !type:AgeRequirement
     requiredAge: 29
   - !type:DepartmentTimeRequirement
