@@ -68,65 +68,62 @@
     mushroomList:
     - FoodSpaceshroomPoisoned
   - type: Inventory
-    speciesId: reptilian
+# SUNRISE EDIT
+    speciesId: human
+    # FEMALE STRAIGHT
     femaleDisplacements:
-      jumpsuit:
+      head-body-straight-big-muzzle:
         sizeMaps:
           32:
-            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
-            state: jumpsuit-female
-      socks:
+            sprite: _Sunrise/Mobs/Species/Vulpkanin/displacement.rsi
+            state: head_big_muzzle
+      head-body-straight-small-muzzle:
         sizeMaps:
           32:
-            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
-            state: socks
-    displacements:
-      shoes:
+            sprite: _Sunrise/Mobs/Species/Vulpkanin/displacement.rsi
+            state: head_small_muzzle
+      mask-body-straight-big-muzzle:
         sizeMaps:
           32:
-            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
-            state: shoes
-      socks:
+            sprite: _Sunrise/Mobs/Species/Vulpkanin/displacement.rsi
+            state: mask
+      mask-body-straight-small-muzzle:
         sizeMaps:
           32:
-            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
-            state: socks
-      outerClothing:
-        sizeMaps:
-          32:
-            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
-            state: outer
-      hardsuit:
+            sprite: _Sunrise/Mobs/Species/Vulpkanin/displacement.rsi
+            state: mask
+      hardsuit-body-straight-big-muzzle:
         sizeMaps:
           32:
             sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
             state: hardsuit
+    # MALE STRAIGHT
     maleDisplacements:
-      jumpsuit:
+      head-body-straight-big-muzzle:
         sizeMaps:
           32:
-            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
-            state: jumpsuit-female
-      shoes:
+            sprite: _Sunrise/Mobs/Species/Vulpkanin/displacement.rsi
+            state: head_big_muzzle
+      head-body-straight-small-muzzle:
         sizeMaps:
           32:
-            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
-            state: shoes
-      socks:
-        sizeMaps:
-          32:
-            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
-            state: socks
-      outerClothing:
-        sizeMaps:
-          32:
-            sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
-            state: outer
-      hardsuit-body-normal:
+            sprite: _Sunrise/Mobs/Species/Vulpkanin/displacement.rsi
+            state: head_small_muzzle
+      hardsuit-body-straight-big-muzzle:
         sizeMaps:
           32:
             sprite: _Sunrise/Mobs/Species/Reptilian/displacement.rsi
             state: hardsuit
+      mask-body-straight-big-muzzle:
+        sizeMaps:
+          32:
+            sprite: _Sunrise/Mobs/Species/Vulpkanin/displacement.rsi
+            state: mask
+      mask-body-straight-small-muzzle:
+        sizeMaps:
+          32:
+            sprite: _Sunrise/Mobs/Species/Vulpkanin/displacement.rsi
+            state: mask
   - type: Interactions
   - type: MultiHandedItem
   - type: Speech

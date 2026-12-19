@@ -26,7 +26,7 @@ public sealed partial class GoblinMetabolismComponent : Component
     /// Выше этого значения суммарного урона ядом включается регенерация.
     /// </summary>
     [DataField]
-    public float HighToxinThreshold = 40f;
+    public float HighToxinThreshold = 30f;
 
     /// <summary>
     /// Сколько клеточного урона гоблин получает за секунду при нулевом запасе яда.
