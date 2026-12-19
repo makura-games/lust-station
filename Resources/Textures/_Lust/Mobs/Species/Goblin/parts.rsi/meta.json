@@ -1,0 +1,110 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-4.0",
+    "copyright": "drow by owi",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "full"
+        },
+        {
+            "name": "head_m",
+            "directions": 4
+        },
+        {
+            "name": "head_f",
+            "directions": 4
+        },
+        {
+            "name": "l_arm",
+            "directions": 4
+        },
+        {
+            "name": "l_foot",
+            "directions": 4
+        },
+        {
+            "name": "l_hand",
+            "directions": 4
+        },
+        {
+            "name": "l_leg",
+            "directions": 4
+        },
+        {
+            "name": "r_arm",
+            "directions": 4
+        },
+        {
+            "name": "r_foot",
+            "directions": 4
+        },
+        {
+            "name": "r_hand",
+            "directions": 4
+        },
+        {
+            "name": "r_leg",
+            "directions": 4
+        },
+        {
+            "name": "torso_m",
+            "directions": 4
+        },
+        {
+            "name": "torso_f",
+            "directions": 4
+        },
+        {
+            "name": "head_slim",
+            "directions": 4
+        },
+        {
+            "name": "head_slim_f",
+            "directions": 4
+        },
+        {
+            "name": "l_arm_slim",
+            "directions": 4
+        },
+        {
+            "name": "l_foot_slim",
+            "directions": 4
+        },
+        {
+            "name": "l_hand_slim",
+            "directions": 4
+        },
+        {
+            "name": "l_leg_slim",
+            "directions": 4
+        },
+        {
+            "name": "r_arm_slim",
+            "directions": 4
+        },
+        {
+            "name": "r_foot_slim",
+            "directions": 4
+        },
+        {
+            "name": "r_hand_slim",
+            "directions": 4
+        },
+        {
+            "name": "r_leg_slim",
+            "directions": 4
+        },
+        {
+            "name": "torso_slim",
+            "directions": 4
+        },
+        {
+            "name": "torso_slim_f",
+            "directions": 4
+        }
+    ]
+}

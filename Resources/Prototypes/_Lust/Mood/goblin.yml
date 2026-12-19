@@ -1,0 +1,7 @@
+- type: moodCategory
+  id: GoblinToxins
+
+- type: moodEffect
+  id: GoblinToxinsLow
+  moodChange: -5
+  category: GoblinToxins

@@ -1,0 +1,14 @@
+- type: entity
+  parent: BaseAction
+  id: FabricateMushroomAction
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Action
+    useDelay: 30
+    priority: 20
+  - type: Sprite
+    sprite: _Lust/Mobs/Species/Goblin/marking.rsi
+    layers:
+    - state: act
+  - type: InstantAction
+    event: !type:FabricateMushroomActionEvent
