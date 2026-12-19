@@ -9,3 +9,8 @@
       reagents:
       - ReagentId: PoisonWine
         Quantity: 15
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PoisonWine
+        Quantity: 15

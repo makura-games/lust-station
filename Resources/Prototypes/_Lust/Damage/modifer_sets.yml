@@ -1,6 +1,6 @@
 - type: damageModifierSet
   id: goblin
   coefficients:
-    Blunt: 0.8
-    Piercing: 0.8
-    Slash: 0.8
+    Blunt: 1.2
+    Piercing: 1.2
+    Slash: 1.2

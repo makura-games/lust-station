@@ -44,7 +44,6 @@
         Blunt: -0.05
         Piercing: -0.05
         Slash: -0.05
-        Poison: -0.01
         Mangleness: -0.02
   - type: Bloodstream
     bloodReferenceSolution:
