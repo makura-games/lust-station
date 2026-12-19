@@ -5,6 +5,7 @@ using Content.Shared.Damage;
 using Content.Shared.Damage.Components;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared.Damage.Systems;
+using Content.Shared.Bed.Cryostorage;
 using Content.Shared.Mobs.Systems;
 using Robust.Shared.Light;
 using Robust.Shared.Prototypes;
@@ -39,8 +40,10 @@ public sealed partial class GoblinMetabolismSystem : EntitySystem
         var query = EntityQueryEnumerator<GoblinMetabolismComponent, DamageableComponent, MoodComponent>();
         while (query.MoveNext(out var uid, out var metabolism, out var damageable, out var mood))
         {
-            if (!CanMetabolize(uid, metabolism))
-                continue;
+        var effectId = metabolism.LowToxinMoodEffect.Id;
+        var hasLowToxinEffect = mood.CategorisedEffects.ContainsValue(effectId) || mood.UncategorisedEffects.ContainsKey(effectId);
+        if (hasLowToxinEffect) RaiseLocalEvent(uid, new MoodRemoveEffectEvent(effectId));
+            continue;
 
             UpdateMetabolism(uid, metabolism, damageable, mood);
         }
@@ -48,13 +51,12 @@ public sealed partial class GoblinMetabolismSystem : EntitySystem
 
     private bool CanMetabolize(EntityUid uid, GoblinMetabolismComponent metabolism)
     {
-        if (_mobState.IsDead(uid) || _mobState.IsCritical(uid) || HasComp<SleepingComponent>(uid))
+        if (_mobState.IsDead(uid) || _mobState.IsCritical(uid) || HasComp<SleepingComponent>(uid) || HasComp<CryostorageContainedComponent>(uid))
             return false;
-
-        // В кромешной тьме метаболизм гоблина останавливается.
+    
         if (_lightLevel.TryCalculateLightLevel(uid, out var lightLevel) && lightLevel <= metabolism.DarknessLightLevel)
             return false;
-
+    
         return true;
     }
 
