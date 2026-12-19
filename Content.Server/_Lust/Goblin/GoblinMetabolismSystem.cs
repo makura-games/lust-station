@@ -40,11 +40,18 @@ public sealed partial class GoblinMetabolismSystem : EntitySystem
         var query = EntityQueryEnumerator<GoblinMetabolismComponent, DamageableComponent, MoodComponent>();
         while (query.MoveNext(out var uid, out var metabolism, out var damageable, out var mood))
         {
-        var effectId = metabolism.LowToxinMoodEffect.Id;
-        var hasLowToxinEffect = mood.CategorisedEffects.ContainsValue(effectId) || mood.UncategorisedEffects.ContainsKey(effectId);
-        if (hasLowToxinEffect) RaiseLocalEvent(uid, new MoodRemoveEffectEvent(effectId));
-            continue;
-
+            if (!CanMetabolize(uid, metabolism))
+            {
+                // Снимаем дебаф, пока обмен остановлен (сон, крит, тьма, крио).
+                var effectId = metabolism.LowToxinMoodEffect.Id;
+                var hasLowToxinEffect = mood.CategorisedEffects.ContainsValue(effectId)
+                    || mood.UncategorisedEffects.ContainsKey(effectId);
+                if (hasLowToxinEffect)
+                    RaiseLocalEvent(uid, new MoodRemoveEffectEvent(effectId));
+        
+                continue;
+            }
+        
             UpdateMetabolism(uid, metabolism, damageable, mood);
         }
     }
