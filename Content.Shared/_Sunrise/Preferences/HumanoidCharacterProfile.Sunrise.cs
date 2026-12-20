@@ -73,6 +73,12 @@ public sealed partial class HumanoidCharacterProfile
                 sex == Sex.Futanari && voice.Sex == Sex.Female); // Lust edit - футанари используют женские голоса
     }
 
+    public static bool CanHaveSpecies(SpeciesPrototype species, bool sponsorsEnabled, IEnumerable<string> sponsorPrototypes)
+    {
+        return species.RoundStart &&
+               (!sponsorsEnabled || !species.SponsorOnly || sponsorPrototypes.Contains(species.ID));
+    }
+
     private void AdaptSunriseRandomProfile(SpeciesPrototype species, IPrototypeManager prototype)
     {
         if (!SunriseHumanoidProfileDefaults.IsBodyTypeAllowed(species, SunriseProfile.BodyType, Sex, prototype))
