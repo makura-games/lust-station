@@ -9,12 +9,10 @@
   equipment:
     jumpsuit: ClothingUniformJumpskirtIAAFormalDress
 
-
 - type: loadout
   id: IAAuniformElegantSuit
   equipment:
     jumpsuit: ClothingUniformElegantJumpsuitIAA
-
 
 - type: loadout
   id: IAAuniformElegantSkirt
@@ -40,15 +38,6 @@
   effects:
   - !type:GroupLoadoutEffect
     proto: MasterIAA
-
-# neck
-
-- type: loadout
-  id: IAACloak
-  sponsorOnly: true
-  equipment:
-    neck: ClothingNeckCloakFormalIAACloak
-
 
 - type: loadoutEffectGroup
   id: MasterIAA

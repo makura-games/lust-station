@@ -12,7 +12,6 @@
   - CaptainCloakFormal
   - CaptainEliteCloak
   - CaptainScarf
-  - CaptainSpecialCloak
 
 - type: loadoutGroup
   id: LustHoPNeck
@@ -22,7 +21,6 @@
   - HoPCloak
   - HoPMantle
   - HoPScarf
-  - HopSpecialCloak
 
 - type: loadoutGroup
   id: LustQuartermasterNeck
@@ -37,5 +35,3 @@
   - SunriseScarfBrown
   - SunriseScarfPurple
   - SunriseBedsheetCosmos
-  - QuartermasterSpecialCloak
-

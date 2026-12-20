@@ -8,7 +8,6 @@
   - SunriseScarfOrange
   - SunriseScarfYellow
   - SunriseTieRed
-  - EngineerCloak
 
 - type: loadoutGroup
   id: LustAtmosNeck
@@ -22,7 +21,6 @@
   - SunriseScarfCyan
   - SunriseScarfLightBlue
   - SunriseTieRed
-  - EngineerCloak
 
 - type: loadoutGroup
   id: LustSeniorEngineerNeck
@@ -36,5 +34,3 @@
   - SunriseScarfCyan
   - SunriseScarfLightBlue
   - SunriseTieRed
-  - EngineerCloak
-

@@ -3,7 +3,6 @@
   name: loadout-group-special-items
   minLimit: 0
   loadouts:
-  - LustQilluCloak
   - LustBoombox
 
 - type: loadoutGroup
@@ -164,4 +163,3 @@
   maxLimit: 1
   loadouts:
   - LustLoadoutCentCommNeckCloakBlack
-

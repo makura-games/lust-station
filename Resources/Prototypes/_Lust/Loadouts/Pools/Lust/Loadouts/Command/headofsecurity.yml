@@ -1,11 +1,4 @@
-﻿# Neck
-- type: loadout
-  id: HosSpecialCloak
-  sponsorOnly: true
-  equipment:
-    neck: ClothingNeckHosSpecialCloak
-
-# Belt
+﻿# Belt
 - type: loadout
   id: SecuritySheathBelt
   sponsorOnly: true

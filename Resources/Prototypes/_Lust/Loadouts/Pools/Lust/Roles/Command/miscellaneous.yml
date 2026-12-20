@@ -1,7 +1,6 @@
 - type: roleLoadout
   id: LustJobIAA
   groups:
-  - IAANeck
   - IAAuniformFormalSuit
   - IAAOuterClothing
   - IAASatchel
@@ -113,4 +112,3 @@
   - SunriseTrinkets
   - LustSpecialLoadout
   - Contributors
-

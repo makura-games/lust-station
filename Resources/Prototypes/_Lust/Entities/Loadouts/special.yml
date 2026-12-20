@@ -1,11 +1,4 @@
-﻿# Neck
-- type: loadout
-  id: QilluCloak
-  sponsorOnly: true
-  equipment:
-    neck: ClothingNeckQilluCloak
-
-# Other stuff
+﻿# Other stuff
 
 - type: loadout
   id: Boombox

@@ -104,12 +104,6 @@
     eyes: ClothingEyesGlassesSecurity # Lust-Edit
 
 - type: loadout
-  id: EyesHudSecurityAlt
-  sponsorOnly: true
-  equipment:
-    eyes: ClothingEyesHudSecurityAlt  # Lust-Edit
-
-- type: loadout
   id: EyesEyepatchHudSecurity  # Lust-Edit
   equipment:
     eyes: ClothingEyesEyepatchHudSecurity

@@ -1,17 +1,4 @@
-﻿- type: loadoutGroup
-  id: EngineerNeck
-  name: loadout-group-engineer-neck
-  minLimit: 0
-  loadouts:
-  - EngineerCloak
-
-- type: loadoutGroup
-  id: SecurityNeck
-  name: loadout-group-security-neck
-  loadouts:
-  - SecurityCloak
-
-# IAA
+﻿# IAA
 - type: loadoutGroup
   id: IAAuniformFormalSuit
   name: loadout-group-IAA-uniform
@@ -34,10 +21,3 @@
   name: loadout-group-IAA-outerClothing
   loadouts:
   - IAACoat
-
-- type: loadoutGroup
-  id: IAANeck
-  minLimit: 0
-  name: loadout-group-IAA-neck
-  loadouts:
-  - IAACloak
