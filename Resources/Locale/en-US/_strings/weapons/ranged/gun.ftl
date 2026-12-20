@@ -54,8 +54,17 @@ gun-revolver-insert = Inserted
 gun-revolver-spin = Spin revolver
 gun-revolver-spun = Spun
 gun-speedloader-empty = Speedloader empty
+# Sunrise added start - состояние барабана револьвера
+gun-revolver-cylinder-open = Open cylinder
+gun-revolver-cylinder-close = Close cylinder
+gun-revolver-cylinder-opened = The cylinder is open
+gun-revolver-cylinder-closed = The cylinder is closed
+# Sunrise added end
 
 # GunSpreadModifier
 examine-gun-spread-modifier-reduction = The spread has been reduced by [color=yellow]{$percentage}%[/color].
 examine-gun-spread-modifier-increase = The spread has been increased by [color=yellow]{$percentage}%[/color].
 examine-weapon-dismantle-on-shoot = This weapon may fall apart when fired ([color=yellow]{$chance}%[/color]).
+# Sunrise added start - попап для толстой перчатки и латунного голема
+gun-Insulated-gloves = Your fingers are too thick to pull the trigger!
+# Sunrise added end

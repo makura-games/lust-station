@@ -76,7 +76,7 @@
 - type: loadout
   id: LustNtrOfficerCycler
   inhand:
-  - WeaponShotgunCycler
+  - WeaponShotgunEnforcerRed
   effects:
   - !type:JobRequirementLoadoutEffect
     requirement:

@@ -1,6 +1,5 @@
 using System.IO;
 using System.Threading;
-using Content.Shared._Sunrise.CartridgeLoader.Cartridges;
 using Content.Shared._Sunrise.NetTextures;
 using Robust.Client;
 using Robust.Client.Graphics;
@@ -107,6 +106,16 @@ public sealed partial class NetTexturesManager
     /// Вызывается после того, как сетевой ресурс готов к использованию потребителями.
     /// </summary>
     public event Action<string>? ResourceLoaded;
+
+    /// <summary>
+    /// Raised when a requested resource cannot be prepared for use.
+    /// </summary>
+    public event Action<string>? ResourceLoadFailed;
+
+    /// <summary>
+    /// Raised before session-owned textures are disposed.
+    /// </summary>
+    public event Action? ResourcesInvalidated;
     #endregion
 
     #region Lifecycle
@@ -123,7 +132,6 @@ public sealed partial class NetTexturesManager
 
         _resourceManager.AddRoot(new ResPath(UploadedPrefix), _netTexturesContentRoot);
         _transferManager.RegisterTransferMessage(TransferKeyNetTextures, ReceiveNetTexturesTransfer);
-        _netManager.RegisterNetMessage<PdaPhotoCaptureMessage>(accept: NetMessageAccept.Server);
         _netManager.RegisterNetMessage<NetTextureResourceChunkMessage>(ReceiveFallbackChunk, accept: NetMessageAccept.Server);
 #pragma warning disable CS0618
         _netManager.RegisterNetMessage<NetworkResourceUploadMessage>(ReceiveFallbackUpload, accept: NetMessageAccept.Server);

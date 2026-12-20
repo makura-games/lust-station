@@ -1,4 +1,6 @@
+using Content.Shared._Sunrise.Audio;
 using Content.Client._Sunrise.Lobby.UI;
+using Content.Client._Sunrise.Lobby;
 using Content.Client.Administration.Managers;
 using Content.Client.Gameplay;
 using Content.Client.Lobby;
@@ -29,7 +31,7 @@ namespace Content.Client._Sunrise.MentorHelp;
 /// Контроллер интерфейса системы менторской помощи.
 /// </summary>
 [UsedImplicitly]
-public sealed partial class MentorHelpUIController : UIController, IOnSystemChanged<MentorHelpSystem>, IOnStateChanged<GameplayState>, IOnStateChanged<LobbyState>
+public sealed partial class MentorHelpUIController : UIController, IOnSystemChanged<MentorHelpSystem>, IOnStateChanged<GameplayState>, IOnStateChanged<SunriseLobbyState>
 {
     [Dependency] private IClientAdminManager _adminManager = default!;
     [Dependency] private IConfigurationManager _config = default!;
@@ -140,7 +142,7 @@ public sealed partial class MentorHelpUIController : UIController, IOnSystemChan
             GameMHelpButton.OnPressed -= MHelpButtonPressed;
     }
 
-    public void OnStateEntered(LobbyState state)
+    public void OnStateEntered(SunriseLobbyState state)
     {
         if (LobbyMHelpButton != null)
         {
@@ -152,7 +154,7 @@ public sealed partial class MentorHelpUIController : UIController, IOnSystemChan
         }
     }
 
-    public void OnStateExited(LobbyState state)
+    public void OnStateExited(SunriseLobbyState state)
     {
         if (LobbyMHelpButton != null)
             LobbyMHelpButton.OnPressed -= MHelpButtonPressed;
@@ -185,7 +187,9 @@ public sealed partial class MentorHelpUIController : UIController, IOnSystemChan
         // Звук для менторов только при появлении нового тикета
         if (isNewTicket && _mentorHelpSoundEnabled && _adminManager.HasFlag(AdminFlags.Mentor) && IsRelevantTicket(message.Ticket.Id))
         {
-            _audio.PlayGlobal(MentorHelpSound, Filter.Local(), false);
+            var stream = _audio.PlayGlobal(MentorHelpSound, Filter.Local(), false);
+            if (stream != null)
+                EntityManager.EnsureComponent<IgnoreAudioModifiersComponent>(stream.Value.Entity);
 
             if (!UIHelper.IsOpen)
                 _clyde.RequestWindowAttention();
@@ -283,7 +287,9 @@ public sealed partial class MentorHelpUIController : UIController, IOnSystemChan
             return;
 
         // Новое входящее сообщение
-        _audio.PlayGlobal(MentorHelpSound, Filter.Local(), false);
+        var stream = _audio.PlayGlobal(MentorHelpSound, Filter.Local(), false);
+        if (stream != null)
+            EntityManager.EnsureComponent<IgnoreAudioModifiersComponent>(stream.Value.Entity);
 
         if (isWindowClosed)
             _clyde.RequestWindowAttention();

@@ -2,6 +2,7 @@ using System.Linq;
 using Content.Server.Administration.Logs;
 using Content.Server.Construction.Components;
 using Content.Server.Temperature.Components;
+using Content.Shared._Sunrise.FiringPins; // Sunrise added - порядок обработки ударника
 using Content.Shared.Construction;
 using Content.Shared.Construction.Components;
 using Content.Shared.Construction.EntitySystems;
@@ -41,7 +42,7 @@ namespace Content.Server.Construction
             // Event handling. Add your subscriptions here! Just make sure they're all handled by EnqueueEvent.
             SubscribeLocalEvent<ConstructionComponent, InteractUsingEvent>(EnqueueEvent,
                 new []{typeof(AnchorableSystem), typeof(PryingSystem), typeof(WeldableSystem)},
-                new []{typeof(EncryptionKeySystem)});
+                new []{typeof(EncryptionKeySystem), typeof(FiringPinSystem)}); // Sunrise edit - обработка ударника до строительства
             SubscribeLocalEvent<ConstructionComponent, TemperatureChangedEvent>(EnqueueRefEvent);
             SubscribeLocalEvent<ConstructionComponent, PartAssemblyPartInsertedEvent>(EnqueueEvent);
         }
@@ -274,7 +275,8 @@ namespace Content.Server.Construction
 
                     // Since many things inherit this step, we delegate the "is this entity valid?" logic to them.
                     // While this is very OOP and I find it icky, I must admit that it simplifies the code here a lot.
-                    if(!insertStep.EntityValid(insert, EntityManager, Factory))
+                    // Sunrise edit - проверяем стоимость обшивки на текущем полу перед началом и завершением шага
+                    if (!ValidateInsertStep((uid, construction), insertStep, insert, out var materialAmount))
                         return HandleResult.False;
 
                     // Unremovable items can't be inserted
@@ -314,13 +316,15 @@ namespace Content.Server.Construction
 
                     // Material steps, which use stacks, are handled specially. Instead of inserting the whole item,
                     // we split the stack in two and insert the split stack.
-                    if (insertStep is MaterialConstructionGraphStep materialInsertStep)
+                    // Sunrise edit start - списываем столько материала, сколько потребовала проверка шага
+                    if (insertStep is MaterialConstructionGraphStep)
                     {
-                        if (_stackSystem.Split(insert, materialInsertStep.Amount, Transform(interactUsing.User).Coordinates) is not {} stack)
+                        if (_stackSystem.Split(insert, materialAmount, Transform(interactUsing.User).Coordinates) is not {} stack)
                             return HandleResult.False;
 
                         insert = stack;
                     }
+                    // Sunrise edit end
 
                     // Container-storage handling.
                     if (!string.IsNullOrEmpty(insertStep.Store))

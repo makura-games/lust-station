@@ -82,6 +82,12 @@
     params:
       volume: -6 # Lust-Edit
   addComponents:
+  - type: TemperatureDamage
+    heatDamageThreshold: 2500
+    coldDamageThreshold: 0
+    heatDamage:
+      types:
+        Heat: 0.1
   - type: ShowHealthBars
     damageContainers:
     - Inorganic
@@ -141,6 +147,12 @@
       volume: 0 # Lust-Edit
 
   addComponents:
+  - type: TemperatureDamage
+    heatDamageThreshold: 1200
+    coldDamageThreshold: 0
+    heatDamage:
+      types:
+        Heat: 0.2
   - type: InnateItem
     instantActions:
     - HandheldStationMapUnpowered
@@ -258,6 +270,7 @@
   # Sunrise-Start
   - type: TTS
     voice: TurretFloor
+    effect: robot
   - type: MovementSpeedModifier
     baseWalkSpeed : 3
     baseSprintSpeed : 5

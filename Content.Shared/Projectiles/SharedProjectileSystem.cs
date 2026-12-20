@@ -85,8 +85,10 @@ public abstract partial class SharedProjectileSystem : EntitySystem
 
     private void OnEmbedThrowDoHit(Entity<EmbeddableProjectileComponent> embeddable, ref ThrowDoHitEvent args)
     {
-        if (!embeddable.Comp.EmbedOnThrow)
+        // Sunrise edit start - столкновение может разрешать урон и отскок без встраивания
+        if (!embeddable.Comp.EmbedOnThrow || args.PreventEmbedding)
             return;
+        // Sunrise edit end
 
         EmbedAttach(embeddable, args.Target, null, embeddable.Comp);
     }
@@ -208,6 +210,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
     [SubscribeLocalEvent]
     private void OnBeingShot(Entity<ProjectileComponent> entity, ref ProjectileShotEvent args)
     {
+        RememberCoverOrigin(entity); // Sunrise added - сохраняем начало траектории для укрытий
         entity.Comp.WhenToStopIgnoringShooter = _timing.CurTime + entity.Comp.DelayToAcknowledgeShooter;
         // Sunrise-Edit - выполняем совместимость с хитсканами через единственную подписку на MapInitEvent
         ApplyStarlightHitscanCompatibility(entity);

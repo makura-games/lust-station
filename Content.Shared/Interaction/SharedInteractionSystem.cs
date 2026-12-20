@@ -1,11 +1,13 @@
 ﻿using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._Starlight.Structures.Flip; // Sunrise added - захват стола для опрокидывания
 using Content.Shared.ActionBlocker;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CCVar;
 using Content.Shared.Chat;
 using Content.Shared.CombatMode;
 using Content.Shared.Database;
+using Content.Shared.Doors.Components; // Sunrise added - для проверки дверей при пересечении с окнами на одном тайле
 using Content.Shared.Ghost.Components;
 using Content.Shared.Hands;
 using Content.Shared.Hands.Components;
@@ -18,6 +20,7 @@ using Content.Shared.Inventory.Events;
 using Content.Shared.Item;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Pulling.Systems;
+using Content.Shared.Movement.Pulling.Components; // Sunrise added - проверка текущего захвата
 using Content.Shared.Movement.Systems;
 using Content.Shared.Physics;
 using Content.Shared.Players.RateLimiting;
@@ -83,6 +86,7 @@ namespace Content.Shared.Interaction
         [Dependency] private EntityQuery<WallMountComponent> _wallMountQuery = default!;
         [Dependency] private EntityQuery<UseDelayComponent> _delayQuery = default!;
         [Dependency] private EntityQuery<ActivatableUIComponent> _uiQuery = default!;
+        [Dependency] private EntityQuery<DoorComponent> _doorQuery = default!; // Sunrise added - запрос компонента двери
 
         private const string CantInteractTag = "CantInteract"; // Sunrise
         /// <summary>
@@ -275,8 +279,20 @@ namespace Content.Shared.Interaction
             if (Deleted(uid))
                 return false;
 
-            if (!InRangeUnobstructed(userEntity.Value, uid, popup: true))
+            // Sunrise edit start - ограничиваем начало захвата, сохраняя прежнюю дистанцию отпускания
+            var pullRange = TryComp<PullerComponent>(userEntity.Value, out var puller) && puller.Pulling == uid
+                ? InteractionRange
+                : PullingSystem.PullRange;
+            if (!InRangeUnobstructed(userEntity.Value, uid, range: pullRange, popup: true))
                 return false;
+            // Sunrise edit end
+
+            // Sunrise added start - передаём попытку захвата опрокидываемому столу
+            var tablePull = new TablePullAttemptEvent(userEntity.Value);
+            RaiseLocalEvent(uid, ref tablePull);
+            if (tablePull.Handled)
+                return false;
+            // Sunrise added end
 
             _pullSystem.TogglePull(uid, userEntity.Value);
             return false;
@@ -908,6 +924,12 @@ namespace Content.Shared.Interaction
                 if (ignoreAnchored && _map.TryFindGridAt(targetCoords, out var gridUid, out var grid))
                     ignored.UnionWith(_map.GetAnchoredEntities((gridUid, grid), targetCoords));
             }
+            // Sunrise added start - закрытые ставни/двери могут делить тайл с окном, не блокируем атаку по ним
+            else if (_doorQuery.HasComp(target) && _map.TryFindGridAt(targetCoords, out var gridUid, out var grid))
+            {
+                ignored.UnionWith(_map.GetAnchoredEntities((gridUid, grid), targetCoords));
+            }
+            // Sunrise added end
 
             Ignored combinedPredicate = e => e == target || (predicate?.Invoke(e) ?? false) || ignored.Contains(e);
             return combinedPredicate;

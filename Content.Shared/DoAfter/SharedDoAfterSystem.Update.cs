@@ -90,6 +90,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         TimeSpan time)
     {
         var dirty = false;
+        var speed = _timeDilation.GetTimerSpeed(uid); // Sunrise added - скорость времени исполнителя
 
         var values = comp.DoAfters.Values;
         var count = values.Count;
@@ -112,7 +113,7 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
 
             if (doAfter.Completed)
             {
-                if (time - doAfter.StartTime > doAfter.Args.Delay + ExcessTime)
+                if (time - GetCompletionTime(doAfter) > ExcessTime) // Sunrise edit - отсчитываем затухание от фактического завершения
                 {
                     comp.DoAfters.Remove(doAfter.Index);
                     dirty = true;
@@ -127,7 +128,10 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
                 continue;
             }
 
-            if (time - doAfter.StartTime >= doAfter.Args.Delay)
+            // Sunrise edit start - учитываем накопленный прогресс при смене скорости времени
+            dirty |= UpdateProgressSpeed(doAfter, time, speed);
+            if (GetElapsedProgressTime(doAfter, time) >= doAfter.Args.Delay)
+            // Sunrise edit end
             {
                 TryComplete(doAfter, comp);
                 dirty = true;
@@ -184,12 +188,13 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         }
 
         doAfter.Completed = true;
+        doAfter.CompletedTime = GameTiming.CurTime; // Sunrise added - время завершения для отрисовки и очистки
 
         RaiseDoAfterEvents(doAfter, component);
 
         if (doAfter.Args.Event.Repeat)
         {
-            doAfter.StartTime = GameTiming.CurTime;
+            ResetProgress(doAfter); // Sunrise edit - начинаем новый цикл с текущей скоростью времени
             doAfter.Completed = false;
         }
     }
@@ -208,14 +213,18 @@ public abstract partial class SharedDoAfterSystem : EntitySystem
         if (args.BreakOnMove && !(!args.BreakOnWeightlessMove && _gravity.IsWeightless(args.User)))
         {
             var movementEntity = doAfter.MovementEntity;
-            var movementXform = Transform(movementEntity);
+            // Sunrise edit start - сетевой движущийся объект может отсутствовать после предсказанной замены цели
+            if (!TryComp(movementEntity, out TransformComponent? movementXform) &&
+                !TryComp(args.User, out movementXform))
+                return true;
+            // Sunrise edit end
 
             // Whether the effective movement entity has moved too much from its original position.
             if (!_transform.InRange(movementXform.Coordinates, doAfter.UserPosition, args.MovementThreshold))
                 return true;
 
             // Whether the distance between the effective movement entity and the target(if any) has changed too much.
-            if (args.Target is { } target && Transform(target).Coordinates.TryDistance(EntityManager, movementXform.Coordinates, out var distance))
+            if (args.Target is { } target && TryComp(target, out TransformComponent? targetXform) && targetXform.Coordinates.TryDistance(EntityManager, movementXform.Coordinates, out var distance)) // Sunrise edit - цель могла быть удалена
             {
                 if (Math.Abs(distance - doAfter.TargetDistance) > args.MovementThreshold)
                     return true;

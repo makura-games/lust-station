@@ -5,7 +5,6 @@ using System.Linq;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Content.Shared._Sunrise.CartridgeLoader.Cartridges;
 using Content.Shared._Sunrise.NetTextures;
 using Robust.Server.Player;
 using Robust.Shared.ContentPack;
@@ -54,22 +53,13 @@ public sealed partial class NetTexturesManager
     private int _activeTransferWorkers;
 
     /// <summary>
-    /// Callback для обработки снимков. PhotoCartridgeSystem регистрирует здесь себя.
-    /// </summary>
-    public Action<PdaPhotoCaptureMessage>? OnPhotoCaptureMessage { get; set; }
-
-    /// <summary>
-    /// Регистрирует обработчики запросов, fallback и фото для серверного pipeline NetTextures.
+    /// Регистрирует обработчики запросов и резервной передачи для серверного pipeline NetTextures.
     /// </summary>
     public void Initialize()
     {
         _sawmill = _logManager.GetSawmill("network.textures");
         _netManager.RegisterNetMessage<RequestNetworkResourceMessage>(OnRequestNetworkResource);
         _netManager.RegisterNetMessage<NetTextureResourceChunkMessage>();
-
-        _netManager.RegisterNetMessage<PdaPhotoCaptureMessage>(
-            msg => OnPhotoCaptureMessage?.Invoke(msg),
-            accept: NetMessageAccept.Server);
 
         _transferManager.RegisterTransferMessage(TransferKeyNetTextures);
         _playerManager.PlayerStatusChanged += OnPlayerStatusChanged;
@@ -459,17 +449,26 @@ public sealed partial class NetTexturesManager
     {
         var filesToSend = new List<TransferResourceEntry>();
         var relativeUploadPath = resourcePath.ToRelativePath();
-        var files = _resourceManager.ContentFindFiles(resourcePath).ToList();
-
-        if (files.Count == 0)
+        if (_resourceManager.ContentFileExists(resourcePath))
         {
-            if (!_resourceManager.ContentFileExists(resourcePath))
-                return null;
+            // Sunrise added start - одиночная текстура передаёт SS14 sidecar с параметрами фильтрации.
+            var metadataPath = new ResPath($"{resourcePath.CanonPath}.yml");
+            if (_resourceManager.ContentFileExists(metadataPath))
+            {
+                var relativeMetadataPath = new ResPath($"{relativeUploadPath.CanonPath}.yml");
+                TryAddContentFile(metadataPath, relativeMetadataPath, filesToSend, diagnostics);
+            }
+            // Sunrise added end
 
+            // Основной файл идёт после metadata, чтобы fallback-клиент не начал подготовку раньше времени.
             return TryAddContentFile(resourcePath, relativeUploadPath, filesToSend, diagnostics)
                 ? new StaticTransferBundle(filesToSend.ToArray())
                 : null;
         }
+
+        var files = _resourceManager.ContentFindFiles(resourcePath).ToList();
+        if (files.Count == 0)
+            return null;
 
         foreach (var filePath in files)
         {

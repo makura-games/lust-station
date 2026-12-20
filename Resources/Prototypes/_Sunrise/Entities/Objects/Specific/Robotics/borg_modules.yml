@@ -341,7 +341,7 @@
           - BorgModule
           - Material
           - BorgBrain
-    - item: HandheldRoboAnalyzerUnpowered
+    - item: HandheldRoboAnalyzer
     - item: Nanopaste1
       hand:
         emptyLabel: borg-slot-small-containers-empty

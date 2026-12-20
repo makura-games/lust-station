@@ -79,13 +79,13 @@
     slots:
       gun_magazine:
         name: Magazine
-        startingItem: MagazineMP7
+        startingItem: MagazinePistolSubMachineGunFMJ
         insertSound: /Audio/_Sunrise/Weapons/Guns/Rifles/mp7/mp7_reload.ogg
         ejectSound: /Audio/_Sunrise/Weapons/Guns/Rifles/mp7/mp7_unload.ogg
         priority: 2
         whitelist:
           tags:
-          - MagazineMP7
+          - MagazinePistolSubMachineGun
         whitelistFailPopup: gun-magazine-whitelist-fail
       gun_chamber:
         name: Chamber

@@ -3,6 +3,7 @@ using Content.Server._Sunrise.Contributors;
 using Content.Server._Sunrise.Entry;
 using Content.Server._Sunrise.MapperSync;
 using Content.Server._Sunrise.PlayerCache;
+using Content.Server._Sunrise.PlaytimeTop; // Sunrise-Edit
 using Content.Server._Sunrise.ServersHub;
 using Content.Server._Sunrise.TTS;
 using System.Threading.Tasks;
@@ -92,6 +93,7 @@ namespace Content.Server.Entry
         [Dependency] private ServerFeedbackManager _feedbackManager = null!;
         [Dependency] private ServersHubManager _serversHubManager = default!; // Sunrise-Edit
         [Dependency] private ContributorsManager _contributorsManager = default!; // Sunrise-Edit
+        [Dependency] private PlaytimeTopManager _playtimeTopManager = default!; // Sunrise-Edit
         [Dependency] private PlayerCacheManager _playerCacheManager = default!; // Sunrise-Edit
         [Dependency] private TTSManager _ttsManager = default!; // Sunrise-Edit
         [Dependency] private NetTexturesManager _netTexturesManager = default!; // Sunrise-Edit
@@ -124,6 +126,7 @@ namespace Content.Server.Entry
 
             // Sunrise-Edit: Отключаем предупреждения Lidgren (спам "Socket threw exception; would block").
             _cfg.OverrideDefault(Robust.Shared.CVars.NetLidgrenLogWarning, false);
+            _cfg.OverrideDefault(Robust.Shared.CVars.LookupEnableServerLightTree, true); // Sunrise added - освещение снимков до запуска систем
 
             LoadConfigPresets(_cfg, _res, _log.GetSawmill("configpreset"));
 
@@ -149,6 +152,7 @@ namespace Content.Server.Entry
             _adminLog.Initialize();
             _connection.Initialize();
             _dbManager.Init();
+            _databaseStarted = true; // Sunrise added - пропускаем остановку БД при экспорте данных
             _preferences.Init();
             _nodeFactory.Initialize();
             _netResMan.Initialize();
@@ -211,6 +215,7 @@ namespace Content.Server.Entry
             _cvarCtrl.Initialize();
             _feedbackManager.Initialize();
             _contributorsManager.Initialize(); // Sunrise-Edit
+            _playtimeTopManager.Initialize(); // Sunrise-Edit
             _mapperSyncManager.Initialize(); // Sunrise-Edit
             _serversHubManager.Initialize(); // Sunrise-Edit
             _playerCacheManager.Initialize(); // Sunrise-Edit
@@ -241,6 +246,7 @@ namespace Content.Server.Entry
                     // Sunrise-Start
                     _serversHubManager.Update();
                     _contributorsManager.Update();
+                    _playtimeTopManager.Update();
                     _mapperSyncManager.Update();
                     _sponsorsManager?.Update();
                     _ipBlockingSystem?.Update();
@@ -252,12 +258,17 @@ namespace Content.Server.Entry
 
         protected override void Dispose(bool disposing)
         {
-            var dest = _cfg.GetCVar(CCVars.DestinationFile);
-            if (!string.IsNullOrEmpty(dest))
+            // Sunrise edit start - завершаем запись снимков только при запущенной БД
+            // var dest = _cfg.GetCVar(CCVars.DestinationFile);
+            // if (!string.IsNullOrEmpty(dest))
+            if (disposing && _databaseStarted)
             {
+                _databaseStarted = false;
+                FlushSunriseSettings();
                 _playTimeTracking.Shutdown();
                 _dbManager.Shutdown();
             }
+            // Sunrise edit end
 
             _serverApi.Shutdown();
 

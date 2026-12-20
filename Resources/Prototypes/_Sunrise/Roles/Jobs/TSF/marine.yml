@@ -128,7 +128,6 @@
     outerClothing: ClothingOuterVestWeb
     id: TSFIdCard
     ears: ClothingHeadsetAltTSF
-    pocket1: WeaponShotgunGA12
     pocket2: MindShieldImplanter
   storage:
     back:
