@@ -62,7 +62,7 @@
   id: LustMobOniDummy
   parent: MobDemonDummy
   name: Urist McOni
-  description: An oni dummy for character setup.
+  description: A tall mannequin in the shape of an oni.
   save: false
   categories: [HideSpawnMenu]
   components:

@@ -1,4 +1,5 @@
 using Content.IntegrationTests.Fixtures;
+using Content.Shared.FixedPoint;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Weapons.Melee;
 using Content.Shared.Weapons.Ranged.Components;
@@ -17,14 +18,23 @@ public sealed class OniCombatTest : GameTest
         var demon = await Spawn("MobDemon");
         var axe = await Spawn("FireAxe");
 
+        var pickedUp = false;
+        var oneHanded = FixedPoint2.Zero;
+        await Server.WaitPost(() => pickedUp = Server.System<SharedHandsSystem>().TryPickupAnyHand(oni, axe));
         await Server.WaitAssertion(() =>
         {
+            Assert.That(pickedUp, Is.True);
             var melee = Server.System<SharedMeleeWeaponSystem>();
-            Assert.That(Server.System<SharedHandsSystem>().TryPickupAnyHand(oni, axe), Is.True);
-            var oneHanded = melee.GetDamage(axe, demon).GetTotal();
+            oneHanded = melee.GetDamage(axe, demon).GetTotal();
             Assert.That(melee.GetDamage(axe, oni).GetTotal(), Is.EqualTo(oneHanded * 1.25f));
+        });
 
-            Assert.That(Server.System<SharedWieldableSystem>().TryWield(axe, oni), Is.True);
+        var wielded = false;
+        await Server.WaitPost(() => wielded = Server.System<SharedWieldableSystem>().TryWield(axe, oni));
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(wielded, Is.True);
+            var melee = Server.System<SharedMeleeWeaponSystem>();
             var twoHanded = melee.GetDamage(axe, demon).GetTotal();
             Assert.That(twoHanded, Is.GreaterThan(oneHanded));
             Assert.That(melee.GetDamage(axe, oni).GetTotal(), Is.EqualTo(twoHanded * 1.25f));
@@ -45,14 +55,17 @@ public sealed class OniCombatTest : GameTest
             var melee = Server.System<SharedMeleeWeaponSystem>();
             Assert.That(melee.GetDamage(oni, oni).GetTotal(), Is.EqualTo(melee.GetDamage(demon, demon).GetTotal() * 1.25f));
             Assert.That(melee.GetDamage(knife, oni).GetTotal(), Is.EqualTo(melee.GetDamage(knife, demon).GetTotal() * 1.25f));
-
-            foreach (var weapon in new[] { pistol, laser })
-            {
-                var gun = SEntMan.GetComponent<GunComponent>(weapon);
-                var attempt = new ShotAttemptedEvent { User = oni, Used = (weapon, gun) };
-                SEntMan.EventBus.RaiseLocalEvent(oni, ref attempt);
-                Assert.That(attempt.Cancelled, Is.True);
-            }
         });
+
+        foreach (var weapon in new[] { pistol, laser })
+        {
+            var attempt = new ShotAttemptedEvent { User = oni };
+            await Server.WaitPost(() =>
+            {
+                attempt.Used = (weapon, SEntMan.GetComponent<GunComponent>(weapon));
+                SEntMan.EventBus.RaiseLocalEvent(oni, ref attempt);
+            });
+            await Server.WaitAssertion(() => Assert.That(attempt.Cancelled, Is.True));
+        }
     }
 }

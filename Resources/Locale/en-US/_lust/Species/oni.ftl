@@ -1,5 +1,5 @@
 species-name-oni = Oni
 ent-LustMobOni = Urist McOni
 ent-LustMobOniDummy = Urist McOni
-    .desc = An oni dummy for character setup.
+    .desc = A tall mannequin in the shape of an oni.
 lust-oni-cannot-shoot = Your fingers are too large to pull the trigger.
