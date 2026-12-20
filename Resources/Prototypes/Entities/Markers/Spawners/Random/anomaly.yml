@@ -22,7 +22,7 @@
     - AnomalyFlora
     - AnomalyShadow
     - AnomalyTech
-    #- AnomalySanta # Sunrise-Edit: До следуюшего Рождества # Lust-Edit 21.12 disabled
+    - AnomalySanta # Sunrise-Edit: До следуюшего Рождества
     - AnomalyBanana
     rareChance: 0.3
     rarePrototypes:

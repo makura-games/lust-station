@@ -35,7 +35,7 @@
     - AnomalyFlora
     # AnomalyShadow excluded
     - AnomalyTech
-    #- AnomalySanta # Lust-Edit
+    - AnomalySanta
     - AnomalyBanana
     rareChance: 0.3
     rarePrototypes:
