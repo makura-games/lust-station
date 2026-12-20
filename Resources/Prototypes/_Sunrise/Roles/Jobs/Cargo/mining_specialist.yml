@@ -22,6 +22,12 @@
   - External
   extendedAccess:
   - CargoPurchaseAccess
+  # lust-added-start
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: AntagImmune
+  # lust-added-end
 
 - type: startingGear
   id: MiningSpecialistGear

@@ -1,8 +1,10 @@
 using System.Linq;
+using Content.Shared._Lust.Borgs;
 using Content.Shared._Sunrise.InteractionsPanel.Data.Components;
 using Content.Shared._Sunrise.InteractionsPanel.Data.Prototypes;
 using Content.Shared._Sunrise.InteractionsPanel.Data.UI;
 using Content.Shared.Database;
+using Content.Shared.Humanoid;
 
 namespace Content.Server._Sunrise.InteractionsPanel;
 
@@ -72,17 +74,33 @@ public partial class InteractionsPanel
 
     private InteractionWindowBoundUserInterfaceState PrepareUIState(EntityUid user, EntityUid target)
     {
-
         var availableInteractions = FetchInteractions(user, target);
         var interactionIds = availableInteractions.Select(i => i.ID).ToList();
+        // Lust edit - настройка владельца синхронизируется с его окном.
+        var interactions = Comp<InteractionsComponent>(user);
+        var panelEnabled = interactions.Erp;
+        var loveDecayEnabled = interactions.LoveDecayEnabled;
 
         var userNet = GetNetEntity(user);
         var targetNet = GetNetEntity(target);
+        // Lust edit start - фиксируем пол сущностей в состоянии BUI
+        Sex? userSex = BorgSexSystem.TryGetSex(user, EntityManager, out var currentUserSex)
+            ? currentUserSex
+            : null;
+        Sex? targetSex = BorgSexSystem.TryGetSex(target, EntityManager, out var currentTargetSex)
+            ? currentTargetSex
+            : null;
+        // Lust edit end
 
         return new InteractionWindowBoundUserInterfaceState(
             userNet,
             targetNet,
-            interactionIds
+            interactionIds,
+            // Lust edit - состояние доступности панели.
+            panelEnabled,
+            loveDecayEnabled,
+            userSex,
+            targetSex
         );
     }
 

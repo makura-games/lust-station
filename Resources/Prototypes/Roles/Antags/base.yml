@@ -67,6 +67,10 @@
   - Visitor
   - Warden
   # Sunrise edit end
+  # Lust added start
+  - SalvageSpecialist
+  - MiningSpecialist
+  # Lust added end
   blacklist:
     components:
     - AntagImmune

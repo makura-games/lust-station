@@ -14,6 +14,7 @@ using Robust.Shared.Localization;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 
+// ReSharper disable once CheckNamespace
 namespace Content.Shared.Preferences;
 
 public sealed partial class HumanoidCharacterProfile
@@ -70,6 +71,12 @@ public sealed partial class HumanoidCharacterProfile
                 voice.Sex == sex ||
                 voice.Sex == Sex.Unsexed ||
                 sex == Sex.Futanari && voice.Sex == Sex.Female); // Lust edit - футанари используют женские голоса
+    }
+
+    public static bool CanHaveSpecies(SpeciesPrototype species, bool sponsorsEnabled, IEnumerable<string> sponsorPrototypes)
+    {
+        return species.RoundStart &&
+               (!sponsorsEnabled || !species.SponsorOnly || sponsorPrototypes.Contains(species.ID));
     }
 
     private void AdaptSunriseRandomProfile(SpeciesPrototype species, IPrototypeManager prototype)

@@ -256,6 +256,17 @@
 # Plushie
 
 - type: listing
+  id: UplinkLustAsyaFartuna
+  productEntity: PlushieAsyaFartuna
+  cost:
+    Suntick: 4
+  categories:
+  - SpecialThings
+  conditions:
+  - !type:ListingLimitedStockCondition
+    stock: 1
+
+- type: listing
   id: UplinkPlushiePresentLust
   productEntity: PlushiePresentLust
   cost:
