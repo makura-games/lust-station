@@ -1109,12 +1109,11 @@
       - FoodCakeChristmasSlice
     - settings:
         spawnOnSuperCritical: true
-        minAmount: 6 # lust-edit def. 10
-        maxAmount: 12 # lust-edit def. 20
+        minAmount: 10
+        maxAmount: 20
         maxRange: 6
       spawns:
-      #- PresentRandomInsane # lust-edit commited
-      - PresentRandomUnsafe # lust-add
+      - PresentRandomInsane
   - type: ProjectileAnomaly
     projectilePrototype: DrinkLemonLimeCranberryCan
     minProjectiles: 1
