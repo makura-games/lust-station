@@ -1791,3 +1791,13 @@
     message: Добавлена игрушка Аси Фартуны
   id: 366
   url: https://github.com/makura-games/lust-station/pull/727
+- author: KinliOrey
+  time: '2026-12-20T05:07:36.0000000+00:00'
+  changes:
+  - type: Add
+    message: На станции научились готовить борщ
+  id: 367
+  url: https://github.com/makura-games/lust-station/pull/742
+  media:
+  - url: https://github.com/user-attachments/assets/b165978f-3349-44fa-bc00-5ce3040af53d
+    description: Вот борщ.
