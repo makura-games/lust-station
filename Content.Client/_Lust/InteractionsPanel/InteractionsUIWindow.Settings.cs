@@ -1,64 +1,160 @@
-using Content.Shared._Lust.ErpStatus;
-using Content.Shared._Lust.InteractionsPanel;
-using Content.Shared._Sunrise.InteractionsPanel.Data.Components;
-using Content.Shared.Humanoid;
+using System.Numerics;
+using Content.Client.Stylesheets;
+using Content.Shared._Sunrise.InteractionsPanel.Data.UI;
+using Robust.Client.UserInterface;
+using Robust.Client.UserInterface.Controls;
+using Robust.Client.UserInterface.CustomControls;
 
+// Lust edit - расширение Sunrise-панели хранится в папке форка.
+#pragma warning disable IDE0130
 namespace Content.Client._Sunrise.InteractionsPanel;
 
 public sealed partial class InteractionsUIWindow
 {
-    private bool? _lastServerErpLock;
+    // Эта часть хранит состояние настроек и диалог подтверждения отключения панели.
+    private bool _panelEnabled = true;
+    private bool _updatingPanelSetting;
+    private bool _loveDecayEnabled = true;
+    private bool _updatingLoveDecaySetting;
+    private DefaultWindow? _disablePanelConfirmDialog;
 
- private void UpdateErpLockSetting()
+    private void OnDisableInteractionPanelToggled(BaseButton.ButtonToggledEventArgs args)
     {
-        // Настройка принадлежит владельцу панели, а не выбранной цели.
-        if (_owner == null
-            || !_entityManager.TryGetComponent<InteractionsComponent>(
-                _owner.Owner, out var interactions)
-            || !_entityManager.TryGetComponent<ErpStatusComponent>(
-                _owner.Owner, out var erpStatus))
+        if (_updatingPanelSetting)
+            return;
+
+        if (!args.Pressed)
         {
-            ErpInteractionLockSettingsContainer.Visible = false;
-            LockErpInteractionsCheckBox.Disabled = true;
-            _lastServerErpLock = null;
+            if (!_panelEnabled)
+            {
+                _panelEnabled = true;
+                _owner?.SendBoundUserInterfaceMessage(new SetInteractionPanelEnabledMessage(true));
+            }
+
             return;
         }
 
-        // Для «Полного ERP» и «Без ERP» настройку вообще не показываем.
-        var canChange = erpStatus.Erp == Erp.Ask;
-        ErpInteractionLockSettingsContainer.Visible = canChange;
-        LockErpInteractionsCheckBox.Disabled = !canChange;
-
-        if (!canChange)
-        {
-            // При возвращении к «Неполному ERP» заново прочитаем
-            // актуальное значение из сетевого компонента.
-            _lastServerErpLock = null;
+        if (!_panelEnabled)
             return;
-        }
 
-        if (_lastServerErpLock != interactions.LockErpInteractions)
-        {
-            LockErpInteractionsCheckBox.Pressed =
-                interactions.LockErpInteractions;
-        }
-
-        _lastServerErpLock = interactions.LockErpInteractions;
+        OpenDisablePanelConfirmation();
     }
 
-    private void ApplyErpLockSetting()
+    private void OnDisableLoveDecayToggled(BaseButton.ButtonToggledEventArgs args)
     {
-        if (_owner == null
-            || !_entityManager.TryGetComponent<ErpStatusComponent>(
-                _owner.Owner, out var erpStatus)
-            || erpStatus.Erp != Erp.Ask
-            || LockErpInteractionsCheckBox.Disabled)
-        {
+        if (_updatingLoveDecaySetting)
             return;
-        }
 
-        _owner.SendBoundUserInterfaceMessage(
-            new SetErpInteractionLockMessage(
-                LockErpInteractionsCheckBox.Pressed));
+        var enabled = !args.Pressed;
+        if (enabled == _loveDecayEnabled)
+            return;
+
+        _loveDecayEnabled = enabled;
+        _owner?.SendBoundUserInterfaceMessage(new SetLoveDecayEnabledMessage(enabled));
+    }
+
+    private void OpenDisablePanelConfirmation()
+    {
+        if (_disablePanelConfirmDialog != null)
+            return;
+
+        DisableInteractionPanelCheckBox.Disabled = true;
+
+        var confirmDialog = new DefaultWindow
+        {
+            Title = Loc.GetString("interaction-panel-disable-confirmation-title"),
+            MinSize = new Vector2(340, 150)
+        };
+        _disablePanelConfirmDialog = confirmDialog;
+        OnClose += OnInteractionPanelClosed;
+
+        var dialogPanel = new PanelContainer
+        {
+            VerticalExpand = true,
+            HorizontalExpand = true,
+            StyleClasses = { StyleClass.PanelDark }
+        };
+
+        var dialogBox = new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Vertical,
+            Margin = new Thickness(12),
+            VerticalExpand = true
+        };
+
+        var questionLabel = new Label
+        {
+            Text = Loc.GetString("interaction-panel-disable-confirmation-text"),
+            HorizontalExpand = true,
+            HorizontalAlignment = HAlignment.Center,
+            StyleClasses = { StyleClass.Highlight }
+        };
+
+        var buttonsBox = new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Horizontal,
+            HorizontalAlignment = HAlignment.Center,
+            VerticalAlignment = VAlignment.Bottom,
+            VerticalExpand = true,
+            Margin = new Thickness(0, 12, 0, 0)
+        };
+
+        var cancelButton = new Button
+        {
+            Text = Loc.GetString("interaction-panel-disable-cancel"),
+            StyleClasses = { StyleClass.ButtonSquare },
+            Margin = new Thickness(0, 0, 6, 0)
+        };
+
+        var confirmButton = new Button
+        {
+            Text = Loc.GetString("interaction-panel-disable-confirm"),
+            StyleClasses = { StyleClass.ButtonSquare }
+        };
+
+        var confirmed = false;
+        confirmDialog.OnClose += () =>
+        {
+            OnClose -= OnInteractionPanelClosed;
+            _disablePanelConfirmDialog = null;
+            DisableInteractionPanelCheckBox.Disabled = false;
+            if (!confirmed)
+                DisableInteractionPanelCheckBox.Pressed = false;
+        };
+
+        cancelButton.OnPressed += _ => confirmDialog.Close();
+
+        confirmButton.OnPressed += _ =>
+        {
+            if (_disablePanelConfirmDialog != confirmDialog)
+                return;
+
+            confirmed = true;
+            _panelEnabled = false;
+            _owner?.SendBoundUserInterfaceMessage(new SetInteractionPanelEnabledMessage(false));
+            confirmDialog.Close();
+        };
+
+        buttonsBox.AddChild(cancelButton);
+        buttonsBox.AddChild(confirmButton);
+        dialogBox.AddChild(questionLabel);
+        dialogBox.AddChild(buttonsBox);
+        dialogPanel.AddChild(dialogBox);
+        confirmDialog.AddChild(dialogPanel);
+        confirmDialog.OpenCentered();
+    }
+
+    private void OnInteractionPanelClosed()
+    {
+        _disablePanelConfirmDialog?.Close();
+    }
+
+    // Lust added - закрываем дочерний диалог вместе с основным окном.
+    protected override void Dispose(bool disposing)
+    {
+        if (disposing)
+            _disablePanelConfirmDialog?.Close();
+
+        base.Dispose(disposing);
     }
 }

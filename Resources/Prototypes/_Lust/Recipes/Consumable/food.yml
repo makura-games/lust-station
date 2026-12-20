@@ -7,3 +7,19 @@
   solids:
     FoodBreadBun: 1
     FoodMeatTomato: 1
+
+- type: microwaveMealRecipe
+  id: LustRecipeBorscht
+  name: borscht recipe
+  result: FoodSoupBeet
+  time: 15
+  group: Soup
+  reagents:
+    Water: 10
+  solids:
+    FoodBowlBig: 1
+    FoodCabbage: 1
+    FoodPotato: 1
+    FoodCarrot: 1
+    FoodTomato: 1
+    FoodMeatCutlet: 1
