@@ -24,6 +24,12 @@
   - CargoPurchaseAccess
   - Mining
   # Sunrise-end
+  # lust-added-start
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: AntagImmune
+  # lust-added-end
 
 - type: startingGear
   id: SalvageSpecialistGear

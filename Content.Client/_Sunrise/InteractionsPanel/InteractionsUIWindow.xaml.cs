@@ -145,12 +145,17 @@ public sealed partial class InteractionsUIWindow : DefaultWindow
         var currentExpand = _cfg.GetCVar(InteractionsCVars.Expand);
         EmoteVisibilityCheckBox.Pressed = currentVisibility;
         HideTopPanelCheckBox.Pressed = currentExpand;
+        // Lust edit - подтверждение отключения панели взаимодействия.
+        DisableInteractionPanelCheckBox.OnToggled += OnDisableInteractionPanelToggled;
+        // Lust edit - управление автоматическим снижением прогресса.
+        DisableLoveDecayCheckBox.OnToggled += OnDisableLoveDecayToggled;
         ApplySettingsButton.OnPressed += OnApplySettings;
         TopUserInfoBox.Visible = !currentExpand;
     }
 
     private void OnApplySettings(BaseButton.ButtonEventArgs args)
     {
+        // Lust edit - применяет настройки окна только по явному нажатию кнопки.
         var emoteVisible = EmoteVisibilityCheckBox.Pressed;
         var expand = HideTopPanelCheckBox.Pressed;
         SetEmoteVisibility(emoteVisible);
@@ -269,10 +274,26 @@ public sealed partial class InteractionsUIWindow : DefaultWindow
 
     public void UpdateState(NetEntity userEntity,
         NetEntity targetEntity,
-        List<string> availableInteractionIds)
+        List<string> availableInteractionIds,
+        bool panelEnabled,
+        bool loveDecayEnabled,
+        Sex? userSex,
+        Sex? targetSex)
     {
+        // Lust edit start - синхронизация настройки отключения панели.
+        _panelEnabled = panelEnabled;
+        _updatingPanelSetting = true;
+        DisableInteractionPanelCheckBox.Pressed = !panelEnabled;
+        _updatingPanelSetting = false;
+        // Lust edit end
+        // Lust edit start - синхронизация настройки снижения прогресса.
+        _loveDecayEnabled = loveDecayEnabled;
+        _updatingLoveDecaySetting = true;
+        DisableLoveDecayCheckBox.Pressed = !loveDecayEnabled;
+        _updatingLoveDecaySetting = false;
+        // Lust edit end
         _userEntity = userEntity; // Lust-Edit
-        UpdateEntityInformation(userEntity, targetEntity);
+        UpdateEntityInformation(userEntity, targetEntity, userSex, targetSex);
         _currentInteractionIds = availableInteractionIds;
         _buttonInteractions.Clear();
         _customInteractionIds.Clear();
@@ -281,7 +302,9 @@ public sealed partial class InteractionsUIWindow : DefaultWindow
 
     private void UpdateEntityInformation(
         NetEntity userEntity,
-        NetEntity targetEntity)
+        NetEntity targetEntity,
+        Sex? userSex,
+        Sex? targetSex)
     {
         var selfTargeting = userEntity == targetEntity;
 
@@ -304,33 +327,8 @@ public sealed partial class InteractionsUIWindow : DefaultWindow
         }
 
 
-        if (_entityManager.TryGetComponent<HumanoidProfileComponent>(_entityManager.GetEntity(userEntity), out var userHumanoid))
-        {
-            var userGenitals = GenitalsHelper.GetGenitals(userHumanoid.Sex)
-                .OrderBy(slot => GenitalDisplayOrder.GetValueOrDefault(slot, 99))
-                .ToList();
-
-            var userGenitalsText = string.Join(", ", userGenitals.Select(GenitalSlotToString));
-            SetGenitalsText(UserGenitalsLabel, userGenitalsText);
-        }
-        else
-        {
-            SetGenitalsText(UserGenitalsLabel, "???");
-        }
-
-        if (!selfTargeting &&
-            _entityManager.TryGetComponent<HumanoidProfileComponent>(_entityManager.GetEntity(targetEntity), out var targetHumanoid))
-        {
-            var targetGenitals = GenitalsHelper.GetGenitals(targetHumanoid.Sex)
-                .OrderBy(slot => GenitalDisplayOrder.GetValueOrDefault(slot, 99))
-                .ToList();
-            var targetGenitalsText = string.Join(", ", targetGenitals.Select(GenitalSlotToString));
-            SetGenitalsText(TargetGenitalsLabel, targetGenitalsText);
-        }
-        else
-        {
-            SetGenitalsText(TargetGenitalsLabel, "");
-        }
+        // Lust edit - формируем отображение гениталий в коде форка.
+        UpdateLustEntityInformation(selfTargeting, userSex, targetSex); // Lust-Edit
     }
 
     private void SetGenitalsText(Label label, string genitalsText)
@@ -1286,4 +1284,6 @@ public sealed partial class InteractionsUIWindow : DefaultWindow
     }
 
     #endregion
+
+    private partial void UpdateLustEntityInformation(bool selfTargeting, Sex? userSex, Sex? targetSex); // Lust-Edit
 }
