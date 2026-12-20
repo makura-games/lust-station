@@ -758,7 +758,7 @@
     bluntStaminaDamageFactor: 1.5
   - type: MovementSpeedModifier
     baseWalkSpeed: 2
-    baseSprintSpeed: 4
+    baseSprintSpeed: 3 # Lust-Edit уменьшено до 3
   - type: Reflect
     reflectProb: 0.05
     spread: 180
@@ -1087,7 +1087,7 @@
     bluntStaminaDamageFactor: 1.5
   - type: MovementSpeedModifier
     baseWalkSpeed: 2 # Lust-Edit уменьшена скорость меха с 2.5 до 2
-    baseSprintSpeed: 2.75 # Lust-Edit уменьшена скорость меха с 4 до 2.75
+    baseSprintSpeed: 3 # Lust-Edit уменьшена скорость меха с 4 до 3
   # Sunrise-Start
   - type: Loadout
     prototypes: [ MechArmorMediumSyndiLoadout ]
@@ -1178,7 +1178,7 @@
     bluntStaminaDamageFactor: 1.5
   - type: MovementSpeedModifier
     baseWalkSpeed: 1.5
-    baseSprintSpeed: 1.75 # Lust-Edit изменена скорость с 2 до 1.75
+    baseSprintSpeed: 2
   # Sunrise-Start
   - type: Loadout
     prototypes: [ MechArmorHeavySyndiLoadout ]

@@ -576,7 +576,7 @@
       path: "/Audio/Items/drill_use.ogg"
   - type: MovementSpeedModifier
     baseWalkSpeed: 2
-    baseSprintSpeed: 3 # Lust-Edit изменена скорость с 3.6 до 3
+    baseSprintSpeed: 3.6
   - type: CanMoveInAir
   - type: MovementAlwaysTouching
   - type: Reflect
@@ -655,7 +655,7 @@
     bluntStaminaDamageFactor: 1.5
   - type: MovementSpeedModifier
     baseWalkSpeed: 2
-    baseSprintSpeed: 3.5
+    baseSprintSpeed: 3 # Lust-Edit уменьшено до 3
   - type: Reflect
     reflectProb: 0.10
     spread: 180
