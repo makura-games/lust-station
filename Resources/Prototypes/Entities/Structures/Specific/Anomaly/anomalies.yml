@@ -1101,20 +1101,24 @@
         maxAmount: 5
         maxRange: 5
       spawns:
-      - PresentRandomUnsafe
+      # - PresentRandomUnsafe # Sunrise edit - замена небезопасных подарков на безопасные
       - PresentRandom
+      - SunrisePresentChristmasGiftSafe # Sunrise added - новогодний безопасный подарок
+      - SunrisePresentChristmasSock # Sunrise added - новогодний носок со сладостями
       - PresentRandomCoal
       - PresentRandomCash
       - ClothingHeadHatSantahat
       - FoodCakeChristmasSlice
     - settings:
         spawnOnSuperCritical: true
-        minAmount: 6 # lust-edit def. 10
-        maxAmount: 12 # lust-edit def. 20
+        minAmount: 10
+        maxAmount: 20
         maxRange: 6
       spawns:
-      #- PresentRandomInsane # lust-edit commited
-      - PresentRandomUnsafe # lust-add
+      # - PresentRandomInsane # Sunrise edit - замена небезопасных подарков на безопасные
+      - PresentRandom # Sunrise added - безопасный подарок вместо случайной сущности
+      - SunrisePresentChristmasGiftSafe # Sunrise added - новогодний безопасный подарок
+      - SunrisePresentChristmasSock # Sunrise added - новогодний носок со сладостями
   - type: ProjectileAnomaly
     projectilePrototype: DrinkLemonLimeCranberryCan
     minProjectiles: 1
