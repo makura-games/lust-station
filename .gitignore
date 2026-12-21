@@ -326,6 +326,3 @@ error.glsl
 # Sunrise added start - не отслеживаем локально сгенерированные настройки шардов тестов
 .integration-filters/
 # Sunrise added end
-
-# folder for testing
-Resources/Prototypes/_Lust/_MeTuzaCustomObjectsInProgress/
