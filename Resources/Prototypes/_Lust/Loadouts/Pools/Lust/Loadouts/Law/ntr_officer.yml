@@ -132,3 +132,19 @@
       !type:RoleTimeRequirement
       role: JobNtrOfficer
       time: 720000 # 200 часов
+
+- type: loadout
+  id: LustNtrThong
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: WomanMoment
+  equipment:
+    pants: ClothingPantsWomanNTR
+
+  - type: loadout
+  id: LustNtrBra
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: WomanMoment
+  equipment:
+    bra: ClothingBraNTR

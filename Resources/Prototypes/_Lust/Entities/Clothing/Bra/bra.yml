@@ -26,3 +26,16 @@
   - type: Clothing
     sprite: _Lust/Clothing/Bra/ntrep.rsi
     equippedState: female_bralette
+
+- type: entity
+  parent: ClothingBraStorageBase
+  id: ClothingBraNTR
+  name: women's bra "NTR"
+  description: The Lawman’s Underwear.
+  components:
+  - type: Sprite
+    sprite: _Lust/Clothing/Bra/ntr.rsi
+    state: female_bra_icon
+  - type: Clothing
+    sprite: _Lust/Clothing/Bra/ntr.rsi
+    equippedState: female_bra
