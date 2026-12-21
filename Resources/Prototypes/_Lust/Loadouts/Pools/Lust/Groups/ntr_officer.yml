@@ -64,6 +64,7 @@
   maxLimit: 1
   loadouts:
   - LustNtrThong
+  - LustNtrBoxers
 
 
 - type: loadoutGroup

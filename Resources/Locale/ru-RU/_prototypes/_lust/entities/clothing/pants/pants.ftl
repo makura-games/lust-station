@@ -6,3 +6,7 @@ ent-ClothingPantsWomanNanoTrasenRepresentative = женские стринги �
     .desc = Официальные стринги в расцветке представителя Qillu.
 ent-ClothingPantsManNanoTrasenRepresentative = боксёры «Представитель Qillu»
     .desc = Официальные боксёры в расцветке представителя Qillu.
+ent-ClothingPantsWomanNTR = Женские стринги «ИСН»
+    .desc = Бельё блюстителя закона.
+ent-ClothingPantsManNTR = Боксёры «ИСН»
+    .desc = Бельё блюстителя закона.

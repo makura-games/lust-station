@@ -148,3 +148,11 @@
     proto: WomanMoment
   equipment:
     bra: ClothingBraNTR
+
+- type: loadout
+  id: LustNtrBoxers
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: MaleMoment
+  equipment:
+    pants: ClothingPantsManNTR
