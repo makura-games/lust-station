@@ -14,7 +14,7 @@ namespace Content.Shared._Sunrise.Options;
 /// </summary>
 public static class SettingsMetricsCatalog
 {
-    public const int Version = 5;
+    public const int Version = 7;
 
     private static readonly CVarDef[] CVarsToCollect =
     [
@@ -105,6 +105,8 @@ public static class SettingsMetricsCatalog
         SunriseSettingsCVars.DamagePopupsStructures,
         SunriseSettingsCVars.DustMotes,
         SunriseSettingsCVars.DustMotesStrength,
+        SunriseSettingsCVars.EnhancedDamagePopups,
+        SunriseSettingsCVars.EnhancedEmotePopups,
         SunriseSettingsCVars.EnhancedPopups,
         SunriseSettingsCVars.FilmGrain,
         SunriseSettingsCVars.FilmGrainStrength,
