@@ -72,13 +72,13 @@
 - type: entity
   parent: ClothingPantsStorageBase
   id: ClothingPantsManNTR
-  name: Man's boxer "NTR"
+  name: Man's boxers "NTR"
   description: The Lawman’s Underwear.
   components:
   - type: Sprite
-    sprite: _Lust\Clothing\Pants\Man\NTR.rsi
+    sprite: _Lust/Clothing/Pants/Man/NTR.rsi
     state: boxer_icon
   - type: Clothing
-    sprite: _Lust\Clothing\Pants\Man\NTR.rsi
+    sprite: _Lust/Clothing/Pants/Man/NTR.rsi
     equippedState: boxer
 

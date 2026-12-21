@@ -70,7 +70,7 @@
 - type: loadoutGroup
   id: LustNtrBra
   name: loadout-group-bra
-  minLimit: 1
+  minLimit: 0
   maxLimit: 1
   loadouts:
   - LustNtrBra
