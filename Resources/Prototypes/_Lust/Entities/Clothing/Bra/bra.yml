@@ -34,8 +34,8 @@
   description: The Lawman’s Underwear.
   components:
   - type: Sprite
-    sprite: _Lust/Clothing/Bra/ntr.rsi
+    sprite: _Lust/Clothing/Bra/NTR.rsi
     state: female_bra_icon
   - type: Clothing
-    sprite: _Lust/Clothing/Bra/ntr.rsi
+    sprite: _Lust/Clothing/Bra/NTR.rsi
     equippedState: female_bra

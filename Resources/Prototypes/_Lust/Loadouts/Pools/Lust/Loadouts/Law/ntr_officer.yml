@@ -141,7 +141,7 @@
   equipment:
     pants: ClothingPantsWomanNTR
 
-  - type: loadout
+- type: loadout
   id: LustNtrBra
   effects:
   - !type:GroupLoadoutEffect
