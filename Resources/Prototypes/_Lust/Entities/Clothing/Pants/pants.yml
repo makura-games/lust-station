@@ -58,7 +58,7 @@
 
 - type: entity
   parent: ClothingPantsStorageBase
-  id: ClothingPantsWomanNTR
+  id: LustClothingPantsWomanNTR
   name: women's thong "NTR"
   description: The Lawman’s Underwear.
   components:
@@ -71,7 +71,7 @@
 
 - type: entity
   parent: ClothingPantsStorageBase
-  id: ClothingPantsManNTR
+  id: LustClothingPantsManNTR
   name: Man's boxers "NTR"
   description: The Lawman’s Underwear.
   components:

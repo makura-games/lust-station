@@ -139,7 +139,7 @@
   - !type:GroupLoadoutEffect
     proto: WomanMoment
   equipment:
-    pants: ClothingPantsWomanNTR
+    pants: LustClothingPantsWomanNTR
 
 - type: loadout
   id: LustNtrBra
@@ -147,7 +147,7 @@
   - !type:GroupLoadoutEffect
     proto: WomanMoment
   equipment:
-    bra: ClothingBraNTR
+    bra: LustClothingBraNTR
 
 - type: loadout
   id: LustNtrBoxers
@@ -155,4 +155,4 @@
   - !type:GroupLoadoutEffect
     proto: MaleMoment
   equipment:
-    pants: ClothingPantsManNTR
+    pants: LustClothingPantsManNTR

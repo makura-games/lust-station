@@ -29,7 +29,7 @@
 
 - type: entity
   parent: ClothingBraStorageBase
-  id: ClothingBraNTR
+  id: LustClothingBraNTR
   name: women's bra "NTR"
   description: The Lawman’s Underwear.
   components:
