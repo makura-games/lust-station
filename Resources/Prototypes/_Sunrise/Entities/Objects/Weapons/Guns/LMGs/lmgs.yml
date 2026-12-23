@@ -6,16 +6,15 @@
   - type: ChamberMagazineAmmoProvider
     boltOpenOnEmpty: false
   - type: BeltFeed
-  - type: ItemSlots
-    slots:
-      gun_magazine:
-        swap: false
 
 - type: entity
   name: RPD
   parent: [BaseWeaponBeltFedMachineGun, BaseSovietContraband] # Lust edit :: BaseSovietContraband
   id: WeaponLightMachineGunRPD
   components:
+  - type: GunJamDefect
+    hide: true
+    jamChance: 0.01
   - type: Sprite
     sprite: _Sunrise/Objects/Weapons/Guns/LMGs/rpd/big.rsi
     layers:
