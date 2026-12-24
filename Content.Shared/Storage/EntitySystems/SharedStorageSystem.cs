@@ -591,7 +591,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
             //If there's only one then let's be generous
             if (_entList.Count >= 1)
             {
-                var doAfterArgs = new DoAfterArgs(EntityManager, args.User, delay * AreaInsertDelayPerItem, new AreaPickupDoAfterEvent(GetNetEntityList(_entList)), uid, target: uid)
+                var doAfterArgs = new DoAfterArgs(EntityManager, args.User, delay * AreaInsertDelayPerItem / GetGoblinActionSpeed(args.User), new AreaPickupDoAfterEvent(GetNetEntityList(_entList)), uid, target: uid) // Lust edit
                 {
                     BreakOnDamage = true,
                     BreakOnMove = true,

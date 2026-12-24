@@ -30,6 +30,7 @@
   - Demon
   - SlimePerson
   - Dwarf
+  - Goblin # Lust-Edit
   parent: EventHumanoidMindShielded
   randomizeName: false
   components:
@@ -80,6 +81,7 @@
   - Tajaran
   - Demon
   - SlimePerson
+  - Goblin # Lust-Edit
   - Dwarf
   parent: NtrLeader
   components:
