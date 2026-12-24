@@ -1,0 +1,21 @@
+- type: !PartialOnly entity
+  id: ComputerMedicalRecords
+  components:
+  - type: LustMedicalRecordsConsole
+  - type: UserInterface
+    interfaces:
+      enum.LustMedicalRecordsUiKey.Key:
+        type: LustMedicalRecordsBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ActivatableUI
+    key: enum.LustMedicalRecordsUiKey.Key
+    singleUser: true
+  - type: AccessReader
+    access: [["Medical"]]
+
+- type: !PartialOnly entity
+  id: ComputerStationRecords
+  components:
+  - type: ActivatableUI
+    singleUser: true
