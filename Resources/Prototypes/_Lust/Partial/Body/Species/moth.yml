@@ -1,0 +1,14 @@
+﻿- type: !PartialOnly entity
+  id: MobMoth
+  components:
+  - type: Scent
+    personalScentProfile: LustMoth
+
+# OBSOLETE
+#  - type: Vocal
+#    emoteSounds: UnisexMoth
+#    sounds:
+#      Male: UnisexMoth
+#      Female: UnisexMoth
+#      Futanari: UnisexMoth # Lust edit - сохраняем общий набор звуков
+#      Unsexed: UnisexMoth

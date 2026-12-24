@@ -311,12 +311,6 @@
     - SubdermalImplant
     - HideContextMenu
     - MicroBomb
-  # Lust edit start
-  - type: ScentEmitter
-    spot: AnySlot
-    scent: LustGunpowder
-    duration: 900
-  # Lust edit end
 
 
 - type: entity
@@ -356,12 +350,6 @@
       intensitySlope: 15
       maxIntensity: 70
       canCreateVacuum: true
-  # Lust edit start
-    - type: ScentEmitter
-      spot: AnySlot
-      scent: LustGunpowder
-      duration: 900
-  # Lust edit end
 
 - type: entity
   parent: BaseSubdermalImplant

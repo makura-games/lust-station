@@ -21,7 +21,7 @@
     FoodPlatePlastic: 10
     FoodPlateSmallPlastic: 10
   contrabandInventory:
-    FoodShakerSalt: 2 # Lust-Edit
-    FoodShakerPepper: 2 # Lust-Edit
+    FoodShakerSalt: 1
+    FoodShakerPepper: 1
     FoodCondimentBottleKetchup: 1
     ReagentContainerMayo: 1

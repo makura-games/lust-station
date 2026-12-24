@@ -127,13 +127,6 @@
     proto: slime
   - type: Vocal
     emoteSounds: MaleSlime
-# lust archived start
-#    sounds:
-#      Male: MaleSlime
-#      Female: FemaleSlime
-#      Futanari: FemaleSlime # Lust edit - используем женский набор звуков
-#      Unsexed: MaleSlime
-  # lust archived end
   - type: Damageable
     damageModifierSet: Slime
   - type: PassiveDamage # Around 8 damage a minute healed
@@ -205,10 +198,6 @@
       - "footprint-right-bare-slime"
   - type: Interactions
   # Sunrise end
-  # Lust start
-  - type: Scent
-    personalScentProfile: LustSlime
-  # Lust end
 
 - type: entity
   parent: OrganBaseOrganic

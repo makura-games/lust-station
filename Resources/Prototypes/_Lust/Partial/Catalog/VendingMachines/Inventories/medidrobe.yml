@@ -1,0 +1,7 @@
+﻿- type: !PartialOnly vendingMachineInventory
+  id: MediDrobeInventory
+  startingInventory:
+    ClothingOuterCoatMedNeko: 2
+    ClothingOuterCoatMedNekoBlue: 2
+    ClothingOuterCoatMedNekoGreen: 2
+    ClothingOuterCoatMedNekoPurple: 2

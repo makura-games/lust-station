@@ -198,10 +198,6 @@
     lightingColor: '#FF983326'
   - type: FootprintEmitter
   # Sunrise-End
-  # Lust start
-  - type: Scent
-    personalScentProfile: LustSkeleton
-  # Lust end
 
 - type: entity
   parent: OrganBaseOrganic

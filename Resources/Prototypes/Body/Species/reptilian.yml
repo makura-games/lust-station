@@ -193,13 +193,6 @@
       state: creampie_lizard
   - type: Vocal
     emoteSounds: MaleReptilian
-# lust-archived-start
-#    sounds:
-#      Male: MaleReptilian
-#      Female: FemaleReptilian
-#      Futanari: FemaleReptilian # Lust edit - используем женский набор звуков
-#      Unsexed: MaleReptilian
-# lust-archived-end
   - type: BodyEmotes
     soundsId: ReptilianBodyEmotes
   - type: Damageable
@@ -241,10 +234,6 @@
     rightBareFootState:
     - "footprint-right-bare-lizard"
   # Sunrise end
-  # Lust start
-  - type: Scent
-    personalScentProfile: LustReptilian
-  # Lust end
 
 - type: entity
   parent: OrganBaseOrganic

@@ -1,0 +1,14 @@
+﻿- type: !PartialOnly entity
+  id: MobSlimePerson
+  components:
+  - type: Scent
+    personalScentProfile: LustSlime
+
+# OBSOLETE
+#  - type: Vocal
+#    emoteSounds: MaleSlime
+#      sounds:
+#        Male: MaleSlime
+#        Female: FemaleSlime
+#        Futanari: FemaleSlime # Lust edit - используем женский набор звуков
+#        Unsexed: MaleSlime

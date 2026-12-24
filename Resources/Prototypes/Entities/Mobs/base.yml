@@ -162,9 +162,6 @@
     lightningExplode: false
   - type: GhostOnMove
     mustBeDead: true
-  # Lust Start
-  - type: ScentOnAttacked
-  # Lust End
 
 # Used as a simple default for mob destruction
 - type: entity
