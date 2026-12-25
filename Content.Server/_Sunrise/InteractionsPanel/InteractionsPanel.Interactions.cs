@@ -24,6 +24,7 @@ using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
+using Content.Shared._Lust.InteractionsPanel; // Lust edit - сообщение запрета ERP-взаимодействий.
 
 namespace Content.Server._Sunrise.InteractionsPanel;
 
@@ -47,6 +48,8 @@ public partial class InteractionsPanel
                 subs.Event<SetInteractionPanelEnabledMessage>(OnSetInteractionPanelEnabled);
                 // Lust edit - изменение автоматического снижения прогресса владельцем.
                 subs.Event<SetLoveDecayEnabledMessage>(OnSetLoveDecayEnabled);
+                // Lust edit - изменение запрета ERP-взаимодействий владельцем.
+                subs.Event<SetErpInteractionLockMessage>(OnSetErpInteractionLock);
             });
 
         SubscribeLocalEvent<InteractionsComponent, GetVerbsEvent<AlternativeVerb>>(AddInteractionsVerb);
@@ -232,6 +235,11 @@ public partial class InteractionsPanel
 
         if (args is { IsCustom: true, CustomData: not null })
         {
+            // Lust edit start - запрещаем только кастомные действия, помеченные как ERP.
+            if (args.CustomData.IsErp && HasTargetErpLock(ent.Owner, target.Value))
+                return;
+            // Lust edit end
+
             // Lust added - снижение прогресса учитывает фактического партнёра по взаимодействию.
             TrackLoveDecayPartner(ent.Owner, target.Value);
             HandleCustomInteraction(ent.Owner, target.Value, args.InteractionId, args.CustomData, userSession, targetSession, targetIsPlayer);
@@ -240,6 +248,11 @@ public partial class InteractionsPanel
 
         if (!ProtoMan.TryIndex<InteractionPrototype>(args.InteractionId, out var interactionPrototype))
             return;
+
+        // Lust edit start - повторная проверка ERP-запрета перед выполнением действия.
+        if (IsInteractionBlockedByErp(ent.Owner, target.Value, interactionPrototype))
+            return;
+        // Lust edit end
 
         if (!CheckAllAppearConditions(interactionPrototype, ent.Owner, target.Value))
             return;

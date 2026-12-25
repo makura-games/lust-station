@@ -11,9 +11,9 @@ public enum InteractionWindowUiKey : byte
     Key
 }
 
-// Lust edit - состояние включает настройку доступности панели взаимодействия.
+// Lust edit - состояние включает настройку доступности панели взаимодействия; partial нужен для ERP-данных панели в _Lust.
 [Serializable, NetSerializable]
-public sealed class InteractionWindowBoundUserInterfaceState(
+public sealed partial class InteractionWindowBoundUserInterfaceState(
     NetEntity userEntity,
     NetEntity targetEntity,
     List<string> availableInteractionIds,
@@ -65,7 +65,7 @@ public sealed class RequestUndressMessage : BoundUserInterfaceMessage
 }
 
 [Serializable, NetSerializable]
-public sealed class CustomInteractionData
+public sealed partial class CustomInteractionData // Lust-Edit - дополнительные данные кастомного действия в _Lust.
 {
     public string InteractionMessage { get; }
     public string? SoundId { get; }
