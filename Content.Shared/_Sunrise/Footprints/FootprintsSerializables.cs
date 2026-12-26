@@ -48,8 +48,9 @@ public sealed partial class FootprintComponent : Component
 /// <param name="Rotation">Поворот относительно грида.</param>
 /// <param name="State">Состояние спрайта.</param>
 /// <param name="Color">Цвет вместе с прозрачностью.</param>
+/// <param name="Evaporates">Отпечаток оставлен жидкостью, которая высыхает сама, например водой.</param>
 [Serializable, NetSerializable]
-public readonly record struct FootprintMark(Vector2 Offset, Angle Rotation, string State, Color Color);
+public readonly record struct FootprintMark(Vector2 Offset, Angle Rotation, string State, Color Color, bool Evaporates);
 
 /// <summary>
 /// Компонент, отвечающий за создание следов, когда сущности наступают в лужи.

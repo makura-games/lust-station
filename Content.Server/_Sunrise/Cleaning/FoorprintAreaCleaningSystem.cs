@@ -63,10 +63,7 @@ public sealed partial class FoorprintAreaCleaningSystem : EntitySystem
 
         // Уже вымытое просто сохнет и не должно мешать убрать остальное на этом тайле.
         if (_puddle.TryGetPuddle(tile, out var puddle) && NeedsCleaning(puddle))
-        {
             _absorbent.Mop((uid, absorbent), uid, puddle);
-            return;
-        }
 
         if (!_footprint.TryGetTileFootprint(gridUid, tile.GridIndices, out var footprint)
             || !NeedsCleaning(footprint)

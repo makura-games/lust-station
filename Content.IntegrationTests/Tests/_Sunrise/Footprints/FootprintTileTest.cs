@@ -244,12 +244,47 @@ public sealed class FootprintTileTest : GameTest
     }
 
     /// <summary>
+    /// Новая грязь не закрепляет вымытые отпечатки, а следы самой воды рядом с ней остаются.
+    /// </summary>
+    [TestCase("Blood", 1)]
+    [TestCase("Water", 4)]
+    public async Task NewStepReplacesWashedMarks(string oldReagent, int expectedMarks)
+    {
+        await Setup();
+
+        await Server.WaitAssertion(() =>
+        {
+            Soak("DNA-A", 1.5f, oldReagent);
+            StepTo(0.3f);
+            StepTo(0.55f);
+            StepTo(0.8f);
+
+            var footprint = Footprints().Single();
+            if (oldReagent == "Blood")
+            {
+                var mop = SEntMan.SpawnEntity(Mop, TestMap!.GridCoords);
+                Server.System<SharedInteractionSystem>()
+                    .InteractDoAfter(_emitter, mop, footprint, TestMap.GridCoords.Offset(new Vector2(0.3f, 0.5f)), true, needHand: false);
+            }
+
+            Assert.That(footprint.Comp.Marks, Has.Count.EqualTo(3));
+
+            Soak("DNA-B", 5);
+            StepTo(0.55f);
+
+            Assert.That(footprint.Comp.Marks, Has.Count.EqualTo(expectedMarks));
+            Assert.That(footprint.Comp.Marks[^1].Evaporates, Is.False);
+        });
+    }
+
+    /// <summary>
     /// Высыхающая лужа или след не должны мешать убрать остальную грязь на тайле.
     /// </summary>
     [TestCase("Water", "Blood")]
     [TestCase("Blood", "Water")]
+    [TestCase("Blood", "Blood")]
     [TestCase(null, "Blood")]
-    public async Task AreaCleanerCleansTileInOnePass(string? puddleReagent, string footprintReagent)
+    public async Task AreaCleanerCleansTileInOnePass(string puddleReagent, string footprintReagent)
     {
         await Setup();
 
@@ -270,7 +305,9 @@ public sealed class FootprintTileTest : GameTest
             Server.System<SharedTransformSystem>()
                 .SetCoordinates(cleaner, TestMap.GridCoords.Offset(new Vector2(0.5f, 0.5f)));
 
-            Assert.That(GetAbsorbed(cleaner, "Blood"), Is.EqualTo(FixedPoint2.New(puddleReagent == "Blood" ? 4 : 1.5f)));
+            // В луже 4 единицы, в трёх следах вместе 1.5.
+            var expected = (puddleReagent == "Blood" ? 4f : 0f) + (footprintReagent == "Blood" ? 1.5f : 0f);
+            Assert.That(GetAbsorbed(cleaner, "Blood"), Is.EqualTo(FixedPoint2.New(expected)));
         });
     }
 

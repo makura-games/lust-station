@@ -256,6 +256,7 @@ public sealed partial class FootprintSystem : EntitySystem
             footprint = (uid, _footprintQuery.Comp(uid));
         }
 
+        RemoveWashedMarks(footprint);
         TransferReagents(footprint, ent, solComp, stand);
         AddMark(footprint, mark);
         UpdateEmitterState(ent.Comp, transform);
@@ -283,7 +284,24 @@ public sealed partial class FootprintSystem : EntitySystem
             : (transform.LocalPosition - emitter.Comp.LastStepPosition).ToAngle() + Angle.FromDegrees(-90f);
 
         var state = GetStateId(DetermineVisualState(emitter, stand), emitter.Comp);
-        return new FootprintMark(offset, rotation, state, GetMarkColor(emitterSolution));
+        return new FootprintMark(offset, rotation, state, GetMarkColor(emitterSolution), _puddleSystem.CanFullyEvaporate(emitterSolution));
+    }
+
+    /// <summary>
+    /// Убирает отпечатки вымытой грязи. Иначе новая грязь не дала бы раствору высохнуть, и они остались бы вместе с ней.
+    /// Следы самой воды остаются.
+    /// </summary>
+    private void RemoveWashedMarks(Entity<FootprintComponent> footprint)
+    {
+        if (!_solution.ResolveSolution(footprint.Owner,
+                footprint.Comp.ContainerName,
+                ref footprint.Comp.SolutionContainer,
+                out var solution)
+            || !_puddleSystem.CanFullyEvaporate(solution))
+            return;
+
+        // Изменения отправит AddMark, он всегда вызывается следом.
+        footprint.Comp.Marks.RemoveAll(mark => !mark.Evaporates);
     }
 
     private void AddMark(Entity<FootprintComponent> footprint, FootprintMark mark)
