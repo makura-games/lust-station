@@ -1197,11 +1197,11 @@ WeaponShotgunSPAS12Rubber: WeaponShotgunEnforcer
 GunSafeShotgunSPAS12: GunSafeShotgunEnforcer
 # 2026-08-02
 WeaponDominator: WeaponMiniEnergyGun
-WeaponEnergyGunPistolSecurity: WeaponEnergyGunPistol
+WeaponEnergyGunPistolSecurity: WeaponDisablerSMG
 WeaponEnergyGunTactical: null
 WeaponEnergyGun: null
 WeaponEnergyGunPulseRevolver: null
-WeaponPDW9: WeaponEnergyGunPistol
+WeaponPDW9: WeaponDisablerSMG
 WeaponPistolStechkin: SunriseWeaponPistolAPS
 WeaponAMS-42: SunriseWeaponRifleLecterGL
 ClothingBackpackDuffelWeaponAMS42Filled: ClothingBackpackDuffelWeaponRifleLecterFilled
@@ -1409,7 +1409,7 @@ WeaponDL6902PowerPack: PowerpackMinigunMG100
 WeaponDecloner: null
 ClothingOuterVestWebSec: ClothingOuterVestWebBlue
 MagazineBatteryLr60: null
-WeaponEnergyGunPistol: WeaponAdvancedTaser
+WeaponEnergyGunPistol: WeaponDisablerSMG
 WeaponShotgunRiot: WeaponShotgunEnforcerRubber
 WeaponShotgunRiotSawn: WeaponShotgunTrenchgun4034Sawn
 WeaponShotgunRiotSawnEmpty: WeaponShotgunTrenchgun4034SawnEmpty
@@ -1847,7 +1847,6 @@ ClothingOuterHardsuitTSF: ClothingOuterArmorTSF
 ClothingHeadHelmetHardsuitTSF: ClothingHeadHelmetTSF
 ClothingHeadHelmetEliteHardsuitUSSP: null
 WeaponAdvancedTaser: WeaponDisabler
-WeaponEnergyGunPistol: WeaponDisablerSMG
 TSFIdCardElite: TSFIdCardMarine
 
 # Sunrise - объединяем NPC с вариантами боеприпасов в общие прототипы.
