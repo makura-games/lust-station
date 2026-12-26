@@ -6,13 +6,15 @@
   abstract: true
   components:
   - type: Sprite
+    sprite: _Starlight/Objects/Specific/Medical/mender.rsi
     layers:
-    - state: mender
+    - state: menderBrute
       map: ["enum.SolutionContainerLayers.Base"]
-    - state: mender1
+    - state: fillIndicator1
       map: ["enum.SolutionContainerLayers.Fill"]
       visible: false
   - type: Item
+    sprite: _Starlight/Objects/Specific/Medical/mender.rsi
     heldPrefix: mender
   - type: Solution
     id: injector
@@ -22,8 +24,8 @@
     solution: injector
   - type: Appearance
   - type: SolutionContainerVisuals
-    maxFillLevels: 3
-    fillBaseName: mender
+    maxFillLevels: 6
+    fillBaseName: fillIndicator
     solutionName: injector
   - type: Tag # Sunrise-Add
     tags:
@@ -35,6 +37,16 @@
   description: A device used to heal patients brute, burn or both damage types. Uses bicaridine to work.
   parent: BaseAutoMender
   components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Specific/Medical/mender.rsi
+    layers:
+    - state: menderBrute
+      map: ["enum.SolutionContainerLayers.Base"]
+    - state: fillIndicator6
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: Item
+    sprite: _Starlight/Objects/Specific/Medical/mender.rsi
+    heldPrefix: menderBrute
   - type: Solution
     id: injector
     solution:
@@ -78,6 +90,16 @@
   description: A device used to heal patients brute, burn or both damage types. Uses dermalin to work.
   parent: BaseAutoMender
   components:
+  - type: Sprite
+    sprite: _Starlight/Objects/Specific/Medical/mender.rsi
+    layers:
+    - state: menderBurn
+      map: ["enum.SolutionContainerLayers.Base"]
+    - state: fillIndicator6
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: Item
+    sprite: _Starlight/Objects/Specific/Medical/mender.rsi
+    heldPrefix: menderBurn
   - type: Healing
     worksOnTheDead: false #Sunrise-Edit
     solutionDrain: true

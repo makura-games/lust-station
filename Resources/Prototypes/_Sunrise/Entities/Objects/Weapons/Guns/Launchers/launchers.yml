@@ -112,11 +112,11 @@
         map: ["enum.GunVisualLayers.Base"]
   - type: Item
     size: Large
-    sprite: _Sunrise/Objects/Weapons/Guns/Launchers/m79_security.rsi
+    sprite: _Sunrise/Objects/Weapons/Guns/Launchers/grenadegun_security.rsi
     shape:
     - 0,0,2,1
   - type: Clothing
-    sprite: _Sunrise/Objects/Weapons/Guns/Launchers/m79_security.rsi
+    sprite: _Sunrise/Objects/Weapons/Guns/Launchers/grenadegun_security.rsi
     slots:
     - Back
     - suitStorage

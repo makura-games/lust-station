@@ -212,30 +212,6 @@
 #USSP
 - type: entity
   parent: ClothingHeadHardsuitBase
-  id: ClothingHeadHelmetEliteHardsuitUSSP
-  name: Spartak-K helmet
-  description: A heavily armored USSP spacesuit designed for High command or elite squad member.
-  components:
-  - type: Sprite
-    sprite: _Sunrise/Clothing/Head/Hardsuits/ussp_elite.rsi
-  - type: Clothing
-    sprite: _Sunrise/Clothing/Head/Hardsuits/ussp_elite.rsi
-    clothingVisuals:
-      head:
-      - state: equipped-HELMET
-  - type: PressureProtection
-    highPressureMultiplier: 0.08
-    lowPressureMultiplier: 1000
-  - type: Armor
-    modifiers:
-      coefficients:
-        Blunt: 0.9
-        Slash: 0.9
-        Piercing: 0.9
-        Heat: 0.9
-
-- type: entity
-  parent: ClothingHeadHardsuitBase
   id: ClothingHeadHelmetHeavyHardsuitUSSP
   name: Bulat-M helmet
   description: A heavily armored USSP spacesuit designed for combat operations in extreme conditions. Reinforced armor protects against firearms and energy weapons, radiation and explosions. It is used by elite units to protect strategic facilities.
