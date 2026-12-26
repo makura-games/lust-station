@@ -940,9 +940,11 @@
     fireModes:
     - proto: BulletLaserSpreadNarrow
       fireCost: 80
+      heldPrefix: energy # Sunrise edit - сохраняем спрайт в руках при переключении режима
     - proto: BulletDisablerSmgSpread
       fireCost: 48
       pacifismAllowedMode: true
+      heldPrefix: energy # Sunrise edit - сохраняем спрайт в руках при переключении режима
   - type: Item
     size: Large
     sprite: Objects/Weapons/Guns/Battery/inhands_64x.rsi

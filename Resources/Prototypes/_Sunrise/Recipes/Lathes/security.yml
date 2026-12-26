@@ -18,17 +18,6 @@
     Plastic: 50
 
 - type: latheRecipe
-  id: WeaponAdvancedTaser
-  result: WeaponAdvancedTaser
-  categories:
-  - Weapons
-  completetime: 5
-  materials:
-    Steel: 1000
-    Glass: 400
-    Plastic: 200
-
-- type: latheRecipe
   parent: BaseWeaponRecipeLong
   id: WeaponLaserLNT620
   result: SunriseWeaponLaserLNT620Empty

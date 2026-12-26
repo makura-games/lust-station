@@ -45,7 +45,6 @@
       map: ["enum.AmmoVisualLayers.Base"]
   - type: Appearance
   - type: SpentAmmoVisuals
-    state: flare
     spentState: spent
     suffix: false
   - type: Tag

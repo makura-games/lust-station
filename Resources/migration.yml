@@ -1806,6 +1806,9 @@ ClothingUniformJumpsuitTSFElite: ClothingUniformJumpsuitTSF
 ClothingHeadHatBeretTSFElite: ClothingHeadHatBeretTSF
 ClothingOuterHardsuitTSF: ClothingOuterArmorTSF
 ClothingHeadHelmetHardsuitTSF: ClothingHeadHelmetTSF
+ClothingHeadHelmetEliteHardsuitUSSP: null
+WeaponAdvancedTaser: WeaponDisabler
+WeaponEnergyGunPistol: WeaponDisablerSMG
 TSFIdCardElite: TSFIdCardMarine
 
 # Sunrise - объединяем NPC с вариантами боеприпасов в общие прототипы.
