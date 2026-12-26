@@ -485,13 +485,15 @@
   maxStress: 75
   weightModifier: 0.8
 
-- type: storytellerMetadata
-  id: FleshCult
-  threatType: MajorAntag
-  threatCost: 150
-  minStationStrength: 30
-  maxStress: 75
-  weightModifier: 0.8
+# Lust-Start : режим отключён, иначе его запускает рассказчик
+#- type: storytellerMetadata
+#  id: FleshCult
+#  threatType: MajorAntag
+#  threatCost: 150
+#  minStationStrength: 30
+#  maxStress: 75
+#  weightModifier: 0.8
+# Lust-End
 
 - type: storytellerMetadata
   id: AssaultOps
