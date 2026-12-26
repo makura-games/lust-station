@@ -73,7 +73,7 @@ entities:
         EntityUid mapUid = default;
         EntityUid meat = default;
 
-        await Server.WaitAssertion(() =>
+        await Server.WaitPost(() =>
         {
             Assert.That(loader.TryLoadGeneric(new StringReader(MapData), "test", out var maps, out _));
             mapUid = maps!.Single().Owner;
@@ -94,8 +94,8 @@ entities:
             Assert.That(inner.HeatCapacity, Is.GreaterThan(0f));
             Assert.That(inner.Temperature, Is.GreaterThan(2.8f).And.LessThan(surface.Temperature));
             Assert.That(float.IsFinite(surface.Temperature));
-
-            SEntMan.DeleteEntity(mapUid);
         });
+
+        await Server.WaitPost(() => SEntMan.DeleteEntity(mapUid));
     }
 }

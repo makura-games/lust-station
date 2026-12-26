@@ -24,6 +24,10 @@ public sealed class InvalidTemperatureTest : GameTest
     bodyType: Dynamic
   - type: Temperature
     temperature: NaN
+  - type: TemperatureSpeed
+    thresholds:
+      293: 0.8
+    currentSpeedModifier: 0.8
 ";
 
     [Test]
@@ -34,14 +38,16 @@ public sealed class InvalidTemperatureTest : GameTest
         // Ошибка в логе здесь ожидаема: по ней ищут, какая сущность испортилась.
         Pair.ServerLogHandler.FailureLevel = LogLevel.Fatal;
 
-        await Server.WaitAssertion(() =>
-        {
-            var uid = SEntMan.SpawnEntity(Broken, map.GridCoords);
-            var temperature = SEntMan.GetComponent<TemperatureComponent>(uid);
-            var xform = SEntMan.GetComponent<TransformComponent>(uid);
-            Assert.That(float.IsNaN(temperature.Temperature));
+        EntityUid uid = default;
+        var air = new GasMixture(Atmospherics.CellVolume) { Temperature = 400f };
 
-            var air = new GasMixture(Atmospherics.CellVolume) { Temperature = 400f };
+        await Server.WaitPost(() => uid = SEntMan.SpawnEntity(Broken, map.GridCoords));
+        await Server.WaitAssertion(() =>
+            Assert.That(SEntMan.GetComponent<TemperatureComponent>(uid).Temperature, Is.NaN));
+
+        await Server.WaitPost(() =>
+        {
+            var xform = SEntMan.GetComponent<TransformComponent>(uid);
             air.AdjustMoles(Gas.Oxygen, 50f);
 
             for (var i = 0; i < 2; i++)
@@ -49,7 +55,14 @@ public sealed class InvalidTemperatureTest : GameTest
                 var ev = new AtmosExposedUpdateEvent(xform.Coordinates, air, xform, 1f, 2f);
                 SEntMan.EventBus.RaiseLocalEvent(uid, ref ev);
             }
+        });
 
+        await Server.WaitAssertion(() =>
+        {
+            var temperature = SEntMan.GetComponent<TemperatureComponent>(uid);
+            var speed = SEntMan.GetComponent<TemperatureSpeedComponent>(uid);
+
+            Assert.That(speed.CurrentSpeedModifier, Is.Null, "Старое замедление должно сняться вместе с испорченной температурой.");
             Assert.That(temperature.Temperature, Is.InRange(Atmospherics.T20C, 400f));
             Assert.That(air.Temperature, Is.InRange(Atmospherics.T20C, 400f));
         });

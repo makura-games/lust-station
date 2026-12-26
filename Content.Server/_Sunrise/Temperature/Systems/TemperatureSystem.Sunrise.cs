@@ -18,6 +18,7 @@ public sealed partial class TemperatureSystem
 
         var normal = _thermalRegulatorQuery.CompOrNull(entity)?.NormalBodyTemperature ?? Atmospherics.T20C;
         SetTemperature(entity.AsNullable(), normal);
+        ResetTemperatureSlowdown(entity, normal);
     }
 
     /// <summary>
