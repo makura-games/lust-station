@@ -28,10 +28,13 @@ public sealed class ServerLoadMetricsTest : AtmosTest
     [Test]
     public async Task BurningTileIsCounted()
     {
-        await Server.WaitAssertion(() =>
+        ServerLoad before = default;
+        ServerLoad after = default;
+
+        await Server.WaitPost(() =>
         {
             Assert.That(GetMarker(SEntMan.AllEntities<TestMarkerComponent>(), "source", out var source));
-            var before = _metrics.GetLoad();
+            before = _metrics.GetLoad();
 
             var mix = SAtmos.GetTileMixture(source, true)!;
             mix.AdjustMoles(Gas.Plasma, Moles);
@@ -39,7 +42,11 @@ public sealed class ServerLoadMetricsTest : AtmosTest
             var tile = _maps.LocalToTile(MapData.Grid, MapData.Grid, SComp<TransformComponent>(source).Coordinates);
             SAtmos.HotspotExpose((MapData.Grid.Owner, null), tile, 1000f, Atmospherics.CellVolume);
 
-            var after = _metrics.GetLoad();
+            after = _metrics.GetLoad();
+        });
+
+        await Server.WaitAssertion(() =>
+        {
             Assert.That(after.HotspotTiles, Is.EqualTo(before.HotspotTiles + 1));
             Assert.That(after.ActiveTiles, Is.GreaterThan(0));
         });
@@ -48,29 +55,39 @@ public sealed class ServerLoadMetricsTest : AtmosTest
     [Test]
     public async Task AwakeBodiesAndContactsAreCounted()
     {
+        EntityUid map = default;
         EntityUid first = default;
         EntityUid second = default;
         ServerLoad before = default;
+        ServerLoad awake = default;
+        ServerLoad asleep = default;
 
         await Server.WaitPost(() =>
         {
             before = _metrics.GetLoad();
-            _maps.CreateMap(out var map);
-            first = SpawnBody(new MapCoordinates(Vector2.Zero, map));
-            second = SpawnBody(new MapCoordinates(new Vector2(0.5f, 0f), map));
+            map = _maps.CreateMap(out var mapId);
+            first = SpawnBody(new MapCoordinates(Vector2.Zero, mapId));
+            second = SpawnBody(new MapCoordinates(new Vector2(0.5f, 0f), mapId));
         });
 
         await Server.WaitRunTicks(1);
 
-        await Server.WaitAssertion(() =>
+        await Server.WaitPost(() =>
         {
-            var load = _metrics.GetLoad();
-            Assert.That(load.AwakeBodies, Is.GreaterThanOrEqualTo(before.AwakeBodies + 2));
-            Assert.That(load.AwakeBodyContacts, Is.GreaterThanOrEqualTo(before.AwakeBodyContacts + 2));
-
+            awake = _metrics.GetLoad();
             _physics.SetAwake((first, SComp<PhysicsComponent>(first)), false);
             _physics.SetAwake((second, SComp<PhysicsComponent>(second)), false);
-            Assert.That(_metrics.GetLoad().AwakeBodies, Is.EqualTo(load.AwakeBodies - 2));
+            asleep = _metrics.GetLoad();
+
+            // Карта создана в обход TestMap, поэтому сама она не удалится.
+            SEntMan.DeleteEntity(map);
+        });
+
+        await Server.WaitAssertion(() =>
+        {
+            Assert.That(awake.AwakeBodies, Is.GreaterThanOrEqualTo(before.AwakeBodies + 2));
+            Assert.That(awake.AwakeBodyContacts, Is.GreaterThanOrEqualTo(before.AwakeBodyContacts + 2));
+            Assert.That(asleep.AwakeBodies, Is.EqualTo(awake.AwakeBodies - 2));
         });
     }
 

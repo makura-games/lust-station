@@ -23,15 +23,15 @@ public sealed partial class ServerLoadMetricsSystem : EntitySystem
 
     private static readonly Gauge ActiveTiles = Metrics.CreateGauge(
         "atmos_active_tile_count",
-        "Число активных тайлов атмосферы на всех гридах.");
+        "Число активных тайлов атмосферы на работающих гридах.");
 
     private static readonly Gauge HotspotTiles = Metrics.CreateGauge(
         "atmos_hotspot_tile_count",
-        "Число горящих тайлов атмосферы на всех гридах.");
+        "Число горящих тайлов атмосферы на работающих гридах.");
 
     private static readonly Gauge ExcitedGroups = Metrics.CreateGauge(
         "atmos_excited_group_count",
-        "Число групп активных тайлов атмосферы на всех гридах.");
+        "Число групп активных тайлов атмосферы на работающих гридах.");
 
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
@@ -70,6 +70,7 @@ public sealed partial class ServerLoadMetricsSystem : EntitySystem
         var activeTiles = 0;
         var hotspotTiles = 0;
         var excitedGroups = 0;
+        // Гриды на паузе пропускаются: атмосфера их не обрабатывает, значит, и нагрузки от них нет.
         var query = EntityQueryEnumerator<GridAtmosphereComponent>();
         while (query.MoveNext(out var atmosphere))
         {
