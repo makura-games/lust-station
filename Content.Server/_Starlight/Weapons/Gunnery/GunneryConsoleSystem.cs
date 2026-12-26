@@ -73,6 +73,9 @@ public sealed partial class GunneryConsoleSystem : EntitySystem
 
         _updateTimer = 0f;
 
+        // Прошлое обновление могло прерваться исключением и оставить старые стыковки.
+        _sharedDocks = null;
+
         var query = AllEntityQuery<GunneryConsoleComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {

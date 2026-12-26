@@ -34,6 +34,9 @@ public sealed partial class RadarConsoleSystem
         // Prune expired Apollo laser traces before syncing state.
         _laserSystem.PruneExpiredTraces((float) _timing.CurTime.TotalSeconds);
 
+        // Прошлое обновление могло прерваться исключением и оставить старые стыковки.
+        _sharedDocks = null;
+
         var query = AllEntityQuery<RadarConsoleComponent>();
         while (query.MoveNext(out var uid, out var comp))
         {
