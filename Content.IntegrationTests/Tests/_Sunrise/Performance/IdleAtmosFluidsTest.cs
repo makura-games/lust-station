@@ -9,11 +9,13 @@ using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Chemistry.EntitySystems;
+using Content.Shared.Chemistry.Reagent;
 using Content.Shared.FixedPoint;
 using Content.Shared.Fluids.Components;
 using Robust.Shared;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Maths;
+using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._Sunrise.Performance;
 
@@ -22,6 +24,8 @@ namespace Content.IntegrationTests.Tests._Sunrise.Performance;
 /// </summary>
 public sealed class IdleAtmosFluidsTest : GameTest
 {
+    private static readonly ProtoId<ReagentPrototype> Water = "Water";
+
     /// <summary>
     /// Считает пакеты газа, дошедшие до клиента.
     /// </summary>
@@ -76,7 +80,7 @@ public sealed class IdleAtmosFluidsTest : GameTest
         {
             var solution = new Solution("Blood", FixedPoint2.New(10));
             // Доля воды мала, поэтому часть её никогда не испарится из-за округления.
-            solution.AddReagent("Water", FixedPoint2.New(0.2f));
+            solution.AddReagent(Water, FixedPoint2.New(0.2f));
             Assert.That(Server.System<PuddleSystem>().TrySpillAt(map.Tile, solution, out puddle), Is.True);
             Assert.That(SEntMan.HasComponent<EvaporationComponent>(puddle), Is.True);
         });
