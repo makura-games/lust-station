@@ -481,6 +481,7 @@
         - Radio
         - Knife
         - ShellShotgun
+        - ShellShotgunHeavy
         - Cartridge
       components:
         - BallisticAmmoProvider

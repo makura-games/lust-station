@@ -39,7 +39,6 @@
   tier: 2
   cost: 10000
   recipeUnlocks:
-  - WeaponAdvancedTaser
   - WeaponMiniEnergyGun
   technologyPrerequisites:
   - NonlethalAmmunition
