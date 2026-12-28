@@ -9,7 +9,6 @@ using Content.Shared.Damage.Systems;
 using Content.Shared.GameTicking;
 using Content.Shared.Materials;
 using Content.Shared.Mind;
-using Content.Shared.Mobs.Components;
 using Content.Shared.Power.EntitySystems;
 using Content.Shared.Roles;
 using Content.Shared.Roles.Jobs;
@@ -57,9 +56,6 @@ public sealed partial class StationMetricsSystem : EntitySystem
     [Dependency] private StationSystem _stationSystem = default!;
     [Dependency] private TagSystem _tagSystem = default!;
     [Dependency] private VehicleSystem _vehicleSystem = default!;
-    [Dependency] private EntityQuery<TransformComponent> _xformQuery = default!;
-    [Dependency] private EntityQuery<MobStateComponent> _mobStateQuery = default!;
-    [Dependency] private EntityQuery<MainStationComponent> _mainStationQuery = default!;
 
     private static readonly TimeSpan RoundStartDelay = TimeSpan.FromSeconds(5);
     private const float MinUpdateIntervalSeconds = 1f;
@@ -86,6 +82,7 @@ public sealed partial class StationMetricsSystem : EntitySystem
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestartCleanup);
         SubscribeLocalEvent<SunriseAlertLevelChangedEvent>(OnAlertLevelChanged);
         SubscribeLocalEvent<CargoFundsSpentEvent>(OnCargoFundsSpent);
+        SubscribeLocalEvent<CheckAntagLoudEvent>(OnCheckSiliconAntagLoud);
     }
 
     /// <inheritdoc/>
@@ -132,7 +129,7 @@ public sealed partial class StationMetricsSystem : EntitySystem
 
     private void OnCargoFundsSpent(ref CargoFundsSpentEvent ev)
     {
-        if (ev.Cost > 0 && _mainStationQuery.HasComp(ev.Station))
+        if (ev.Cost > 0 && HasComp<MainStationComponent>(ev.Station))
             _cargoSpent[ev.Station] = _cargoSpent.GetValueOrDefault(ev.Station) + ev.Cost;
     }
 
@@ -150,7 +147,7 @@ public sealed partial class StationMetricsSystem : EntitySystem
     /// <returns><see langword="false"/>, если станция не является основной и метрики по ней не собираются.</returns>
     public bool TryGetMetricsForStation(EntityUid station, out StationMetricsSnapshot metrics)
     {
-        if (!_mainStationQuery.HasComp(station))
+        if (!HasComp<MainStationComponent>(station))
         {
             metrics = default;
             return false;
@@ -222,12 +219,14 @@ public sealed partial class StationMetricsSystem : EntitySystem
         {
             ArmedCrew = StationMetricsFormulas.Ema(_smoothing.ArmedCrew, armedStationCrewScore, alpha),
             Mechs = StationMetricsFormulas.Ema(_smoothing.Mechs, metrics.MechCombatScore, alpha),
+            Silicons = StationMetricsFormulas.Ema(_smoothing.Silicons, metrics.SiliconCombatScore, alpha),
             Technology = MathF.Max(_smoothing.Technology, metrics.ResearchStorytellerScore),
             Materials = StationMetricsFormulas.DecayingMax(_smoothing.Materials, metrics.MaterialStrengthScore, decay),
         };
 
         metrics.Decision.ArmedCrewScore = smoothing.ArmedCrew ?? 0f;
         metrics.Decision.MechScore = smoothing.Mechs ?? 0f;
+        metrics.Decision.SiliconScore = smoothing.Silicons ?? 0f;
         metrics.Decision.TechnologyScore = smoothing.Technology;
         metrics.Decision.MaterialScore = smoothing.Materials;
 
@@ -243,6 +242,7 @@ public sealed partial class StationMetricsSystem : EntitySystem
     {
         public float? ArmedCrew;
         public float? Mechs;
+        public float? Silicons;
         public float Technology;
         public float Materials;
     }

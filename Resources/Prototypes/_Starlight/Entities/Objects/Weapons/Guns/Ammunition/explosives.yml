@@ -173,6 +173,9 @@
   id: Bullet60mmRocketStarlight
   categories: [ HideSpawnMenu ]
   components:
+  - type: SunrisePDTarget # Sunrise added - цель противометеоритной обороны
+  - type: Explosive
+    maxTileBreak: 1
   - type: Sprite
     sprite: _Sunrise/Objects/Weapons/Guns/Ammunition/Explosives/explosives.rsi
     state: rocket60mm
@@ -197,8 +200,8 @@
     fillPrototype: BulletArtilleryShapnelShort
     capacity: 6
     randomAngle: true
-    minVelocity: 1
-    maxVelocity: 2
+    minVelocity: 8 # Sunrise edit - ускоряем разлёт осколков
+    maxVelocity: 12
   - type: RadarBlip
     color: "#44FFAA"
     scale: 1
@@ -245,8 +248,8 @@
     fillPrototype: BulletArtilleryShapnelShort
     capacity: 6
     randomAngle: true
-    minVelocity: 1
-    maxVelocity: 2
+    minVelocity: 8 # Sunrise edit - ускоряем разлёт осколков
+    maxVelocity: 12
   - type: TimedDespawn
     lifetime: 0.25
 
@@ -359,8 +362,9 @@
   id: Bullet50mmRocketStarlight
   categories: [ HideSpawnMenu ]
   components:
+  - type: SunrisePDTarget # Sunrise added - цель противометеоритной обороны
   - type: Explosive
-    maxTileBreak: 0
+    maxTileBreak: 1
   - type: Damageable
   - type: Injurable
     damageContainer: Inorganic
@@ -387,8 +391,8 @@
     fillPrototype: BulletArtilleryShapnelShort
     capacity: 10
     randomAngle: true
-    minVelocity: 1
-    maxVelocity: 3
+    minVelocity: 8 # Sunrise edit - ускоряем разлёт осколков
+    maxVelocity: 12
   - type: RadarBlip
     color: "#44FFAA"
     scale: 1
@@ -413,7 +417,7 @@
     maxIntensity: 2
     intensitySlope: 1
     totalIntensity: 4
-    maxTileBreak: 0
+    maxTileBreak: 1
   - type: ContainerContainer
     containers:
       cluster-payload: !type:Container
@@ -422,8 +426,8 @@
     fillPrototype: BulletArtilleryShapnelShort
     capacity: 4
     randomAngle: true
-    minVelocity: 1
-    maxVelocity: 2
+    minVelocity: 8 # Sunrise edit - ускоряем разлёт осколков
+    maxVelocity: 12
   - type: TimedDespawn
     lifetime: 0.25
 
@@ -515,6 +519,7 @@
   name: EMP rocket
   categories: [ HideSpawnMenu ]
   components:
+  - type: SunrisePDTarget # Sunrise added - цель противометеоритной обороны
   - type: Sprite
     sprite: _Starlight/Objects/Weapons/Guns/Projectiles/emp_rocket_projectile.rsi
     layers:

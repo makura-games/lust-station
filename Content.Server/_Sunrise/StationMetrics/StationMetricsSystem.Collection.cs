@@ -31,11 +31,13 @@ public sealed partial class StationMetricsSystem
      */
 
     private const string SecurityDepartmentId = "Security";
+    private const string SiliconDepartmentId = "Silicon";
     private const string SpecialOperationsDepartmentId = "SpecialOperations";
     private const string ErtJobPrefix = "ERT";
     private const string DeathSquadJobId = "DeathSquad";
     private const string CburnJobId = "CBURN";
     private const float DefaultAntagStress = 4f;
+    private const float EmaggedSiliconStress = 2f;
 
     private static readonly ProtoId<TagPrototype> StorytellerIgnoreMessTag = "StorytellerIgnoreMess";
     private static readonly ProtoId<TagPrototype> TrashTag = "Trash";
@@ -75,6 +77,7 @@ public sealed partial class StationMetricsSystem
         metrics.StressAlertLevel = CalculateAlertLevelStress();
 
         CollectArmedCrew(ref metrics, out armedStationCrewScore);
+        CollectSilicons(ref metrics);
         CollectMechs(ref metrics);
         return metrics;
     }
@@ -166,7 +169,11 @@ public sealed partial class StationMetricsSystem
         var mindQuery = EntityQueryEnumerator<MindComponent>();
         while (mindQuery.MoveNext(out var mindId, out var mind))
         {
-            if (!_jobSystem.MindTryGetJob(mindId, out var job) || job.JobEntity != null)
+            if (!_jobSystem.MindTryGetJob(mindId, out var job))
+                continue;
+
+            // Должности синтетиков (борги, ИИ) используют jobEntity, поэтому их не отбрасываем.
+            if (job.JobEntity != null && !IsInDepartment(job, SiliconDepartmentId))
                 continue;
 
             EntityUid? body = mind.OwnedEntity is { } owned && Exists(owned) ? owned : null;
@@ -174,7 +181,7 @@ public sealed partial class StationMetricsSystem
                 continue;
 
             var isDead = body != null &&
-                         _mobStateQuery.TryComp(body.Value, out var mobState) &&
+                         TryComp<MobStateComponent>(body.Value, out var mobState) &&
                          mobState.CurrentState == MobState.Dead;
             var isCommand = JobGrantsCommandStaff(job);
 
@@ -221,7 +228,8 @@ public sealed partial class StationMetricsSystem
             if (session.AttachedEntity is not { Valid: true } entity || Deleted(entity))
                 continue;
 
-            if (TryComp<MobStateComponent>(entity, out var mobState) && mobState.CurrentState == MobState.Dead)
+            if (HasComp<GhostComponent>(entity) ||
+                TryComp<MobStateComponent>(entity, out var mobState) && mobState.CurrentState == MobState.Dead)
                 continue;
 
             if (!_mindSystem.TryGetMind(entity, out var mindId, out var mind))
@@ -272,6 +280,14 @@ public sealed partial class StationMetricsSystem
                     metrics.SilentAntagonistCount++;
                     metrics.SilentAntagonistStressScore += maxStress;
                 }
+            }
+            else if (IsEmaggedSilicon(entity))
+            {
+                // Эмагнутый борг или ИИ без явной антаг-роли всё равно считается громкой угрозой.
+                metrics.ActiveAntagonistCount++;
+                metrics.LoudAntagonistCount++;
+                metrics.AntagonistStressScore += EmaggedSiliconStress;
+                metrics.LoudAntagonistStressScore += EmaggedSiliconStress;
             }
 
             if (!_jobSystem.MindTryGetJob(mindId, out var job) || !IsInDepartment(job, SpecialOperationsDepartmentId))
@@ -540,7 +556,7 @@ public sealed partial class StationMetricsSystem
     {
         return xform.GridUid is { } grid &&
                _stationSystem.GetOwningStation(grid) is { } station &&
-               _mainStationQuery.HasComp(station);
+               HasComp<MainStationComponent>(station);
     }
 
     /// <summary>
@@ -548,10 +564,10 @@ public sealed partial class StationMetricsSystem
     /// </summary>
     private bool IsOnOtherStation(EntityUid uid)
     {
-        return _xformQuery.TryComp(uid, out var xform) &&
+        return TryComp(uid, out TransformComponent? xform) &&
                xform.GridUid is { } grid &&
                _stationSystem.GetOwningStation(grid) is { } station &&
-               !_mainStationQuery.HasComp(station);
+               !HasComp<MainStationComponent>(station);
     }
 
     private static bool IsLiving(MobStateComponent mobState)

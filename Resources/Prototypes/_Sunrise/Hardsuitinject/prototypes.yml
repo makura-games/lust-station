@@ -233,12 +233,12 @@
     solution:
       maxVol: 50
       reagents:
-      - ReagentId: RedRum
+      - ReagentId: Stimulants
         Quantity: 50
   - type: SolutionRegeneration
     generated:
       reagents:
-      - ReagentId: RedRum
+      - ReagentId: Stimulants
         Quantity: 50
     duration: 180 # lust-edit : def. 30
   - type: Tag

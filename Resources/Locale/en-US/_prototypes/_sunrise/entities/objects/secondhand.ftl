@@ -1,4 +1,4 @@
-﻿ent-AccessBreakerWorn = { ent-AccessBreaker }
+ent-AccessBreakerWorn = { ent-AccessBreaker }
 ent-C4Worn = { ent-C4 }
 ent-EmagWorn = { ent-Emag }
 ent-EnergyDaggerWorn = { ent-EnergyDagger }
@@ -12,10 +12,10 @@ ent-MagazineBoxLightRifleWorn = { ent-BaseMagazineBoxLightRifle }
     .desc = { ent-BaseMagazineBoxLightRifle.desc }
 ent-MagazineDragunovWorn = { ent-MagazineDragunovFMJ }
 ent-MagazineGrenadeBatonExtendedWorn = { ent-MagazineGrenadeBaton }
-ent-MagazineGrenadeBlastExtendedWorn = { ent-MagazineGrenadeBlastExtended }
-ent-MagazineGrenadeEMPExtendedWorn = { ent-MagazineGrenadeEMPExtended }
-ent-MagazineGrenadeFlashExtendedWorn = { ent-MagazineGrenadeFlashExtended }
-ent-MagazineGrenadeFragExtendedWorn = { ent-MagazineGrenadeFragExtended }
+ent-MagazineGrenadeBlastExtendedWorn = { ent-MagazineGrenadeBlast }
+ent-MagazineGrenadeEMPExtendedWorn = { ent-MagazineGrenadeEMP }
+ent-MagazineGrenadeFlashExtendedWorn = { ent-MagazineGrenadeFlash }
+ent-MagazineGrenadeFragExtendedWorn = { ent-MagazineGrenadeFrag }
 ent-MagazineLightRifleBeltBoxWorn = { ent-MagazineLightRifleBeltBox }
 ent-MagazineLightRifleMaximWorn = { ent-MagazineLightRifleMaxim }
 ent-MagazineLightRifleWorn = { ent-MagazineLightRifle }
@@ -61,3 +61,10 @@ ent-WeaponSubMachineGunC20rWorn = { ent-WeaponSubMachineGunC20r }
 ent-WeaponSubMachineGunPPSHWorn = { ent-WeaponSubMachineGunPPSH }
 
 ent-WeaponShotgunType23 = Type 23
+
+ent-SunriseMagazineAsh13Worn = { ent-MagazineAsh13AP }
+ent-SunriseMagazineDragunovExtendedWorn = { ent-MagazineDragunovExtended }
+ent-SunriseMagazineLightRifleBoxWorn = { ent-MagazineLightRifleBox }
+ent-SunriseMagazineMagnumWorn = { ent-MagazineMagnum }
+ent-SunriseMagazinePistolSubMachineGunPPSHWorn = { ent-MagazinePistolSubMachineGunPPSH }
+ent-SunriseMagazinePistolWorn = { ent-MagazinePistol }
