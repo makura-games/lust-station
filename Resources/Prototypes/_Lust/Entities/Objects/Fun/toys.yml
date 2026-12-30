@@ -505,27 +505,45 @@
 
 # 16.10.2026
 - type: localizedDataset
-  id: pavelitelPhrases
+  id: LustPavelitelPhrases
   values:
-    prefix: pavelitel-
-    count: 29
+    prefix: lust-pavelitel-
+    count: 32
 
 - type: entity
-  id: PlushiePavelitel
+  id: LustPlushiePavelitel
   parent: BasePlushie
   name: Arianna Ayr’nii‑Wulfovna
   components:
   - type: Sprite
     sprite: _Lust/Objects/Fun/toys.rsi
     state: pavelitel
+  - type: MeleeWeapon
+    soundHit:
+      collection: VulpkaninBarks
   - type: VulpaAccent
+  - type: EmitSoundOnUse
+    sound:
+      collection: VulpkaninBarks
+    handle: false
+  - type: EmitSoundOnActivate
+    sound:
+      collection: VulpkaninBarks
+    handle: false
+  - type: EmitSoundOnLand
+    sound:
+      collection: VulpkaninBarks
+  - type: EmitSoundOnCollide
+    sound:
+      collection: VulpkaninBarks
+  - type: TriggerOnActivate
   - type: TriggerOnUse
   - type: UseDelayOnTrigger
   - type: UseDelayTriggerCondition
   - type: EmitSoundOnTrigger
     sound: null
   - type: SpeakOnTrigger
-    pack: pavelitelPhrases
+    pack: LustPavelitelPhrases
   - type: TTS
     voice: SophroniaFranklin
   - type: UseDelay
