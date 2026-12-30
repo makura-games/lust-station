@@ -7,5 +7,5 @@ lust-zefir-suhanov-6 = Ваф! Хочешь, я научу тебя лечить
 lust-zefir-suhanov-7 = Если тебе одиноко, я могу побыть рядом!
 lust-zefir-suhanov-8 = Я очень рад, что ты здесь!
 lust-zefir-suhanov-9 = Ну Ваф!
-lust-zefir-suhanov-10 = Вуф ты молодец!
+lust-zefir-suhanov-10 = Вуф, ты молодец!
 lust-zefir-suhanov-11 = UwU!
