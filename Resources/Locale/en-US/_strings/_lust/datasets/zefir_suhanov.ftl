@@ -1,0 +1,11 @@
+lust-zefir-suhanov-1 = Hiya, I am Zefir!
+lust-zefir-suhanov-2 = Arf!
+lust-zefir-suhanov-3 = Woof!
+lust-zefir-suhanov-4 = Woof-woof!
+lust-zefir-suhanov-5 = Woof, friends, please turn on your sensors, remember: they do not cause cancer, they cause vulps!
+lust-zefir-suhanov-6 = Arf! Want me to teach you how to treat with cryonics?
+lust-zefir-suhanov-7 = If you are lonely, I can stay with you!
+lust-zefir-suhanov-8 = I am so glad you are here!
+lust-zefir-suhanov-9 = Well, arf!
+lust-zefir-suhanov-10 = Woof, you did great!
+lust-zefir-suhanov-11 = UwU!
