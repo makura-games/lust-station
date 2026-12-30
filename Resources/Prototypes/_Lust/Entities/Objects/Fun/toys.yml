@@ -607,7 +607,7 @@
 - type: entity
   id: LustPlushieZefirSuhanov
   parent: BasePlushie
-  name: Zefir Suhanov
+  name: Plushie Zefir Suhanov
   components:
   - type: Sprite
     sprite: _Lust/Objects/Fun/Plushies/zefir_suhanov.rsi

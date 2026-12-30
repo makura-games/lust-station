@@ -42,5 +42,5 @@ ent-LustPlushiePavelitel = Plushie Arianna Ayr’nii‑Wulfovna
     .desc = A strikingly soft plush toy that embodies true Vulpian carefree optimism, yet at the same time possesses fox‑like cunning and profound compassion. Dressed in the uniform of a staff head. It smells of ink mixed with the pungent scent of medicine.
 ent-LustPlushieFyzyava = Plushie Fyzyava
     .desc = A soft plush copy of the best Security aviator of ashen coloring! A role model for young pilots and a cosmic warrior with Christov. Ready to do any dirty work for TK.
-ent-LustPlushieZefirSuhanov = Zefir Suhanov
+ent-LustPlushieZefirSuhanov = Plushie Zefir Suhanov
     .desc = An incredibly soft plush toy of a good boy. Recommended for bad moods, loneliness, and a severe lack of warmth. Woof!
