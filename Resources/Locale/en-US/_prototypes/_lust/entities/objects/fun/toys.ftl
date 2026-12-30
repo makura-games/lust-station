@@ -43,3 +43,5 @@ ent-PlushiePavelitel = Plushie Arianna Ayr’nii‑Wulfovna
 
 ent-PlushieFyzyava = Plushie Fyzyava
     .desc = A soft plush copy of the best Security aviator of ashen coloring! A role model for young pilots and a cosmic warrior with Christov. Ready to do any dirty work for TK.
+ent-LustPlushieZefirSuhanov = Zefir Suhanov
+    .desc = An incredibly soft plush toy of a good boy. Recommended for bad moods, loneliness, and a severe lack of warmth. Woof!

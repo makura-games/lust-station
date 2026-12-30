@@ -63,3 +63,5 @@
         orGroup: Plushie
       - id: PlushiePavelitel
         orGroup: Plushie
+      - id: LustPlushieZefirSuhanov
+        orGroup: Plushie
