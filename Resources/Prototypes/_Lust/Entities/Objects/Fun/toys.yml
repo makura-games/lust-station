@@ -546,39 +546,54 @@
       path: /Audio/_Sunrise/Voice/Felinid/cat_purr1.ogg
 
 # 30.12.2026
-- type: localizedDataset
-  id: FyzyavaPhrases
-  values:
-    prefix: fyzyava-
-    count: 20
+# Плюшка Фызявы временно отключена до одобрения.
+# - type: localizedDataset
+#   id: LustFyzyavaPhrases
+#   values:
+#     prefix: lust-fyzyava-
+#     count: 20
 
-- type: entity
-  id: PlushieFyzyava
-  parent: BasePlushie
-  name: Plushie Fyzyava
-  components:
-  - type: Sprite
-    sprite: _Lust/Objects/Fun/Plushies/fyzyava.rsi
-    state: icon
-  - type: Item
-    sprite: _Lust/Objects/Fun/Plushies/fyzyava.rsi
-  - type: MeleeWeapon
-    soundHit:
-      collection: VulpkaninBarks
-  - type: EmitSoundOnThrow
-    sound:
-      path: /Audio/_Sunrise/Weapons/Guns/Snipers/pickup2.ogg
-  - type: TriggerOnUse
-  - type: UseDelayOnTrigger
-  - type: UseDelayTriggerCondition
-  - type: EmitSoundOnTrigger
-    sound: null
-  - type: SpeakOnTrigger
-    pack: FyzyavaPhrases
-  - type: TTS
-    voice: Horner
-  - type: UseDelay
-    delay: 5
+# - type: entity
+#   id: LustPlushieFyzyava
+#   parent: BasePlushie
+#   name: Plushie Fyzyava
+#   components:
+#   - type: Sprite
+#     sprite: _Lust/Objects/Fun/Plushies/fyzyava.rsi
+#     state: icon
+#   - type: Item
+#     sprite: _Lust/Objects/Fun/Plushies/fyzyava.rsi
+#   - type: MeleeWeapon
+#     soundHit:
+#       collection: VulpkaninBarks
+#   - type: EmitSoundOnThrow
+#     sound: null
+#   - type: EmitSoundOnCollide
+#     sound: null
+#   - type: EmitSoundOnLand
+#     sound:
+#       path: /Audio/_Sunrise/Weapons/Guns/Snipers/pickup2.ogg
+#   - type: EmitSoundOnUse
+#     sound:
+#       collection: VulpkaninBarks
+#     handle: false
+#   - type: EmitSoundOnActivate
+#     sound:
+#       collection: VulpkaninBarks
+#     handle: false
+#   - type: TriggerOnActivate
+#   - type: TriggerOnUse
+#   - type: UseDelayOnTrigger
+#   - type: UseDelayTriggerCondition
+#   - type: EmitSoundOnTrigger
+#     sound: null
+#   - type: SpeakOnTrigger
+#     pack: LustFyzyavaPhrases
+#   - type: TTS
+#     voice: Horner
+#   - type: UseDelay
+#     delay: 5
+
 - type: localizedDataset
   id: LustZefirSuhanovPhrases
   values:
