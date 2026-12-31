@@ -1,0 +1,11 @@
+lust-zefir-suhanov-1 = Приветики, я Зефир!
+lust-zefir-suhanov-2 = Ваф!
+lust-zefir-suhanov-3 = Вуф!
+lust-zefir-suhanov-4 = Вуф-вуф!
+lust-zefir-suhanov-5 = Вуф, друзья, пожалуйста, включайте датчики, помните: они вызывают не рак, а вульп!
+lust-zefir-suhanov-6 = Ваф! Хочешь, я научу тебя лечить крионикой?
+lust-zefir-suhanov-7 = Если тебе одиноко, я могу побыть рядом!
+lust-zefir-suhanov-8 = Я очень рад, что ты здесь!
+lust-zefir-suhanov-9 = Ну Ваф!
+lust-zefir-suhanov-10 = Вуф, ты молодец!
+lust-zefir-suhanov-11 = UwU!
