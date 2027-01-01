@@ -505,42 +505,142 @@
 
 # 16.10.2026
 - type: localizedDataset
-  id: pavelitelPhrases
+  id: LustPavelitelPhrases
   values:
-    prefix: pavelitel-
-    count: 29
+    prefix: lust-pavelitel-
+    count: 32
 
 - type: entity
-  id: PlushiePavelitel
+  id: LustPlushiePavelitel
   parent: BasePlushie
   name: Arianna Ayr’nii‑Wulfovna
   components:
   - type: Sprite
     sprite: _Lust/Objects/Fun/toys.rsi
     state: pavelitel
+  - type: MeleeWeapon
+    soundHit:
+      collection: VulpkaninBarks
   - type: VulpaAccent
+  - type: EmitSoundOnUse
+    sound:
+      collection: VulpkaninBarks
+    handle: false
+  - type: EmitSoundOnActivate
+    sound:
+      collection: VulpkaninBarks
+    handle: false
+  - type: EmitSoundOnLand
+    sound:
+      collection: VulpkaninBarks
+  - type: EmitSoundOnCollide
+    sound:
+      collection: VulpkaninBarks
+  - type: TriggerOnActivate
   - type: TriggerOnUse
   - type: UseDelayOnTrigger
   - type: UseDelayTriggerCondition
   - type: EmitSoundOnTrigger
     sound: null
   - type: SpeakOnTrigger
-    pack: pavelitelPhrases
+    pack: LustPavelitelPhrases
   - type: TTS
     voice: SophroniaFranklin
   - type: UseDelay
     delay: 5
 
+# 30.12.2026
+# Плюшка Фызявы временно отключена до одобрения.
+# - type: localizedDataset
+#   id: LustFyzyavaPhrases
+#   values:
+#     prefix: lust-fyzyava-
+#     count: 20
+
+# - type: entity
+#   id: LustPlushieFyzyava
+#   parent: BasePlushie
+#   name: Plushie Fyzyava
+#   components:
+#   - type: Sprite
+#     sprite: _Lust/Objects/Fun/Plushies/fyzyava.rsi
+#     state: icon
+#   - type: Item
+#     sprite: _Lust/Objects/Fun/Plushies/fyzyava.rsi
+#   - type: MeleeWeapon
+#     soundHit:
+#       collection: VulpkaninBarks
+#   - type: EmitSoundOnThrow
+#     sound: null
+#   - type: EmitSoundOnCollide
+#     sound: null
+#   - type: EmitSoundOnLand
+#     sound:
+#       path: /Audio/_Sunrise/Weapons/Guns/Snipers/pickup2.ogg
+#   - type: EmitSoundOnUse
+#     sound:
+#       collection: VulpkaninBarks
+#     handle: false
+#   - type: EmitSoundOnActivate
+#     sound:
+#       collection: VulpkaninBarks
+#     handle: false
+#   - type: TriggerOnActivate
+#   - type: TriggerOnUse
+#   - type: UseDelayOnTrigger
+#   - type: UseDelayTriggerCondition
+#   - type: EmitSoundOnTrigger
+#     sound: null
+#   - type: SpeakOnTrigger
+#     pack: LustFyzyavaPhrases
+#   - type: TTS
+#     voice: Horner
+#   - type: UseDelay
+#     delay: 5
+
+- type: localizedDataset
+  id: LustZefirSuhanovPhrases
+  values:
+    prefix: lust-zefir-suhanov-
+    count: 11
+
 - type: entity
+  id: LustPlushieZefirSuhanov
   parent: BasePlushie
-  id: PlushieAsyaFartuna
-  name: Plushie Asya Fartuna
+  name: Plushie Zefir Suhanov
   components:
-  - type: UseDelay
-    delay: 4
   - type: Sprite
-    sprite: _Lust/Objects/Fun/toys.rsi
-    state: asya_fartuna
+    sprite: _Lust/Objects/Fun/Plushies/zefir_suhanov.rsi
+    state: icon
+  - type: Item
+    sprite: _Lust/Objects/Fun/Plushies/zefir_suhanov.rsi
+  - type: MeleeWeapon
+    soundHit:
+      collection: VulpkaninBarks
+  - type: EmitSoundOnThrow
+    sound: null
+  - type: EmitSoundOnCollide
+    sound: null
+  - type: EmitSoundOnLand
+    sound:
+      collection: VulpkaninBarks
   - type: EmitSoundOnUse
     sound:
-      path: /Audio/_Sunrise/Voice/Felinid/cat_purr1.ogg
+      collection: VulpkaninBarks
+    handle: false
+  - type: EmitSoundOnActivate
+    sound:
+      collection: VulpkaninBarks
+    handle: false
+  - type: TriggerOnActivate
+  - type: TriggerOnUse
+  - type: UseDelayOnTrigger
+  - type: UseDelayTriggerCondition
+  - type: EmitSoundOnTrigger
+    sound: null
+  - type: SpeakOnTrigger
+    pack: LustZefirSuhanovPhrases
+  - type: TTS
+    voice: ChocolateFabricWonka
+  - type: UseDelay
+    delay: 5
