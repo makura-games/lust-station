@@ -1,4 +1,5 @@
 using Content.Shared._Lust.Clothing.Components;
+using Content.Shared.DoAfter;
 using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
@@ -10,12 +11,15 @@ namespace Content.Shared._Lust.Clothing.EntitySystems;
 ///     Расстёгивание ширинки на надетой одежде.
 ///     Сам доступ к частям тела считается по тегам в BodyAreaTagCondition,
 ///     поэтому система только управляет тегом из <see cref="ClothingFlyComponent.OpenTag"/>.
+///     На себе ширинка расстёгивается мгновенно, на другом персонаже — с задержкой
+///     из <see cref="ClothingFlyComponent.OthersDelay"/>.
 /// </summary>
 public sealed partial class ClothingFlySystem : EntitySystem
 {
     [Dependency] private InventorySystem _inventory = default!;
     [Dependency] private TagSystem _tag = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private SharedDoAfterSystem _doAfter = default!;
 
     public override void Initialize()
     {
@@ -25,6 +29,7 @@ public sealed partial class ClothingFlySystem : EntitySystem
         SubscribeLocalEvent<ClothingFlyComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<ClothingFlyComponent, GetVerbsEvent<EquipmentVerb>>(OnGetVerbs);
         SubscribeLocalEvent<ClothingFlyComponent, InventoryRelayedEvent<GetVerbsEvent<EquipmentVerb>>>(OnGetRelayedVerbs);
+        SubscribeLocalEvent<ClothingFlyComponent, ClothingFlyDoAfterEvent>(OnDoAfter);
     }
 
     private void OnStartup(Entity<ClothingFlyComponent> ent, ref ComponentStartup args)
@@ -71,10 +76,50 @@ public sealed partial class ClothingFlySystem : EntitySystem
         var verb = new EquipmentVerb
         {
             Text = Loc.GetString(component.Open ? "clothing-fly-zip" : "clothing-fly-unzip"),
-            Act = () => ToggleFly(uid, component, user),
+            Act = () => TryToggle(uid, component, user),
         };
 
         args.Verbs.Add(verb);
+    }
+
+    /// <summary>
+    ///     На себе ширинка расстёгивается сразу, на другом персонаже — через do-after.
+    /// </summary>
+    private void TryToggle(EntityUid uid, ClothingFlyComponent component, EntityUid user)
+    {
+        if (component.HadOpenTag || !_inventory.TryGetContainingSlot(uid, out _))
+            return;
+
+        var wearer = Transform(uid).ParentUid;
+        if (!wearer.IsValid() || wearer == user)
+        {
+            ToggleFly(uid, component, user);
+            return;
+        }
+
+        var args = new DoAfterArgs(EntityManager, user, component.OthersDelay, new ClothingFlyDoAfterEvent(), uid, wearer, uid)
+        {
+            BreakOnDamage = true,
+            BreakOnMove = true,
+            DistanceThreshold = 2,
+        };
+
+        _doAfter.TryStartDoAfter(args);
+    }
+
+    private void OnDoAfter(EntityUid uid, ClothingFlyComponent component, ClothingFlyDoAfterEvent args)
+    {
+        if (args.Cancelled || args.Handled)
+            return;
+
+        if (component.HadOpenTag || !_inventory.TryGetContainingSlot(uid, out _))
+            return;
+
+        // За время do-after одежду могли снять или надеть на другого — тогда действие недействительно.
+        if (!args.Target.HasValue || Transform(uid).ParentUid != args.Target.Value)
+            return;
+
+        ToggleFly(uid, component, args.User);
     }
 
     private void ToggleFly(EntityUid uid, ClothingFlyComponent component, EntityUid user)
@@ -96,5 +141,16 @@ public sealed partial class ClothingFlySystem : EntitySystem
         var wearer = Transform(uid).ParentUid;
         if (wearer != user && wearer.IsValid())
             _popup.PopupEntity(message, wearer, wearer);
+
+        // Тег поменялся — открытая панель взаимодействий должна пересчитать доступные действия.
+        var ev = new ClothingFlyToggledEvent(wearer);
+        RaiseLocalEvent(ev);
     }
+}
+
+/// <summary>
+///     Завершение расстёгивания ширинки на другом персонаже.
+/// </summary>
+public sealed partial class ClothingFlyDoAfterEvent : SimpleDoAfterEvent
+{
 }

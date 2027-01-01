@@ -33,6 +33,8 @@
   # На юбках тег стоит по умолчанию, поэтому там глагол не появляется (см. ClothingFlySystem).
   - type: ClothingFly
     openTag: NudeBottom
+    # на другом персонаже ширинка расстёгивается 5 секунд, на себе мгновенно
+    othersDelay: 5
   # Lust-End
 
 - type: entity
