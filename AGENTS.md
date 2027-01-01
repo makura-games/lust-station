@@ -2,7 +2,7 @@
 
 Always-on rules for `sunrise-station`. Subsystem skills live in `.agents/skills/<skill-name>/SKILL.md` (bridges in `.claude/skills`, `.cursor/skills`, `.github/skills`; policy in `.agents/skills/AUTHORING_POLICY.md`).
 
-## Skills & Working Notes
+## Skills & Working Notes 
 
 - **Progressive Disclosure**: Load only skills from `.agents/skills` whose `description` matches the touched subsystem or task. Include needed skills in plans.
 - For large research or multi-step edits, keep a temporary notes file and delete it before finishing.
