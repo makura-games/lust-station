@@ -35,6 +35,9 @@
     openTag: NudeBottom
     # на другом персонаже ширинка расстёгивается 5 секунд, на себе мгновенно
     othersDelay: 5
+    # CommandSuit перекрывает NudeBottom в BodyAreaTagCondition — на такой одежде глагол не нужен
+    blockingTags:
+    - CommandSuit
   # Lust-End
 
 - type: entity

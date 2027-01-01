@@ -33,6 +33,14 @@ public sealed partial class ClothingFlyComponent : Component
     public TimeSpan OthersDelay = TimeSpan.FromSeconds(5);
 
     /// <summary>
+    ///     Теги, которые перекрывают <see cref="OpenTag"/> в BodyAreaTagCondition, например CommandSuit.
+    ///     Если у одежды есть такой тег, расстёгивание ничего не откроет, поэтому глагол не показывается.
+    ///     Настраивается в YAML.
+    /// </summary>
+    [DataField]
+    public HashSet<ProtoId<TagPrototype>> BlockingTags = new();
+
+    /// <summary>
     ///     Был ли <see cref="OpenTag"/> на предмете ещё до расстёгивания.
     ///     Заполняется системой при старте компонента, в YAML не настраивается.
     ///     Если тег уже стоит (например, у юбки), расстёгивать нечего и глагол не показывается.

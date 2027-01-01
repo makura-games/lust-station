@@ -35,12 +35,17 @@ public sealed partial class ClothingFlySystem : EntitySystem
 
     private void OnStartup(Entity<ClothingFlyComponent> ent, ref ComponentStartup args)
     {
-        ent.Comp.HadOpenTag = _tag.HasTag(ent.Owner, ent.Comp.OpenTag);
+        // Тег из прототипа (юбка) отличается от нашего только тем, что ширинку никто не расстёгивал.
+        // Смотреть на один TagComponent нельзя: при загрузке карты расстёгнутый нами тег уже восстановлен,
+        // и открытый комбинезон иначе считался бы закрытым навсегда.
+        var hasOpenTag = _tag.HasTag(ent.Owner, ent.Comp.OpenTag);
+        ent.Comp.HadOpenTag = hasOpenTag && !ent.Comp.Open;
 
         if (ent.Comp.HadOpenTag || !ent.Comp.Open)
             return;
 
-        _tag.AddTag(ent.Owner, ent.Comp.OpenTag);
+        if (!hasOpenTag)
+            _tag.AddTag(ent.Owner, ent.Comp.OpenTag);
     }
 
     private void OnShutdown(Entity<ClothingFlyComponent> ent, ref ComponentShutdown args)
@@ -73,6 +78,10 @@ public sealed partial class ClothingFlySystem : EntitySystem
         if (component.HadOpenTag)
             return;
 
+        // Этот тег перекрывает OpenTag в BodyAreaTagCondition — расстёгивание ничего не изменит.
+        if (IsBlocked(uid, component))
+            return;
+
         var user = args.User;
         var verb = new EquipmentVerb
         {
@@ -83,22 +92,36 @@ public sealed partial class ClothingFlySystem : EntitySystem
         args.Verbs.Add(verb);
     }
 
+    private bool IsBlocked(EntityUid uid, ClothingFlyComponent component)
+    {
+        foreach (var tag in component.BlockingTags)
+        {
+            if (_tag.HasTag(uid, tag))
+                return true;
+        }
+
+        return false;
+    }
+
     /// <summary>
     ///     На себе ширинка расстёгивается сразу, на другом персонаже — через do-after.
     /// </summary>
     private void TryToggle(EntityUid uid, ClothingFlyComponent component, EntityUid user)
     {
-        if (component.HadOpenTag || !_inventory.TryGetContainingSlot(uid, out _))
+        if (component.HadOpenTag || IsBlocked(uid, component) || !_inventory.TryGetContainingSlot(uid, out _))
             return;
+
+        // Запоминаем выбранное состояние: за время do-after ширинку могли переключить.
+        var open = !component.Open;
 
         var wearer = Transform(uid).ParentUid;
         if (!wearer.IsValid() || wearer == user)
         {
-            ToggleFly(uid, component, user);
+            SetFly(uid, component, open, user);
             return;
         }
 
-        var args = new DoAfterArgs(EntityManager, user, component.OthersDelay, new ClothingFlyDoAfterEvent(), uid, wearer, uid)
+        var args = new DoAfterArgs(EntityManager, user, component.OthersDelay, new ClothingFlyDoAfterEvent(open), uid, wearer, uid)
         {
             BreakOnDamage = true,
             BreakOnMove = true,
@@ -113,22 +136,26 @@ public sealed partial class ClothingFlySystem : EntitySystem
         if (args.Cancelled || args.Handled)
             return;
 
-        if (component.HadOpenTag || !_inventory.TryGetContainingSlot(uid, out _))
+        if (component.HadOpenTag || IsBlocked(uid, component) || !_inventory.TryGetContainingSlot(uid, out _))
             return;
 
         // За время do-after одежду могли снять или надеть на другого — тогда действие недействительно.
         if (!args.Target.HasValue || Transform(uid).ParentUid != args.Target.Value)
             return;
 
-        ToggleFly(uid, component, args.User);
+        SetFly(uid, component, args.Open, args.User);
     }
 
-    private void ToggleFly(EntityUid uid, ClothingFlyComponent component, EntityUid user)
+    private void SetFly(EntityUid uid, ClothingFlyComponent component, bool open, EntityUid user)
     {
-        if (component.HadOpenTag || !_inventory.TryGetContainingSlot(uid, out _))
+        if (component.HadOpenTag || IsBlocked(uid, component) || !_inventory.TryGetContainingSlot(uid, out _))
             return;
 
-        component.Open = !component.Open;
+        // Нужное состояние уже стоит — например, носитель успел переключить ширинку сам.
+        if (component.Open == open)
+            return;
+
+        component.Open = open;
         Dirty(uid, component);
 
         if (component.Open)
@@ -155,4 +182,21 @@ public sealed partial class ClothingFlySystem : EntitySystem
 [Serializable, NetSerializable]
 public sealed partial class ClothingFlyDoAfterEvent : SimpleDoAfterEvent
 {
+    /// <summary>
+    ///     Состояние ширинки, которое выбрал игрок до начала действия.
+    ///     За время do-after ширинку могли переключить, поэтому применяется именно это значение.
+    /// </summary>
+    [DataField]
+    public bool Open;
+
+    public ClothingFlyDoAfterEvent(bool open)
+    {
+        Open = open;
+    }
+
+    public ClothingFlyDoAfterEvent()
+    {
+    }
+
+    public override DoAfterEvent Clone() => new ClothingFlyDoAfterEvent(Open);
 }
