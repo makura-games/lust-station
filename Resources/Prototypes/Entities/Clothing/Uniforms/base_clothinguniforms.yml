@@ -28,6 +28,12 @@
     - ClothMade
     - Recyclable
     - WhitelistChameleon
+  # Lust-Start — ширинка: расстёгивание даёт доступ к паху, не снимая комбинезон.
+  # Тег NudeBottom уже понимает BodyAreaTagCondition: низ считается открытым.
+  # На юбках тег стоит по умолчанию, поэтому там глагол не появляется (см. ClothingFlySystem).
+  - type: ClothingFly
+    openTag: NudeBottom
+  # Lust-End
 
 - type: entity
   abstract: true
