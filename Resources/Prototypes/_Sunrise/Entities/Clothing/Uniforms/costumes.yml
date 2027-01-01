@@ -127,6 +127,14 @@
     sprite: _Sunrise/Clothing/Uniforms/Costume/red_dress.rsi
   - type: Clothing
     sprite: _Sunrise/Clothing/Uniforms/Costume/red_dress.rsi
+  # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom
+  # Lust-End
 
 ## old schoolgirl uniforms
 

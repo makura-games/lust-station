@@ -169,6 +169,14 @@
     sprite: _Sunrise/Clothing/Uniforms/Jumpskirt/wedding/white_wedding_dress.rsi
   - type: Clothing
     sprite: _Sunrise/Clothing/Uniforms/Jumpskirt/wedding/white_wedding_dress.rsi
+  # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom
+  # Lust-End
 
 #чёрное свадебное платье SUNRISE
 - type: entity
@@ -181,6 +189,14 @@
     sprite: _Sunrise/Clothing/Uniforms/Jumpskirt/wedding/black_wedding_dress.rsi
   - type: Clothing
     sprite: _Sunrise/Clothing/Uniforms/Jumpskirt/wedding/black_wedding_dress.rsi
+  # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom
+  # Lust-End
 
 #белое свадебное платье с цветком SUNRISE
 - type: entity
@@ -193,6 +209,14 @@
     sprite: _Sunrise/Clothing/Uniforms/Jumpskirt/wedding/white_wedding_dress_flower.rsi
   - type: Clothing
     sprite: _Sunrise/Clothing/Uniforms/Jumpskirt/wedding/white_wedding_dress_flower.rsi
+  # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom
+  # Lust-End
 
 #чёрное свадебное платье с цветком SUNRISE
 - type: entity
@@ -205,6 +229,14 @@
     sprite: _Sunrise/Clothing/Uniforms/Jumpskirt/wedding/black_wedding_dress_flower.rsi
   - type: Clothing
     sprite: _Sunrise/Clothing/Uniforms/Jumpskirt/wedding/black_wedding_dress_flower.rsi
+  # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom
+  # Lust-End
 
 #белый свадебный смокинг SUNRISE
 - type: entity
@@ -286,6 +318,14 @@
       sprite: _Sunrise/Clothing/Uniforms/Jumpskirt/qipao.rsi
     - type: Clothing
       sprite: _Sunrise/Clothing/Uniforms/Jumpskirt/qipao.rsi
+    # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+    - type: Tag
+      tags:
+      - ClothMade
+      - Recyclable
+      - WhitelistChameleon
+      - NudeBottom
+    # Lust-End
 
 
 
