@@ -4,6 +4,7 @@ using Content.Shared.Inventory;
 using Content.Shared.Popups;
 using Content.Shared.Tag;
 using Content.Shared.Verbs;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared._Lust.Clothing.EntitySystems;
 
@@ -151,6 +152,7 @@ public sealed partial class ClothingFlySystem : EntitySystem
 /// <summary>
 ///     Завершение расстёгивания ширинки на другом персонаже.
 /// </summary>
+[Serializable, NetSerializable]
 public sealed partial class ClothingFlyDoAfterEvent : SimpleDoAfterEvent
 {
 }
