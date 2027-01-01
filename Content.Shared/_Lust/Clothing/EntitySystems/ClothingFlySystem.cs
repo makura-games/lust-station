@@ -49,51 +49,51 @@ public sealed partial class ClothingFlySystem : EntitySystem
         _tag.RemoveTag(ent.Owner, ent.Comp.OpenTag);
     }
 
-    private void OnGetRelayedVerbs(Entity<ClothingFlyComponent> ent, InventoryRelayedEvent<GetVerbsEvent<EquipmentVerb>> args)
+    private void OnGetRelayedVerbs(EntityUid uid, ClothingFlyComponent component, InventoryRelayedEvent<GetVerbsEvent<EquipmentVerb>> args)
     {
-        OnGetVerbs(ent, ref args.Args);
+        OnGetVerbs(uid, component, args.Args);
     }
 
-    private void OnGetVerbs(Entity<ClothingFlyComponent> ent, ref GetVerbsEvent<EquipmentVerb> args)
+    private void OnGetVerbs(EntityUid uid, ClothingFlyComponent component, GetVerbsEvent<EquipmentVerb> args)
     {
         if (!args.CanAccess || !args.CanInteract)
             return;
 
         // Ширинка имеет смысл только на надетой одежде: доступ к телу считается по слотам инвентаря.
-        if (!_inventory.TryGetContainingSlot(ent.Owner, out _))
+        if (!_inventory.TryGetContainingSlot(uid, out _))
             return;
 
         // У этой одежды низ и так открыт (например, юбка) — расстёгивать нечего.
-        if (ent.Comp.HadOpenTag)
+        if (component.HadOpenTag)
             return;
 
         var user = args.User;
         var verb = new EquipmentVerb
         {
-            Text = Loc.GetString(ent.Comp.Open ? "clothing-fly-zip" : "clothing-fly-unzip"),
-            Act = () => ToggleFly(ent, user),
+            Text = Loc.GetString(component.Open ? "clothing-fly-zip" : "clothing-fly-unzip"),
+            Act = () => ToggleFly(uid, component, user),
         };
 
         args.Verbs.Add(verb);
     }
 
-    private void ToggleFly(Entity<ClothingFlyComponent> ent, EntityUid user)
+    private void ToggleFly(EntityUid uid, ClothingFlyComponent component, EntityUid user)
     {
-        if (ent.Comp.HadOpenTag || !_inventory.TryGetContainingSlot(ent.Owner, out _))
+        if (component.HadOpenTag || !_inventory.TryGetContainingSlot(uid, out _))
             return;
 
-        ent.Comp.Open = !ent.Comp.Open;
-        Dirty(ent);
+        component.Open = !component.Open;
+        Dirty(uid, component);
 
-        if (ent.Comp.Open)
-            _tag.AddTag(ent.Owner, ent.Comp.OpenTag);
+        if (component.Open)
+            _tag.AddTag(uid, component.OpenTag);
         else
-            _tag.RemoveTag(ent.Owner, ent.Comp.OpenTag);
+            _tag.RemoveTag(uid, component.OpenTag);
 
-        var message = Loc.GetString(ent.Comp.Open ? "clothing-fly-unzipped" : "clothing-fly-zipped", ("item", ent.Owner));
+        var message = Loc.GetString(component.Open ? "clothing-fly-unzipped" : "clothing-fly-zipped", ("item", uid));
         _popup.PopupEntity(message, user, user);
 
-        var wearer = Transform(ent.Owner).ParentUid;
+        var wearer = Transform(uid).ParentUid;
         if (wearer != user && wearer.IsValid())
             _popup.PopupEntity(message, wearer, wearer);
     }
