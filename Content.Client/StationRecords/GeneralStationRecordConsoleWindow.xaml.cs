@@ -1,3 +1,4 @@
+using Content.Client._Lust.StationRecords;
 using Content.Client._Sunrise.StationRecords;
 using Content.Client.Lobby;
 using Content.Client.Roles;
@@ -21,7 +22,7 @@ public sealed partial class GeneralStationRecordConsoleWindow : DefaultWindow
     public Action<uint>? OnDeleted;
 
     // Sunrise added start - действия расширенной записи
-    public Action<GeneralStationRecord, uint>? OnSaved;
+    public Action<GeneralStationRecord, uint, StationRecordDirty>? OnSaved; // Lust edit - добавил dirty, чтобы сервер применял только изменённые поля формы.
     public Action<uint>? OnPrinted;
 
     private readonly IEntityManager _entity;
@@ -182,7 +183,7 @@ public sealed partial class GeneralStationRecordConsoleWindow : DefaultWindow
     {
         RecordContainer.RemoveAllChildren();
         // Sunrise edit start - расширенная редактируемая запись
-        var newRecord = new SunriseGeneralRecord(
+        var newRecord = new LustGeneralRecord( // Lust edit - Подмена консоли Sunrise на консоль Lust с полями портфолио
             record,
             enableDelete,
             canRedactSensitiveData,

@@ -4,6 +4,7 @@ using Content.Server.Roles.Jobs;
 using Content.Server._Sunrise.Messenger;
 using Content.Shared._Sunrise.StationRecords;
 using Content.Shared.Access.Systems;
+using Content.Shared.Database;
 using Content.Shared.Emag.Systems;
 using Content.Shared.Humanoid.Prototypes;
 using Content.Shared.Paper;
@@ -79,13 +80,20 @@ public sealed partial class GeneralStationRecordConsoleSystem
         }
 
         var key = new StationRecordKey(args.Id, owning.Value);
-        if (!StationRecordsSys.TryGetRecord<GeneralStationRecord>(key, out _))
+        if (!StationRecordsSys.TryGetRecord<GeneralStationRecord>(key, out var storedRecord)) // Lust edit - берём сохранённую запись, чтобы не потерять её поля
         {
             _audio.PlayPvs(ent.Comp.FailedSound, ent);
             return;
         }
 
-        var record = GeneralStationRecord.SanitizeRecord(args.Record, in ProtoMan);
+        // Lust edit start - готовим запись к перезаписи и запрещаем вставлять скрытые расы
+        var record = PrepareRecordForSave(args.Record, storedRecord, args.Dirty);
+        if (!CanSaveRecord(record, storedRecord))
+        {
+            _audio.PlayPvs(ent.Comp.FailedSound, ent);
+            return;
+        }
+        // Lust edit end
         StationRecordsSys.AddRecordEntry(key, record);
         StationRecordsSys.Synchronize(key);
 
@@ -145,8 +153,10 @@ public sealed partial class GeneralStationRecordConsoleSystem
         var documentName = Loc.GetString("printed-station-records-document-name", ("name", record.Name));
         _metaData.SetEntityName(printed, documentName);
 
+        var portfolio = record.HumanoidProfile?.Portfolio; // Lust edit - портфолио для печатной формы
+
         var text = Loc.GetString(
-            "printed-station-records-content",
+            "lust-printed-station-records-content", // Lust edit - своя печатная форма станционного учёта
             ("name", record.Name),
             ("job", GetJobName(record.JobPrototype)),
             ("department", GetDepartmentName(record.JobPrototype)),
@@ -155,7 +165,18 @@ public sealed partial class GeneralStationRecordConsoleSystem
             ("species", GetSpeciesName(record.Species)),
             ("dna", record.DNA ?? Loc.GetString("printed-station-records-unrecognized")),
             ("fingerprint", record.Fingerprint ?? Loc.GetString("printed-station-records-unrecognized")),
-            ("personality", GetPersonality(record.Personality)));
+            ("personality", GetPersonality(record.Personality)),
+            // Lust edit start - поля портфолио для печати
+            ("distinguishingFeatures", PrintableField(portfolio?.DistinguishingFeatures)),
+            ("education", PrintableField(portfolio?.Education)),
+            ("workExperience", PrintableField(portfolio?.WorkExperience)),
+            ("region", PrintableField(portfolio?.Region)),
+            ("planetOrColony", PrintableField(portfolio?.PlanetOrColony)),
+            ("address", PrintableField(portfolio?.Address)),
+            ("maritalStatus", PrintableMaritalStatus(portfolio?.MaritalStatusValue)),
+            ("closeRelatives", PrintableField(portfolio?.CloseRelatives)),
+            ("emergencyContact", PrintableField(portfolio?.EmergencyContact)));
+            // Lust edit end
 
         _paper.SetContent((printed, paperComp), text);
         _audio.PlayPvs(ent.Comp.SoundPrint, ent,

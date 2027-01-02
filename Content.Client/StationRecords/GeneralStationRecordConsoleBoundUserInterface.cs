@@ -28,7 +28,7 @@ public sealed partial class GeneralStationRecordConsoleBoundUserInterface : Boun
         _window.OnFiltersChanged += SetStationRecordFilter;
         _window.OnDeleted += id => SendPredictedMessage(new DeleteStationRecord(id));
         // Sunrise added start - сохранение и печать записей обрабатываются сервером
-        _window.OnSaved += (record, id) => SendMessage(new SaveStationRecord(record, id));
+        _window.OnSaved += (record, id, dirty) => SendMessage(new SaveStationRecord(record, id, dirty)); // Lust edit - добавил dirty, чтобы сервер применял только изменённые поля формы.
         _window.OnPrinted += id => SendMessage(new PrintStationRecord(id));
         // Sunrise added end
         Update();
