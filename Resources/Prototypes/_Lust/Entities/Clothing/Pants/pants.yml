@@ -55,3 +55,30 @@
   - type: Clothing
     sprite: _Lust/Clothing/Pants/Man/ntrep.rsi
     equippedState: male_boxers
+
+- type: entity
+  parent: ClothingPantsStorageBase
+  id: LustClothingPantsWomanNTR
+  name: women's thong "NTR"
+  description: The Lawman’s Underwear.
+  components:
+  - type: Sprite
+    sprite: _Lust/Clothing/Pants/Woman/NTR.rsi
+    state: female_thong_icon
+  - type: Clothing
+    sprite: _Lust/Clothing/Pants/Woman/NTR.rsi
+    equippedState: female_thong
+
+- type: entity
+  parent: ClothingPantsStorageBase
+  id: LustClothingPantsManNTR
+  name: Man's boxers "NTR"
+  description: The Lawman’s Underwear.
+  components:
+  - type: Sprite
+    sprite: _Lust/Clothing/Pants/Man/NTR.rsi
+    state: boxer_icon
+  - type: Clothing
+    sprite: _Lust/Clothing/Pants/Man/NTR.rsi
+    equippedState: boxer
+

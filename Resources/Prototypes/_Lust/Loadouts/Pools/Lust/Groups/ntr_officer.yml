@@ -56,3 +56,21 @@
   - LustNtrOfficerDeckard
   - LustNtrOfficerN1984
   - LustNtrOfficerMateba
+
+- type: loadoutGroup
+  id: LustNtrPants
+  name: loadout-group-pants
+  minLimit: 1
+  maxLimit: 1
+  loadouts:
+  - LustNtrThong
+  - LustNtrBoxers
+
+
+- type: loadoutGroup
+  id: LustNtrBra
+  name: loadout-group-bra
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - LustNtrBra
