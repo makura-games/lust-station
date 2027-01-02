@@ -714,7 +714,7 @@
     bluntStaminaDamageFactor: 1.5
   - type: MovementSpeedModifier
     baseWalkSpeed: 2
-    baseSprintSpeed: 3.5
+    baseSprintSpeed: 3 # Lust-Edit уменьшено до 3
   - type: Reflect
     reflectProb: 0.10
     spread: 180
