@@ -145,7 +145,7 @@
     - !type:SpeciesCondition
       checkTarget: false
       checkInitiator: true
-      allowedSpecies: [Vulpkanin, SlimePerson, Felinid, Demon, Reptilian]
+      allowedSpecies: [Vulpkanin, SlimePerson, Felinid, Demon, LustOni, Reptilian] # Lust edit - те же условия, что у аркан
     - !type:HasVisualLayerCondition
       checkTarget: false
       checkInitiator: true
@@ -166,7 +166,7 @@
   - !type:SpeciesCondition
     checkTarget: true
     checkInitiator: false
-    allowedSpecies: [Human, Vulpkanin, Slime, Felinid, Demon, Reptilian]
+    allowedSpecies: [Human, Vulpkanin, Slime, Felinid, Demon, LustOni, Reptilian] # Lust edit - те же условия, что у аркан
   - !type:HasVisualLayerCondition
     checkTarget: true
     checkInitiator: false
@@ -288,7 +288,7 @@
   - !type:SpeciesCondition
     checkTarget: true
     checkInitiator: true
-    allowedSpecies: [Vulpkanin, Slime, Felinid, Demon, Reptilian]
+    allowedSpecies: [Vulpkanin, Slime, Felinid, Demon, LustOni, Reptilian] # Lust edit - те же условия, что у аркан
   - !type:HasVisualLayerCondition
     checkTarget: true
     checkInitiator: true

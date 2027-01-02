@@ -94,6 +94,7 @@ public sealed partial class FleshCultSystem : EntitySystem
         "Swine",
         "Arachnid",
         "Demon",
+        "LustOni", // Lust edit - они доступны на тех же условиях, что и арканы
         "Vox",
         "HumanoidXeno",
         "Predator",
