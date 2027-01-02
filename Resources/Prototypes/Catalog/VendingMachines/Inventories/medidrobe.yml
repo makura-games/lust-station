@@ -32,12 +32,6 @@
     ClothingShoesColorBlue: 2
     ClothingShoesColorWhite: 2
     ClothingShoesBootsWinterMed: 2
-    # Lust-Start
-    ClothingOuterCoatMedNeko: 2
-    ClothingOuterCoatMedNekoBlue: 2
-    ClothingOuterCoatMedNekoGreen: 2
-    ClothingOuterCoatMedNekoPurple: 2
-    # Lust-End
   contrabandInventory:
     ClothingUniformJumpskirtOfLife: 1
     ToyFigurineMedicalDoctor: 1

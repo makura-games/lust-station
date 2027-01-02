@@ -1,0 +1,5 @@
+﻿- type: !PartialOnly vendingMachineInventory
+  id: NanoMedPlusInventory
+  startingInventory:
+    Brutepack: 5 # def. 4
+    Ointment: 5 # def. 4

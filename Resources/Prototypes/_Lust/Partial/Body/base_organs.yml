@@ -1,0 +1,13 @@
+﻿- type: !PartialOnly entity
+  id: OrganBaseHeadSexed
+  components:
+  - type: VisualOrgan
+    sexStateOverrides:
+      Futanari: head_f
+
+- type: !PartialOnly entity
+  id: OrganBaseTorsoSexed
+  components:
+  - type: VisualOrgan
+    sexStateOverrides:
+      Futanari: torso_f

@@ -501,11 +501,3 @@
     sprite: Clothing/Uniforms/Jumpskirts/Color/rainbow.rsi
   - type: Clothing
     sprite: Clothing/Uniforms/Jumpskirts/Color/rainbow.rsi
-  # Lust-Start
-  - type: Tag
-    tags:
-    - ClothMade
-    - Recyclable
-    - WhitelistChameleon
-    - NudeBottom
-  # Lust-End

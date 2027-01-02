@@ -1,0 +1,34 @@
+###################################
+### ID Карты
+############
+- type: !PartialOnly entity
+  id: CentcomIDCard
+  suffix: Central Command
+
+- type: !PartialOnly entity
+  id: ERTLeaderIDCard
+  suffix: ERT
+
+- type: !PartialOnly entity
+  id: ERTChaplainIDCard
+  suffix: ERT
+
+- type: !PartialOnly entity
+  id: ERTEngineerIDCard
+  suffix: ERT
+
+- type: !PartialOnly entity
+  id: ERTJanitorIDCard
+  suffix: ERT
+
+- type: !PartialOnly entity
+  id: ERTMedicIDCard
+  suffix: ERT
+
+- type: !PartialOnly entity
+  id: ERTSecurityIDCard
+  suffix: ERT
+
+- type: !PartialOnly entity
+  id: CentcomIDCardDeathsquad
+  suffix: Death Squad

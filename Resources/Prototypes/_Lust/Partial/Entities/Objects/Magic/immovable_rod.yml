@@ -1,0 +1,14 @@
+﻿- type: !PartialOnly entity
+  id: ImmovableRod
+  components:
+  - type: RadarBlip
+    color: "#FF0000"
+    scale: 0.4
+    shape: Circle
+    requireInSpace: false
+
+- type: !PartialOnly entity
+  id: ImmovableRodWizard
+  components:
+  - type: RadarBlip
+    requireInSpace: true

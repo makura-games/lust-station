@@ -19,7 +19,7 @@
   abstract: true
   components:
   - type: Sprite
-    sprite: _Lust/Objects/Specific/Robotics/cyborg_parts.rsi # Lust edit - собственные спрайты частей киборга
+    sprite: Objects/Specific/Robotics/cyborg_parts.rsi
   - type: StaticPrice
     price: 5
   - type: Tag

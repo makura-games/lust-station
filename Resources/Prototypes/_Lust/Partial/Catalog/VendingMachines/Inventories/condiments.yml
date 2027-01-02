@@ -1,0 +1,5 @@
+﻿- type: !PartialOnly vendingMachineInventory
+  id: CondimentInventory
+  contrabandInventory:
+    FoodShakerSalt: 2 # def. 1
+    FoodShakerPepper: 2 # def. 1

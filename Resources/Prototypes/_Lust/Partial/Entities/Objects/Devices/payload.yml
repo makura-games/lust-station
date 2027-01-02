@@ -1,0 +1,7 @@
+﻿- type: !PartialOnly entity
+  id: ExplosivePayload
+  components:
+  - type: ScentEmitter
+    spot: AnySlot
+    scent: LustGunpowder
+    duration: 900

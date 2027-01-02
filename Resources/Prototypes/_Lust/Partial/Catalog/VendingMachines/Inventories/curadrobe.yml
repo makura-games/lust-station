@@ -1,0 +1,4 @@
+﻿- type: !PartialOnly vendingMachineInventory
+  id: CuraDrobeInventory
+  startingInventory:
+    LibrarianPointer: 2

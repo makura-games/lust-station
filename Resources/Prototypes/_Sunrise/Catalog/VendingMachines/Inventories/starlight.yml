@@ -78,16 +78,14 @@
   startingInventory:
     HandheldHealthAnalyzer: 3
     BodyBagFolded: 5
-    # lust-edit-start - lust pr #662
-    Brutepack: 5
-    RedBrutePack: 3
-    Ointment: 5
-    RedOintment: 1
-    Blueointment20: 1
-    RedPunctPack: 1
-    RedLacePack: 1
-    RedBruizPack: 1
-    # lust-edit-start
+    Brutepack: 3
+    RedBrutePack: 2
+    Ointment: 3
+    RedOintment: 2
+    Blueointment20: 2
+    RedPunctPack: 2
+    RedLacePack: 2
+    RedBruizPack: 2
     RegenerativeMesh: 2
     MedicatedSuture: 2
     Bloodpack: 5

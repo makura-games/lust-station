@@ -67,7 +67,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 800 # Lust-Edit
+  cost: 2000
   category: cargoproduct-category-name-service
   group: market
 
@@ -80,7 +80,7 @@
   container:
     entity: WrappedParcel
     containerId: contents
-  cost: 500 # Lust-Edit
+  cost: 300
   category: cargoproduct-category-name-service
   group: market
 

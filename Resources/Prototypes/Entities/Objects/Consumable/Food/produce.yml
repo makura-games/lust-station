@@ -47,14 +47,6 @@
   - type: Appearance
   - type: Extractable
     grindableSolutionName: food
-  # Lust-Start
-  - type: Clothing
-    quickEquip: false
-    slots:
-    - PLUG
-    equipDelay: 4
-    unequipDelay: 4
-  # Lust-End
 
 # Subclasses
 

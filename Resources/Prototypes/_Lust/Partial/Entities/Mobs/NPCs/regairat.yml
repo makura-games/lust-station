@@ -1,0 +1,8 @@
+﻿- type: !PartialOnly entity
+  id: MobRatKing
+  components:
+  - type: Grammar
+    attributes:
+      gender: female
+  - type: TTS
+    voice: Planya

@@ -1,0 +1,67 @@
+﻿- type: !PartialOnly entity
+  id: WeaponMechCombatPulseRifle
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatImmolationGun
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatHeavyRifle
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatSolarisLaser
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatFiredartLaser
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatTeslaCannon
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatDisabler
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatTaser
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatShotgun
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatShotgunIncendiary
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatUltraRifle
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatIon
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatAMLG90
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatXray
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatMissileRack8
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatMissileRack6
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]
+
+- type: !PartialOnly entity
+  id: WeaponMechCombatFlashbangLauncher
+  parent: [ BaseMechWeaponRange, CombatMechEquipment, BaseSecurityScienceContraband ]

@@ -241,10 +241,6 @@
   # Sunrise start
   - type: Interactions
   # Sunrise end
-  # Lust start
-  - type: Scent
-    personalScentProfile: LustVox
-  # Lust end
 
 - type: entity
   parent: OrganBaseOrganic

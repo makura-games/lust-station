@@ -1,0 +1,5 @@
+﻿- type: !PartialOnly entity
+  id: BaseSoap
+  components:
+  - type: ScentCleaning
+    maskDuration: 900 # 15 минут маскировки базового запаха

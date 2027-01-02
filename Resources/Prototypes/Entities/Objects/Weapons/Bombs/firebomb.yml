@@ -61,12 +61,6 @@
     - HandGrenadeAmmo
     - FireBomb
   # Sunrise-End
-  # Lust edit start
-  - type: ScentEmitter
-    spot: AnySlot
-    scent: LustGunpowder
-    duration: 900
-  # Lust edit end
 
 # has igniter but no fuel or wires
 - type: entity

@@ -1,0 +1,6 @@
+﻿- type: !PartialOnly entity
+  id: MobArachnid
+  components:
+  - type: Scent
+    personalScentProfile: LustArachnid
+  - type: Smell

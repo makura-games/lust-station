@@ -1,0 +1,6 @@
+﻿- type: !PartialOnly entity
+  id: ClothingOuterHardsuitBlueShield
+  components:
+  - type: ClothingSpeedModifier
+    walkModifier: 0.85
+    sprintModifier: 0.85

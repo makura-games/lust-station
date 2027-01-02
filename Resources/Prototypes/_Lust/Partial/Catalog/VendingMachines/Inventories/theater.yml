@@ -1,0 +1,6 @@
+﻿- type: !PartialOnly vendingMachineInventory
+  id: AutoDrobeInventory
+  startingInventory:
+    ClothingBeerCostume: 2
+    ClothingPivozavr: 2
+    ClothingShoesChoppers: 2
