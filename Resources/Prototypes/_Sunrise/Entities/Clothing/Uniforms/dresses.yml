@@ -8,6 +8,14 @@
     sprite: _Sunrise/Clothing/Uniforms/Dresses/maid_blue.rsi
   - type: Clothing
     sprite: _Sunrise/Clothing/Uniforms/Dresses/maid_blue.rsi
+  # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom
+  # Lust-End
 
 - type: entity
   parent: ClothingUniformBase
@@ -19,6 +27,14 @@
     sprite: _Sunrise/Clothing/Uniforms/Dresses/maid_long.rsi
   - type: Clothing
     sprite: _Sunrise/Clothing/Uniforms/Dresses/maid_long.rsi
+  # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom
+  # Lust-End
 
 - type: entity
   parent: ClothingUniformBase
@@ -30,6 +46,14 @@
     sprite: _Sunrise/Clothing/Uniforms/Dresses/maid_pink.rsi
   - type: Clothing
     sprite: _Sunrise/Clothing/Uniforms/Dresses/maid_pink.rsi
+  # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom
+  # Lust-End
 
 - type: entity
   parent: ClothingUniformBase
@@ -41,6 +65,14 @@
     sprite: _Sunrise/Clothing/Uniforms/Dresses/sexy_dress.rsi
   - type: Clothing
     sprite: _Sunrise/Clothing/Uniforms/Dresses/sexy_dress.rsi
+  # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom
+  # Lust-End
 
 - type: entity
   parent: ClothingUniformBase
@@ -59,6 +91,14 @@
   - type: ContainerContainer
     containers:
       toggleable-clothing: !type:ContainerSlot {}
+  # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom
+  # Lust-End
 
 - type: entity
   parent: ClothingUniformBase
@@ -77,6 +117,14 @@
   - type: ContainerContainer
     containers:
       toggleable-clothing: !type:ContainerSlot {}
+  # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom
+  # Lust-End
 
 - type: entity
   parent: ClothingUniformBase
@@ -88,6 +136,14 @@
     sprite: _Sunrise/Clothing/Uniforms/Dresses/tango_dress.rsi
   - type: Clothing
     sprite: _Sunrise/Clothing/Uniforms/Dresses/tango_dress.rsi
+  # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom
+  # Lust-End
 
 - type: entity
   parent: ClothingUniformBase
@@ -99,3 +155,11 @@
     sprite: _Sunrise/Clothing/Uniforms/Dresses/xeno_dress.rsi
   - type: Clothing
     sprite: _Sunrise/Clothing/Uniforms/Dresses/xeno_dress.rsi
+  # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom
+  # Lust-End

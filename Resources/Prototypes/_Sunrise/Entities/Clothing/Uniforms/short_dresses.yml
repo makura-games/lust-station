@@ -8,6 +8,14 @@
     sprite: _Sunrise/Clothing/Uniforms/Costume/short_dress.rsi
   - type: Clothing
     sprite: _Sunrise/Clothing/Uniforms/Costume/short_dress.rsi
+  # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom
+  # Lust-End
 
 - type: entity
   parent: ClothingUniformBase
@@ -19,4 +27,12 @@
     sprite: _Sunrise/Clothing/Uniforms/Costume/short_dress_red.rsi
   - type: Clothing
     sprite: _Sunrise/Clothing/Uniforms/Costume/short_dress_red.rsi
+  # Lust-Start — NudeBottom: юбка/платье открывает низ (пах, гениталии)
+  - type: Tag
+    tags:
+    - ClothMade
+    - Recyclable
+    - WhitelistChameleon
+    - NudeBottom
+  # Lust-End
 

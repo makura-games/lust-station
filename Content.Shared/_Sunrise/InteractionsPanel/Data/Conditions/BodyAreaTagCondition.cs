@@ -78,10 +78,15 @@ public sealed partial class BodyAreaTagCondition : IAppearCondition
         {
             case "jumpsuit":
                 set.UnionWith(new[] { "пах", "грудь", "ляжки", "попа", "яйца", "член", "вагина", "анал" });
-                if (tags.Tags.Contains("NudeBottom"))
+                // Lust-Start — NudeTop и NudeBottom одновременно (расстёгнутая ширинка на шортах)
+                // означают полностью открытое тело: раньше NudeTop перезаписывал NudeBottom и низ оставался закрыт.
+                if (tags.Tags.Contains("NudeBottom") && tags.Tags.Contains("NudeTop"))
+                    set.Clear();
+                else if (tags.Tags.Contains("NudeBottom"))
                     set = new() { "грудь" };
-                if (tags.Tags.Contains("NudeTop"))
+                else if (tags.Tags.Contains("NudeTop"))
                     set = new() { "пах", "ляжки", "попа", "яйца", "член", "вагина", "анал" };
+                // Lust-End
                 if (tags.Tags.Contains("CommandSuit"))
                     set = new() { "пах", "грудь", "ляжки", "попа", "вагина", "анал" };
                 break;

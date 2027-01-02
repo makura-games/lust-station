@@ -10,6 +10,9 @@ public partial class InteractionsPanel
     private partial void InitializeLustInteractions()
     {
         SubscribeLocalEvent<BorgSexComponent, BorgSexChangedEvent>(OnBorgSexChanged);
+
+        // Ширинка (ClothingFly): обновление панели вынесено в InteractionsPanel.ClothingFly.cs.
+        InitializeClothingFlyInteractions();
     }
 
     private partial string GetLustInteractionSex(EntityUid uid)

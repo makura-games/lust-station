@@ -10,7 +10,7 @@
     sprite: _Sunrise/Clothing/Uniforms/Turtleneck/turtleneck_black.rsi
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: ClothingUniformSkirtBase # Lust edit — юбка, открытый низ наследуется от юбочной базы
   id: ClothingUniformTurleneckBlackWomen
   name: black skirt turtleneck
   description: Practical and comfortable turtleneck sweater in black.
@@ -33,7 +33,7 @@
 
 
 - type: entity
-  parent: ClothingUniformBase
+  parent: ClothingUniformSkirtBase # Lust edit — юбка, открытый низ наследуется от юбочной базы
   id: ClothingUniformTurleneckBlackWomenSleeveless
   name: black sleveless skirt turtleneck
   description: Practical and comfortable turtleneck sweater in black.
