@@ -164,7 +164,7 @@ public abstract partial class InventorySystem
             var args = new DoAfterArgs(
                 EntityManager,
                 actor,
-                clothing.EquipDelay,
+                GetGoblinAdjustedDelay(actor, clothing.EquipDelay), // Lust edit
                 new ClothingEquipDoAfterEvent(slot),
                 itemUid,
                 target,
@@ -478,7 +478,7 @@ public abstract partial class InventorySystem
             var args = new DoAfterArgs(
                 EntityManager,
                 actor,
-                clothing.UnequipDelay,
+                GetGoblinAdjustedDelay(actor, clothing.UnequipDelay), // Lust edit
                 new ClothingUnequipDoAfterEvent(slot),
                 removedItem.Value,
                 target,

@@ -32,6 +32,7 @@
   - Demon
   - SlimePerson
   - Dwarf
+  - Goblin # Lust-Edit
   parent: ERTLeader
   components:
     - type: GhostRole

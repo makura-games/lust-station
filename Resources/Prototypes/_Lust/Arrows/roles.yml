@@ -17,6 +17,7 @@
     - Dwarf
     - HumanoidXeno
     - Predator
+    - Goblin
   parent: ERTLeader
   components:
     - type: GhostRole
@@ -110,6 +111,7 @@
     - Dwarf
     - HumanoidXeno
     - Predator
+    - Goblin
   parent: ERTSecurity
   components:
     - type: GhostRole

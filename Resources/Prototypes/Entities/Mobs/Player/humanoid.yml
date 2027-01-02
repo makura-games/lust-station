@@ -62,6 +62,7 @@
   - SlimePerson
   - Dwarf
   - HumanoidXeno
+  - Goblin # Lust-Edit
   - Predator
   - Resomi
   - Milira
@@ -122,6 +123,7 @@
   - Predator
   - Resomi
   - Milira
+  - Goblin # Lust-Edit
   randomizeName: false
   components:
     - type: GhostRole
@@ -166,6 +168,7 @@
   - Swine
   - Tajaran
   - Demon
+  - Goblin # Lust-Edit
   - SlimePerson
   - Dwarf
   - HumanoidXeno
@@ -199,6 +202,7 @@
   - Vulpkanin
   - Swine
   - Tajaran
+  - Goblin # Lust-Edit
   - Demon
   - SlimePerson
   - Dwarf
@@ -241,6 +245,7 @@
   - SlimePerson
   - Dwarf
   - HumanoidXeno
+  - Goblin # Lust-Edit
   - Predator
   - Resomi
   - Milira
@@ -292,6 +297,7 @@
   - SlimePerson
   - Dwarf
   - HumanoidXeno
+  - Goblin # Lust-Edit
   - Predator
   - Resomi
   - Milira
@@ -327,6 +333,7 @@
   - Vulpkanin
   - Swine
   - Tajaran
+  - Goblin # Lust-Edit
   - Demon
   - SlimePerson
   - Dwarf
@@ -375,6 +382,7 @@
   - Reptilian
   - Vulpkanin
   - Swine
+  - Goblin # Lust-Edit
   - Tajaran
   - Demon
   - SlimePerson
@@ -414,6 +422,7 @@
   - Reptilian
   - Vulpkanin
   - Swine
+  - Goblin # Lust-Edit
   - Tajaran
   - Demon
   - SlimePerson
@@ -464,6 +473,7 @@
   - Vulpkanin
   - Swine
   - Tajaran
+  - Goblin # Lust-Edit
   - Demon
   - SlimePerson
   - Dwarf
@@ -527,6 +537,7 @@
   - SlimePerson
   - Dwarf
   - HumanoidXeno
+  - Goblin # Lust-Edit
   - Predator
   - Resomi
   - Milira
@@ -578,6 +589,7 @@
   - Dwarf
   - HumanoidXeno
   - Predator
+  - Goblin # Lust-Edit
   - Resomi
   - Milira
   parent: ERTSecurity
@@ -712,6 +724,7 @@
   - Predator
   - Resomi
   - Milira
+  - Goblin # Lust-Edit
   parent: ERTLeader
   components:
     - type: GhostRole
@@ -757,6 +770,7 @@
   - Demon
   - SlimePerson
   - Dwarf
+  - Goblin # Lust-Edit
   - HumanoidXeno
   - Predator
   - Resomi
@@ -811,6 +825,7 @@
   - Arachnid
   - Reptilian
   - Vulpkanin
+  - Goblin # Lust-Edit
   - Swine
   - Tajaran
   - Demon

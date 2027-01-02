@@ -170,7 +170,7 @@ namespace Content.Server.Construction
 
             foreach (var step in edge.Steps)
             {
-                doAfterTime += step.DoAfter;
+                doAfterTime += step.DoAfter / GetGoblinActionSpeed(user); // Lust edit
 
                 var handled = false;
 

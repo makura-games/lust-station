@@ -1,0 +1,16 @@
+- type: entity
+  name: spaceshroom
+  parent: FoodSpaceshroom
+  id: FoodSpaceshroomPoisoned
+  description: A wild mushroom. There's no telling what effect it could have...
+  components:
+  - type: Extractable
+    juiceSolution:
+      reagents:
+      - ReagentId: PoisonWine
+        Quantity: 15
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: PoisonWine
+        Quantity: 15

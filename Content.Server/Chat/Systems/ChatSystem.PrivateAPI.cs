@@ -1,5 +1,6 @@
 using System.Linq;
 using Content.Server._Sunrise.Chat;
+using Content.Shared._Lust.Goblin; // Lust edit
 using Content.Shared._Sunrise.Chat;
 using Content.Shared.Chat;
 using Content.Shared.Database;
@@ -137,7 +138,9 @@ public sealed partial class ChatSystem
             ("message", isFormatted ? obfuscatedMessage : FormattedMessage.EscapeText(obfuscatedMessage))); // Sunrise-Edit
 
 
-        foreach (var (session, data) in GetRecipients(source, WhisperMuffledRange))
+        // Lust edit start - гоблины различают шёпот на увеличенном расстоянии
+        const float maxWhisperRangeMultiplier = 2f;
+        foreach (var (session, data) in GetRecipients(source, WhisperMuffledRange * maxWhisperRangeMultiplier))
         {
             EntityUid listener;
 
@@ -148,15 +151,23 @@ public sealed partial class ChatSystem
             if (MessageRangeCheck(session, data, range) != MessageRangeCheckResult.Full)
                 continue; // Won't get logged to chat, and ghosts are too far away to see the pop-up, so we just won't send it to them.
 
-            if (data.Range <= WhisperClearRange || data.Observer)
+            var rangeMultiplier = TryComp<GoblinComponent>(listener, out var goblin)
+                ? MathF.Max(1f, goblin.WhisperRangeMultiplier)
+                : 1f;
+
+            if (!data.Observer && data.Range > WhisperMuffledRange * rangeMultiplier)
+                continue;
+
+            if (data.Range <= WhisperClearRange * rangeMultiplier || data.Observer)
                 _chatManager.ChatMessageToOne(ChatChannel.Whisper, message, wrappedMessage, source, false, session.Channel);
             //If listener is too far, they only hear fragments of the message
-            else if (_examineSystem.InRangeUnOccluded(source, listener, WhisperMuffledRange))
+            else if (_examineSystem.InRangeUnOccluded(source, listener, WhisperMuffledRange * rangeMultiplier))
                 _chatManager.ChatMessageToOne(ChatChannel.Whisper, obfuscatedMessage, wrappedobfuscatedMessage, source, false, session.Channel);
             //If listener is too far and has no line of sight, they can't identify the whisperer's identity
             else
                 _chatManager.ChatMessageToOne(ChatChannel.Whisper, obfuscatedMessage, wrappedUnknownMessage, source, false, session.Channel);
         }
+        // Lust edit end
 
         _replay.RecordServerMessage(new ChatMessage(ChatChannel.Whisper, message, wrappedMessage, GetNetEntity(source), null, MessageRangeHideChatForReplay(range)));
 
