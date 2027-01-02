@@ -1,0 +1,10 @@
+- type: !PartialOnly entity
+  id: ComputerPersonalDesktop
+  components:
+  - type: Sprite
+    sprite: _Lust/Structures/Machines/desktop_computers.rsi
+  - type: GenericVisualizer
+    visuals:
+      enum.EdgeConnectionVisuals.ConnectionMask:
+        computerLayerBody:
+          None: { state: computer, sprite: _Lust/Structures/Machines/desktop_computers.rsi }
